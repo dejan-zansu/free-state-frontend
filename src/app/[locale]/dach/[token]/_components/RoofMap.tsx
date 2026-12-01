@@ -32,6 +32,7 @@ export default function RoofMap({
       ariaLabel={ariaLabel}
       zoomInLabel="Vergrössern"
       zoomOutLabel="Verkleinern"
+      fitRoof
       className="absolute inset-0"
     />
   )

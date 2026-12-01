@@ -3,6 +3,7 @@
 import { Loader2 } from 'lucide-react'
 import { Feature, Map, View } from 'ol'
 import { defaults as defaultControls } from 'ol/control'
+import { boundingExtent } from 'ol/extent'
 import { Polygon } from 'ol/geom'
 import TileLayer from 'ol/layer/Tile'
 import VectorLayer from 'ol/layer/Vector'
@@ -61,6 +62,7 @@ export interface SonnendachRoofMapProps {
   ariaLabel?: string
   zoomInLabel?: string
   zoomOutLabel?: string
+  fitRoof?: boolean
 }
 
 const lv95ToWgs84 = (easting: number, northing: number): [number, number] => {
@@ -94,6 +96,19 @@ const segmentRingWgs84 = (segment: RoofSegment): number[][] | null => {
   const ring = wgs84[0]
   if (!ring || ring.length < 3) return null
   return ring
+}
+
+const roofZoom = (map: Map, building: SonnendachBuilding): number => {
+  const size = map.getSize()
+  const points = (building.roofSegments ?? [])
+    .flatMap(segment => segmentRingWgs84(segment) ?? [])
+    .map(coord => fromLonLat(coord))
+  if (!size || points.length === 0) return BUILDING_ZOOM
+  const view = map.getView()
+  const fits =
+    view.getResolutionForExtent(boundingExtent(points), size) <=
+    view.getResolutionForZoom(BUILDING_ZOOM)
+  return fits ? BUILDING_ZOOM : BUILDING_ZOOM - 1
 }
 
 const compositeMapCanvases = (map: Map): string | null => {
@@ -150,6 +165,7 @@ export default function SonnendachRoofMap({
   ariaLabel,
   zoomInLabel,
   zoomOutLabel,
+  fitRoof = false,
 }: SonnendachRoofMapProps) {
   const zoomLabelsRef = useRef({ zoomIn: zoomInLabel, zoomOut: zoomOutLabel })
   zoomLabelsRef.current = { zoomIn: zoomInLabel, zoomOut: zoomOutLabel }
@@ -337,6 +353,7 @@ export default function SonnendachRoofMap({
       void handleMapClick(evt.coordinate, evt.pixel as unknown as number[])
     })
 
+    if (fitRoof && initialBuilding) map.getView().setZoom(roofZoom(map, initialBuilding))
     mapInstanceRef.current = map
     map.once('rendercomplete', () => setIsLoadingMap(false))
     redrawAllSegments()
@@ -348,7 +365,7 @@ export default function SonnendachRoofMap({
       panelSourceRef.current = null
       sonnendachLayerRef.current = null
     }
-  }, [handleMapClick, redrawAllSegments])
+  }, [handleMapClick, redrawAllSegments, fitRoof])
 
   useEffect(() => {
     redrawAllSegments()
@@ -382,10 +399,13 @@ export default function SonnendachRoofMap({
     if (buildingCenterLat === null || buildingCenterLng === null) return
     map.getView().animate({
       center: fromLonLat([buildingCenterLng, buildingCenterLat]),
-      zoom: BUILDING_ZOOM,
+      zoom:
+        fitRoof && buildingRef.current
+          ? roofZoom(map, buildingRef.current)
+          : BUILDING_ZOOM,
       duration: 500,
     })
-  }, [buildingId, buildingCenterLat, buildingCenterLng])
+  }, [buildingId, buildingCenterLat, buildingCenterLng, fitRoof])
 
   const centerLat = center?.lat ?? null
   const centerLng = center?.lng ?? null
