@@ -80,7 +80,7 @@ export default function RoofFacts({
       <section className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="rounded-2xl bg-[#062E25]/5 p-5">
-            <Sun className="w-5 h-5 text-amber-500" />
+            <Sun className="w-5 h-5 text-[#062E25]" />
             <p className="mt-2 text-2xl font-bold tabular-nums">
               {formatSwissNumber(plant.kwp)} kWp
             </p>
@@ -91,7 +91,7 @@ export default function RoofFacts({
           </div>
           {value && (
             <div className="rounded-2xl bg-[#062E25]/5 p-5">
-              <Banknote className="w-5 h-5 text-amber-500" />
+              <Banknote className="w-5 h-5 text-[#062E25]" />
               <p className="mt-2 text-2xl font-bold tabular-nums">
                 CHF {formatSwissNumber(value.chfPerYear)}
               </p>
@@ -124,7 +124,7 @@ export default function RoofFacts({
                   key={tile.key}
                   className="rounded-2xl border border-[#062E25]/10 p-5"
                 >
-                  <Icon className="w-6 h-6 text-amber-500" />
+                  <Icon className="w-6 h-6 text-[#062E25]" />
                   <p className="mt-3 text-xl font-bold tabular-nums">
                     {tile.big}
                   </p>
@@ -154,7 +154,7 @@ export function RoofNeighboursNote({
       : ''
   return (
     <div className="flex gap-3 rounded-2xl bg-[#062E25]/5 p-5">
-      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#062E25]" />
       <p className="text-base text-[#062E25]/80">
         {neighbours.count === 1 ? (
           <>

@@ -387,7 +387,7 @@ export default async function DachPage({
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {data.roofAreaM2 != null && (
               <div className="rounded-2xl bg-[#062E25]/5 p-5">
-                <Sun className="w-5 h-5 text-amber-500" />
+                <Sun className="w-5 h-5 text-[#062E25]" />
                 <p className="mt-2 text-2xl font-bold tabular-nums">
                   {formatSwissNumber(Number(data.roofAreaM2))} m²
                 </p>
@@ -398,7 +398,7 @@ export default async function DachPage({
             )}
             {data.roofKwhYear != null && (
               <div className="rounded-2xl bg-[#062E25]/5 p-5">
-                <Zap className="w-5 h-5 text-amber-500" />
+                <Zap className="w-5 h-5 text-[#062E25]" />
                 <p className="mt-2 text-2xl font-bold tabular-nums">
                   {formatSwissNumber(data.roofKwhYear)} kWh
                 </p>

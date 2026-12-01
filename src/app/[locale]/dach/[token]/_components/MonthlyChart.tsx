@@ -39,7 +39,7 @@ export default function MonthlyChart({ months }: { months: number[] }) {
                 className="flex h-full flex-1 items-end justify-center"
               >
                 <div
-                  className="relative w-3/5 rounded-t bg-amber-500"
+                  className="relative w-3/5 rounded-t bg-[#062E25]/20"
                   style={{ height: share(value) }}
                 >
                   {(index === maxIndex || index === minIndex) && (
@@ -71,7 +71,7 @@ export default function MonthlyChart({ months }: { months: number[] }) {
               </span>
               <span className="flex-1">
                 <span
-                  className="block h-4 rounded-r bg-amber-500"
+                  className="block h-4 rounded-r bg-[#062E25]/20"
                   style={{ width: share(value) }}
                 />
               </span>
