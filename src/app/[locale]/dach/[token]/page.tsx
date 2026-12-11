@@ -2,7 +2,7 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Check, Mail, Phone, Sun, Zap } from 'lucide-react'
+import { Mail, Phone, Sun, Zap } from 'lucide-react'
 import LogoDark from '@/components/icons/LogoDark'
 import { PARTNER_LOGOS } from '@/components/OurPartners'
 import {
@@ -24,7 +24,7 @@ import type { RoofPagePanels } from './_components/roof-panels'
 
 const PAGE_TITLE = 'Solarpotenzial Ihrer Dachfläche'
 const PAGE_DESCRIPTION =
-  'Luftbild, Dachflächen und die Werte aus dem Solarkataster für Ihr Dach. SolarFree, unsere Dachvermietung ohne Investition, mit Solarstrom ca.\u00a030\u00a0% unter dem Netztarif.'
+  'Luftbild, Dachflächen und die Werte aus dem Solarkataster für Ihr Dach. Anlage kaufen, SolarFree mit Solarstrom ca.\u00a030\u00a0% unter dem Netztarif oder Dach verpachten.'
 
 export async function generateMetadata(
   _props: { params: Promise<{ locale: string; token: string }> },
@@ -276,12 +276,22 @@ function referencePhoto(reference: AdminReference): string | null {
   return isWebPhoto(reference.coverImageUrl) ? reference.coverImageUrl : null
 }
 
-const SOLARFREE_POINTS = [
-  'Wir planen, finanzieren, bauen und betreiben die Anlage.',
-  'Sie zahlen nur den Solarstrom, den Sie verbrauchen, ca.\u00a030\u00a0% unter dem Netztarif.',
-  'Betrieb, Wartung, Monitoring und Versicherung gehen auf unsere Kosten.',
-  'Nach Ablauf des Vertrags geht die Anlage kostenlos an Sie.',
-  'Liefert das Dach mehr Strom, als Sie brauchen, ist auch eine jährliche Dachpacht möglich.',
+const MODELS = [
+  {
+    title: 'Anlage kaufen',
+    text: 'Sie investieren selbst und werden Eigentümer der Anlage. Den Solarstrom nutzen Sie in Ihrem Gebäude und halten die Anlage langfristig selbst. Planung und Bau übernehmen wir, auf Wunsch auch Monitoring und Service.',
+    highlight: false,
+  },
+  {
+    title: 'SolarFree (Solar-Contracting)',
+    text: 'Wir planen, finanzieren, bauen und betreiben die Anlage. Sie zahlen nur den Solarstrom, den Sie verbrauchen, ca.\u00a030\u00a0% unter dem Netztarif. Betrieb, Wartung, Monitoring und Versicherung gehen auf unsere Kosten. Nach Ablauf des Vertrags geht die Anlage kostenlos an Sie.',
+    highlight: true,
+  },
+  {
+    title: 'Dach verpachten',
+    text: 'Sie stellen das Dach zur Verfügung und erhalten dafür eine jährliche Zahlung. Das passt, wenn das Dach mehr Strom liefert, als Sie selbst brauchen.',
+    highlight: false,
+  },
 ]
 
 export default async function DachPage({
@@ -461,24 +471,25 @@ export default async function DachPage({
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight">
-            SolarFree für Ihr Dach
+            Drei Modelle für Ihr Dach
           </h2>
-          <div className="rounded-2xl border-2 border-[#062E25] p-6 space-y-4">
-            <p className="text-lg font-semibold">
-              Unsere Dachvermietung ohne Investition
-            </p>
-            <ul className="space-y-3">
-              {SOLARFREE_POINTS.map(point => (
-                <li
-                  key={point}
-                  className="flex gap-3 text-base text-[#062E25]/80"
-                >
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#062E25]" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ol className="space-y-4">
+            {MODELS.map((model, index) => (
+              <li
+                key={model.title}
+                className={
+                  model.highlight
+                    ? 'rounded-2xl border-2 border-[#062E25] p-6 space-y-2'
+                    : 'rounded-2xl border border-[#062E25]/15 p-6 space-y-2'
+                }
+              >
+                <h3 className="text-lg font-semibold">
+                  {index + 1}. {model.title}
+                </h3>
+                <p className="text-base text-[#062E25]/80">{model.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {!inContact && <LandingActions token={token} />}

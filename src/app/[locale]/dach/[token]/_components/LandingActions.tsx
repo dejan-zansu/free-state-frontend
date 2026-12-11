@@ -75,7 +75,7 @@ export default function LandingActions({ token }: { token: string }) {
         id="landing-actions-heading"
         className="text-2xl font-bold tracking-tight"
       >
-        Richtofferte für SolarFree anfordern
+        Richtofferte anfordern
       </h2>
       <div className="rounded-2xl border border-[#062E25]/15 p-6">
         {status === 'done' ? (
@@ -86,8 +86,8 @@ export default function LandingActions({ token }: { token: string }) {
         ) : (
           <form onSubmit={submit} className="space-y-4">
             <p className="text-base text-[#062E25]/75">
-              Wir rechnen SolarFree für Ihr Dach durch und melden uns persönlich
-              bei Ihnen.
+              Wir rechnen das passende Modell für Ihr Dach durch und melden uns
+              persönlich bei Ihnen.
             </p>
             <div>
               <label htmlFor="offer-name" className={labelClass}>
