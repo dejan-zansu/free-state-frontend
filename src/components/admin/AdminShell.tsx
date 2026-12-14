@@ -19,7 +19,7 @@ import {
 import { PushNotificationToggle } from '@/components/admin/PushNotificationToggle'
 import { UploadPanel } from '@/components/admin/workspaces/UploadPanel'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
-import { ADMIN_COUNTRY, euroMessages } from '@/lib/admin-country'
+import { ADMIN_COUNTRY, euroMessages, takeAdminCountryNotice } from '@/lib/admin-country'
 import { useHasCapability } from '@/lib/capabilities'
 import { cn } from '@/lib/utils'
 import { useUser } from '@/stores/auth.store'
@@ -47,9 +47,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isInitialized || !user) return
-    if (sessionStorage.getItem('adminCountryNotice') !== 'missing') return
-    sessionStorage.removeItem('adminCountryNotice')
-    toast.error(t('missingAccount'))
+    const notice = takeAdminCountryNotice()
+    if (notice) toast.error(t(notice === 'missing' ? 'missingAccount' : 'unreachable'))
   }, [isInitialized, user, t])
 
   useEffect(() => {

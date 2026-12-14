@@ -11632,7 +11632,8 @@
       "label": "Country",
       "ch": "Switzerland",
       "at": "Austria",
-      "missingAccount": "There is no Austrian account for this e-mail. The admin shows Switzerland again."
+      "missingAccount": "There is no Austrian account for this e-mail. The admin shows Switzerland again.",
+      "unreachable": "Austria cannot be reached right now. The admin shows Switzerland again."
     }
   },
   "register": {

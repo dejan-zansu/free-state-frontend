@@ -1,6 +1,6 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios'
 
-import { bridgedPath, setAdminCountry } from './admin-country'
+import { bridgedPath, revertToSwitzerland } from './admin-country'
 
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080') + '/api'
 
@@ -74,10 +74,14 @@ api.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean }
 
+    const status = error.response?.status
     const errorCode = (error.response?.data as { error?: { code?: string } } | undefined)?.error?.code
-    if (error.response?.status === 403 && errorCode === 'AT_ACCOUNT_MISSING') {
-      sessionStorage.setItem('adminCountryNotice', 'missing')
-      setAdminCountry('ch')
+    if (status === 403 && errorCode === 'AT_ACCOUNT_MISSING') {
+      revertToSwitzerland('missing')
+      return new Promise(() => {})
+    }
+    if (originalRequest?.url?.startsWith('/at/auth/me') && (status !== 401 || originalRequest._retry)) {
+      revertToSwitzerland('unreachable')
       return new Promise(() => {})
     }
 

@@ -11632,7 +11632,8 @@
       "label": "Land",
       "ch": "Schweiz",
       "at": "Österreich",
-      "missingAccount": "Für diese E-Mail gibt es kein österreichisches Konto. Der Admin zeigt wieder die Schweiz."
+      "missingAccount": "Für diese E-Mail gibt es kein österreichisches Konto. Der Admin zeigt wieder die Schweiz.",
+      "unreachable": "Österreich ist gerade nicht erreichbar. Der Admin zeigt wieder die Schweiz."
     }
   },
   "register": {
