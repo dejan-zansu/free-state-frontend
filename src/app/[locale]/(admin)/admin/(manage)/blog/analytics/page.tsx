@@ -22,6 +22,7 @@ import {
 import { cn } from '@/lib/utils'
 import { adminService } from '@/services/admin.service'
 import type { BlogAnalytics, BlogPostAnalyticsRow } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const RANGE_OPTIONS = [30, 90, 365]
 
@@ -41,7 +42,7 @@ function isoDay(date: Date) {
 }
 
 function formatCount(value: number) {
-  return value.toLocaleString('de-CH')
+  return value.toLocaleString(ADMIN_LOCALE)
 }
 
 function formatPercent(value: number | null) {
@@ -56,12 +57,12 @@ function formatDuration(seconds: number | null) {
 }
 
 function formatPosition(value: number | null) {
-  return value === null ? '-' : value.toLocaleString('de-CH')
+  return value === null ? '-' : value.toLocaleString(ADMIN_LOCALE)
 }
 
 function formatDate(value: string | null) {
   if (!value) return '-'
-  return new Date(value).toLocaleDateString('de-CH', {
+  return new Date(value).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',

@@ -13,6 +13,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { adminOutreachService } from '@/services/admin-outreach.service'
 import type { OutboundProspectDetail } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export function CallFlagControl({
   prospect,
@@ -75,7 +76,7 @@ export function CallFlagControl({
                 ? t('checkedAt', {
                     date: new Date(
                       prospect.directoryCheckedAt
-                    ).toLocaleDateString('de-CH'),
+                    ).toLocaleDateString(ADMIN_LOCALE),
                   })
                 : t('hint')}
             </p>

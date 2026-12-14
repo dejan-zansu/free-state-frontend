@@ -34,6 +34,7 @@ import {
   PRIMARY_BUTTON,
   suggestedWonAmount,
 } from './leadUtils'
+import { ADMIN_CURRENCY } from '@/lib/admin-country'
 
 const LOST_REASONS = [
   'tooExpensive',
@@ -173,7 +174,7 @@ export function StatusChangeDialog({ lead, target, onClose }: Props) {
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base text-[#062E25]/75">
-                  CHF
+                  {ADMIN_CURRENCY}
                 </span>
                 <Input
                   id="status-won-amount"

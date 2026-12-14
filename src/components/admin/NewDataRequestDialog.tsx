@@ -38,6 +38,7 @@ import type {
   NewDataRequestInput,
   NewDataRequestItemInput,
 } from '@/types/data-request'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 interface Props {
   contractId: string
@@ -180,7 +181,7 @@ export function NewDataRequestDialog({ contractId, open, onClose }: Props) {
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {dueDate
-                    ? dueDate.toLocaleDateString('de-CH')
+                    ? dueDate.toLocaleDateString(ADMIN_LOCALE)
                     : t('pickDate')}
                   <ChevronDown
                     className={cn(

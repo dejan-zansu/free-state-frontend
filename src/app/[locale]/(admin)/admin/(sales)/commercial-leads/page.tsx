@@ -21,6 +21,7 @@ import {
   statusLabel, industryLabel, timelineLabel, legalFormLabel,
 } from '@/lib/commercial-lead-labels'
 import type { CommercialLeadListResponse, CommercialLeadOrigin, CommercialLeadStatus, CommercialIndustry, CommercialTimeline } from '@/types/commercial-lead'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const PAGE_SIZE = 20
 
@@ -193,10 +194,10 @@ export default function AdminCommercialLeadsPage() {
                         {l.assignedTo ? `${l.assignedTo.firstName} ${l.assignedTo.lastName}` : <span className="text-[#062E25]/75">{t('unassigned')}</span>}
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25]">
-                        {new Date(l.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(l.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25]">
-                        {l.nextFollowUpAt ? new Date(l.nextFollowUpAt).toLocaleDateString('de-CH') : '-'}
+                        {l.nextFollowUpAt ? new Date(l.nextFollowUpAt).toLocaleDateString(ADMIN_LOCALE) : '-'}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

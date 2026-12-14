@@ -17,6 +17,7 @@ import {
   adminSubsidyRatesService,
   type AdminSubsidyRateRow,
 } from '@/services/admin-subsidy-rates.service'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 function isActive(row: AdminSubsidyRateRow): boolean {
   const now = Date.now()
@@ -27,11 +28,11 @@ function isActive(row: AdminSubsidyRateRow): boolean {
 
 function fmtDate(iso: string | null): string {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('de-CH')
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE)
 }
 
 function fmtChf(n: number): string {
-  return n.toLocaleString('de-CH', {
+  return n.toLocaleString(ADMIN_LOCALE, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })

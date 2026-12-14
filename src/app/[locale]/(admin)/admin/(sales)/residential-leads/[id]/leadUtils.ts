@@ -2,6 +2,7 @@ import { isAxiosError } from 'axios'
 
 import { ACTIVE_STATUSES } from '@/lib/sales-lead'
 import type { SalesLeadDetail, SalesLeadStatus } from '@/types/sales-lead'
+import { ADMIN_CURRENCY } from '@/lib/admin-country'
 
 export const PRIMARY_BUTTON =
   'bg-[#062E25] hover:bg-[#062E25]/90 text-white text-base'
@@ -56,8 +57,8 @@ export function formatChfAmount(value: number): string {
   const fraction = cents % 100
   const grouped = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, "'")
   return fraction === 0
-    ? `CHF ${grouped}`
-    : `CHF ${grouped}.${String(fraction).padStart(2, '0')}`
+    ? `${ADMIN_CURRENCY} ${grouped}`
+    : `${ADMIN_CURRENCY} ${grouped}.${String(fraction).padStart(2, '0')}`
 }
 
 export function parseAmount(value: string): number | null {

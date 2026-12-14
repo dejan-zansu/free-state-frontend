@@ -43,6 +43,7 @@ import type {
   MarketingExperiments,
   UpdateExperimentInput,
 } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -247,7 +248,7 @@ export default function AdminMarketingExperimentsPage() {
                           {row.variants.length}
                         </TableCell>
                         <TableCell className="text-sm text-[#062E25] tabular-nums">
-                          {row.startAt ? new Date(row.startAt).toLocaleDateString('de-CH') : '-'}
+                          {row.startAt ? new Date(row.startAt).toLocaleDateString(ADMIN_LOCALE) : '-'}
                         </TableCell>
                         <TableCell className="text-sm text-[#062E25]/80 tabular-nums">
                           {running !== null ? t('runtimeDays', { count: running }) : '-'}

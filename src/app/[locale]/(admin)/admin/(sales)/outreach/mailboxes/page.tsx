@@ -46,6 +46,7 @@ import {
   type OutboundMailboxProvider,
   type OutboundMailboxStatus,
 } from '@/types/outreach/owner-first'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const QUERY_KEY = ['admin', 'outreach', 'mailboxes']
 
@@ -61,7 +62,7 @@ const EDITABLE_STATUSES = ['SETUP', 'WARMING', 'ACTIVE', 'RETIRED'] as const
 
 function formatTime(value: string | null): string {
   if (!value) return '-'
-  return new Date(value).toLocaleString('de-CH', {
+  return new Date(value).toLocaleString(ADMIN_LOCALE, {
     timeZone: 'Europe/Zurich',
     dateStyle: 'short',
     timeStyle: 'short',

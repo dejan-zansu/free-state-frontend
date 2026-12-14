@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/admin/StatusBadge'
 import { dataRequestService } from '@/services/data-request.service'
 import { NewDataRequestDialog } from '@/components/admin/NewDataRequestDialog'
 import type { DataRequest } from '@/types/data-request'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 interface Props {
   contractId: string
@@ -65,11 +66,11 @@ export function DataRequestsCard({ contractId, canCreate }: Props) {
                 <div className="flex flex-col">
                   <span className="text-sm font-medium text-[#062E25]">{r.title}</span>
                   <span className="text-sm text-[#062E25]/75">
-                    {new Date(r.createdAt).toLocaleDateString('de-CH')}
+                    {new Date(r.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                     {r.dueDate &&
-                      ` · ${t('dueShort', { date: new Date(r.dueDate).toLocaleDateString('de-CH') })}`}
+                      ` · ${t('dueShort', { date: new Date(r.dueDate).toLocaleDateString(ADMIN_LOCALE) })}`}
                     {r.submittedAt &&
-                      ` · ${t('submittedShort', { date: new Date(r.submittedAt).toLocaleDateString('de-CH') })}`}
+                      ` · ${t('submittedShort', { date: new Date(r.submittedAt).toLocaleDateString(ADMIN_LOCALE) })}`}
                   </span>
                 </div>
                 <StatusBadge status={r.status} />

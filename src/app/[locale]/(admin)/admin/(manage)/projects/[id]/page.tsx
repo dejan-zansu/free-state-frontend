@@ -31,6 +31,7 @@ import {
 import { adminEquipmentService } from '@/services/admin-equipment.service'
 import { adminService } from '@/services/admin.service'
 import type { AdminProjectDetail, AdminSendOfferResult } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminProjectDetailPage() {
   const params = useParams()
@@ -265,7 +266,7 @@ export default function AdminProjectDetailPage() {
                 </label>
                 <p className="font-medium text-[#062E25]">
                   {user.dateOfBirth
-                    ? new Date(user.dateOfBirth).toLocaleDateString('de-CH')
+                    ? new Date(user.dateOfBirth).toLocaleDateString(ADMIN_LOCALE)
                     : '-'}
                 </p>
               </div>

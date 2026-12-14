@@ -59,6 +59,7 @@ import type {
   LinkedinAgentLogItem,
   LinkedinTouchItem,
 } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 type TabKey =
   | 'today'
@@ -86,7 +87,7 @@ function isLinkedinUrl(url: string | null): url is string {
 
 function formatDate(iso: string | null) {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('de-CH', {
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -94,7 +95,7 @@ function formatDate(iso: string | null) {
 }
 
 function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString('de-CH', {
+  return new Date(iso).toLocaleString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     hour: '2-digit',
@@ -103,7 +104,7 @@ function formatDateTime(iso: string) {
 }
 
 function formatTime(iso: string) {
-  return new Date(iso).toLocaleTimeString('de-CH', {
+  return new Date(iso).toLocaleTimeString(ADMIN_LOCALE, {
     hour: '2-digit',
     minute: '2-digit',
   })
@@ -191,7 +192,7 @@ function ProspectCells({ p }: { p: LinkedinProspectCard }) {
       </TableCell>
       <TableCell className="align-top tabular-nums whitespace-nowrap">
         {p.roofKwhYear != null
-          ? `${Math.round(p.roofKwhYear / 1000).toLocaleString('de-CH')} MWh`
+          ? `${Math.round(p.roofKwhYear / 1000).toLocaleString(ADMIN_LOCALE)} MWh`
           : '-'}
         {p.imageryVerdict === 'unclear' && (
           <p className="inline-flex px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
@@ -1097,7 +1098,7 @@ function PostsTab({
       : '-'
   const stat = (post: LinkedinPostItem, value: number | null) =>
     post.status === 'PUBLISHED' && value !== null
-      ? value.toLocaleString('de-CH')
+      ? value.toLocaleString(ADMIN_LOCALE)
       : '-'
   const targetLabel = (post: LinkedinPostItem) =>
     t(`posts.targets.${post.target === 'PAGE' ? 'PAGE' : 'PROFILE'}`)

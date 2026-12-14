@@ -15,6 +15,7 @@ import {
   adminInspectionsService,
   type AdminInspectionDetail,
 } from '@/services/admin-technical-inspections.service'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 function num(v: string): number | null {
   const n = Number(v.replace(',', '.'))
@@ -23,7 +24,7 @@ function num(v: string): number | null {
 
 function fmtDate(iso: string | null): string {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('de-CH')
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE)
 }
 
 function toDateInputValue(iso: string | null): string {

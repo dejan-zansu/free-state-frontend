@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { adminWorkspaceService } from '@/services/admin-workspace.service'
 import type { WorkspaceDetail } from '@/types/workspace'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 interface ActivityTabProps {
   workspace: WorkspaceDetail
@@ -85,7 +86,7 @@ export function ActivityTab({ workspace }: ActivityTabProps) {
                       {t(`activity.types.${activity.type}`)}
                     </p>
                     <span className="text-sm text-[#062E25]/75">
-                      {new Date(activity.createdAt).toLocaleString('de-CH')}
+                      {new Date(activity.createdAt).toLocaleString(ADMIN_LOCALE)}
                     </span>
                   </div>
                   <p className="text-sm text-[#062E25]/75">

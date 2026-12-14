@@ -14,11 +14,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { outreachLettersService } from '@/services/outreach/letters.service'
 import type { OutboundProspectDetail } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const CANCELLABLE = new Set(['QUEUED', 'RENDERED', 'SUBMITTED'])
 
 function day(value: string | null): string {
-  return value ? new Date(value).toLocaleDateString('de-CH') : '-'
+  return value ? new Date(value).toLocaleDateString(ADMIN_LOCALE) : '-'
 }
 
 export function LetterPanel(props: { prospect: OutboundProspectDetail }) {

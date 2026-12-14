@@ -9,15 +9,16 @@ import type {
   LookupProspectSummary,
   TerravisExtract,
 } from '@/types/outreach/owner-lookup'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 export function chf(value: number | null | undefined): string {
   if (value == null) return '-'
-  return `CHF ${value.toLocaleString('de-CH', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
+  return `${ADMIN_CURRENCY} ${value.toLocaleString(ADMIN_LOCALE, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
 }
 
 export function dateTime(iso: string | null | undefined): string {
   if (!iso) return '-'
-  return new Date(iso).toLocaleString('de-CH', {
+  return new Date(iso).toLocaleString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -27,7 +28,7 @@ export function dateTime(iso: string | null | undefined): string {
 }
 
 export function kwh(value: number | null | undefined): string {
-  return value == null ? '-' : `${value.toLocaleString('de-CH')} kWh`
+  return value == null ? '-' : `${value.toLocaleString(ADMIN_LOCALE)} kWh`
 }
 
 export function address(

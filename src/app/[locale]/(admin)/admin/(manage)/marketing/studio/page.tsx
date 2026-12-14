@@ -28,6 +28,7 @@ import type {
   MarketingStudioDraft,
   MarketingStudioDrafts,
 } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const CHANNEL_CLASSES: Record<MarketingSocialPlatform, string> = {
   INSTAGRAM: 'bg-pink-100 text-pink-700',
@@ -121,7 +122,7 @@ function PendingDraftCard({
             </Badge>
           )}
           <span className="text-sm text-[#062E25]/75 ml-auto">
-            {new Date(draft.createdAt).toLocaleDateString('de-CH')}
+            {new Date(draft.createdAt).toLocaleDateString(ADMIN_LOCALE)}
           </span>
         </div>
 
@@ -193,7 +194,7 @@ function ReadOnlyDraftCard({ draft }: { draft: MarketingStudioDraft }) {
             </Badge>
           )}
           <span className="text-sm text-[#062E25]/75 ml-auto">
-            {new Date(draft.createdAt).toLocaleDateString('de-CH')}
+            {new Date(draft.createdAt).toLocaleDateString(ADMIN_LOCALE)}
           </span>
         </div>
         <p className="text-sm text-[#062E25]/80 whitespace-pre-wrap max-h-40 overflow-y-auto mb-3">
@@ -202,7 +203,7 @@ function ReadOnlyDraftCard({ draft }: { draft: MarketingStudioDraft }) {
         {draft.scheduledFor && (
           <p className="text-sm text-[#062E25]">
             {t('scheduledForLabel', {
-              date: new Date(draft.scheduledFor).toLocaleString('de-CH'),
+              date: new Date(draft.scheduledFor).toLocaleString(ADMIN_LOCALE),
             })}
           </p>
         )}

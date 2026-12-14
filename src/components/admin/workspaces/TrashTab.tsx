@@ -33,6 +33,7 @@ import type {
 } from '@/types/workspace'
 
 import { FileIcon } from './FileIcon'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 function extractErrorCode(error: unknown): string | undefined {
   return (error as { response?: { data?: { error?: { code?: string } } } })
@@ -152,7 +153,7 @@ export function TrashTab({ workspace }: TrashTabProps) {
                       <TableCell className="text-sm text-[#062E25]/75">
                         {folder.deletedAt
                           ? new Date(folder.deletedAt).toLocaleDateString(
-                              'de-CH'
+                              ADMIN_LOCALE
                             )
                           : '-'}
                       </TableCell>
@@ -203,7 +204,7 @@ export function TrashTab({ workspace }: TrashTabProps) {
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25]/75">
                         {file.deletedAt
-                          ? new Date(file.deletedAt).toLocaleDateString('de-CH')
+                          ? new Date(file.deletedAt).toLocaleDateString(ADMIN_LOCALE)
                           : '-'}
                       </TableCell>
                       <TableCell className="flex justify-end gap-2">

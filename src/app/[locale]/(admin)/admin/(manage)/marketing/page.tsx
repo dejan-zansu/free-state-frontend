@@ -32,6 +32,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { adminMarketingService } from '@/services/admin-marketing.service'
 import type { MarketingAlertSeverity, MarketingOverview } from '@/types/admin-marketing'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const SOURCE_COLORS = ['#178f63', '#2a78d6', '#eda100', '#4a3aa7', '#e34948']
 const OTHER_COLOR = '#8a8781'
@@ -44,11 +45,11 @@ const SEVERITY_CLASSES: Record<MarketingAlertSeverity, string> = {
 }
 
 function formatDay(date: string) {
-  return new Date(date).toLocaleDateString('de-CH', { day: '2-digit', month: '2-digit' })
+  return new Date(date).toLocaleDateString(ADMIN_LOCALE, { day: '2-digit', month: '2-digit' })
 }
 
 function formatChf(value: number) {
-  return value.toLocaleString('de-CH', { maximumFractionDigits: 2 })
+  return value.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 2 })
 }
 
 export default function AdminMarketingOverviewPage() {
@@ -225,7 +226,7 @@ export default function AdminMarketingOverviewPage() {
           <CardContent className="p-5">
             <p className="text-sm text-[#062E25] mb-2">{t('cplTile')}</p>
             <p className="text-2xl font-bold text-[#062E25] mb-1">
-              {cpl.valueChf !== null ? `CHF ${formatChf(cpl.valueChf)}` : '-'}
+              {cpl.valueChf !== null ? `${ADMIN_CURRENCY} ${formatChf(cpl.valueChf)}` : '-'}
             </p>
             <p className="text-sm text-[#062E25]">
               {cpl.targetChf !== null
@@ -253,7 +254,7 @@ export default function AdminMarketingOverviewPage() {
             <p className="text-sm text-[#062E25] mb-2">{t('funnelTile')}</p>
             <p className="text-2xl font-bold text-[#062E25] mb-1">
               {funnel.ratePct !== null
-                ? `${funnel.ratePct.toLocaleString('de-CH', { maximumFractionDigits: 1 })} %`
+                ? `${funnel.ratePct.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 1 })} %`
                 : '-'}
             </p>
             <p className="text-sm text-[#062E25]">
@@ -347,7 +348,7 @@ export default function AdminMarketingOverviewPage() {
                   {data.events.map((event) => (
                     <div key={event.id} className="flex items-center gap-3 text-sm">
                       <span className="text-[#062E25]/75 w-20 shrink-0">
-                        {new Date(event.date).toLocaleDateString('de-CH')}
+                        {new Date(event.date).toLocaleDateString(ADMIN_LOCALE)}
                       </span>
                       <StatusBadge status={event.type} />
                       <span className="text-[#062E25]/80 truncate">{event.title}</span>
@@ -375,7 +376,7 @@ export default function AdminMarketingOverviewPage() {
             {data.latestDigest ? (
               <>
                 <p className="text-sm text-[#062E25]/75 mb-2">
-                  {new Date(data.latestDigest.date).toLocaleDateString('de-CH')}
+                  {new Date(data.latestDigest.date).toLocaleDateString(ADMIN_LOCALE)}
                 </p>
                 <pre className="whitespace-pre-wrap font-sans text-sm text-[#062E25]/80 max-h-[28rem] overflow-y-auto">
                   {data.latestDigest.markdown}

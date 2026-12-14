@@ -37,6 +37,7 @@ import type {
   LetterSettings,
   SubmitDueResponse,
 } from '@/types/outreach/letters'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const CANCELLABLE = new Set<OutboundLetterStatus>([
   'QUEUED',
@@ -45,7 +46,7 @@ const CANCELLABLE = new Set<OutboundLetterStatus>([
 ])
 
 function day(value: string | null): string {
-  return value ? new Date(value).toLocaleDateString('de-CH') : '-'
+  return value ? new Date(value).toLocaleDateString(ADMIN_LOCALE) : '-'
 }
 
 function swiss(value: number | null): string {

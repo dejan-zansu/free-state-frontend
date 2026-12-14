@@ -31,6 +31,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { adminMarketingService } from '@/services/admin-marketing.service'
 import type { MarketingCompetitors } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -193,7 +194,7 @@ export default function AdminMarketingCompetitorsPage() {
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25]">
                         {row.lastPageDiffAt
-                          ? new Date(row.lastPageDiffAt).toLocaleDateString('de-CH')
+                          ? new Date(row.lastPageDiffAt).toLocaleDateString(ADMIN_LOCALE)
                           : '-'}
                       </TableCell>
                       <TableCell onClick={(e) => e.stopPropagation()}>

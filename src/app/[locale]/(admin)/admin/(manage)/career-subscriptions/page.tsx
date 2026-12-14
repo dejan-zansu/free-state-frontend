@@ -18,6 +18,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminCareerSubscription } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminCareerSubscriptionsPage() {
   const t = useTranslations('admin.careerSubscriptions')
@@ -87,7 +88,7 @@ export default function AdminCareerSubscriptionsPage() {
                         {sub.locale}
                       </TableCell>
                       <TableCell className="text-[#062E25] text-base">
-                        {new Date(sub.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(sub.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                     </TableRow>
                   ))}

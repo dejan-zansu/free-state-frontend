@@ -22,6 +22,7 @@ import type {
   MarketingPlatform,
   MarketingSettings,
 } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const COLUMN_COUNT = 15
 
@@ -31,16 +32,16 @@ const PLATFORM_PILL_CLASSES: Record<MarketingPlatform, string> = {
 }
 
 function formatChf(value: number) {
-  return value.toLocaleString('de-CH', { maximumFractionDigits: 2 })
+  return value.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 2 })
 }
 
 function formatCount(value: number) {
-  return value.toLocaleString('de-CH')
+  return value.toLocaleString(ADMIN_LOCALE)
 }
 
 function formatPct(value: number | null) {
   if (value === null) return '-'
-  return `${value.toLocaleString('de-CH', { maximumFractionDigits: 2 })} %`
+  return `${value.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 2 })} %`
 }
 
 function cplClass(value: number | null, target: number | null) {
@@ -209,7 +210,7 @@ export default function AdminMarketingCampaignsPage() {
                   {line.at
                     ? t('lastSyncPlatform', {
                         platform: platformLabel(line.platform),
-                        date: new Date(line.at).toLocaleString('de-CH'),
+                        date: new Date(line.at).toLocaleString(ADMIN_LOCALE),
                       })
                     : t('neverSyncedPlatform', { platform: platformLabel(line.platform) })}
                 </p>

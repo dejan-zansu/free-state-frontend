@@ -21,6 +21,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { dataRequestService } from '@/services/data-request.service'
 import type { AdminDataRequestDetail } from '@/types/data-request'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminDataRequestDetailPage() {
   const params = useParams()
@@ -91,7 +92,7 @@ export default function AdminDataRequestDetailPage() {
       )}
       {request.dueDate && (
         <p className="text-sm text-[#062E25] mb-6">
-          {t('due', { date: new Date(request.dueDate).toLocaleDateString('de-CH') })}
+          {t('due', { date: new Date(request.dueDate).toLocaleDateString(ADMIN_LOCALE) })}
         </p>
       )}
 

@@ -20,6 +20,7 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { adminService } from '@/services/admin.service'
 import type { AdminInquiry } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const INQUIRY_STATUSES = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED']
 
@@ -99,7 +100,7 @@ export default function AdminMaintenanceInquiryDetailPage() {
                 <div>
                   <label className="text-sm text-[#062E25]">{t('created')}</label>
                   <p className="font-medium text-[#062E25]">
-                    {new Date(inquiry.createdAt).toLocaleDateString('de-CH', {
+                    {new Date(inquiry.createdAt).toLocaleDateString(ADMIN_LOCALE, {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',

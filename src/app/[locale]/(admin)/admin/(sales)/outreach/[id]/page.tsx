@@ -54,6 +54,7 @@ import type {
 import {
   OUTBOUND_CHANNELS, QRL_CRITERIA, type OutboundChannel, type QrlCriterion,
 } from '@/types/outreach/owner-first'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 function splitComposedText(text: string, draftBody: string): { head: string; tail: string | null } {
   for (const candidate of [draftBody, draftBody.trimEnd(), draftBody.trim()]) {
@@ -362,7 +363,7 @@ function LinkedinCard({ prospect }: { prospect: OutboundProspectDetail }) {
           <p className="text-[#062E25]/75">
             {t('touchBy', {
               name: `${touch.sender.user.firstName} ${touch.sender.user.lastName}`.trim(),
-              date: new Date(touch.requestedAt).toLocaleDateString('de-CH'),
+              date: new Date(touch.requestedAt).toLocaleDateString(ADMIN_LOCALE),
             })}
           </p>
           {touch.replyOutcome && <p className="text-[#062E25]/75">{t(`outcomes.${touch.replyOutcome}`)}</p>}
@@ -453,7 +454,7 @@ function RoofCard({ prospect }: { prospect: OutboundProspectDetail }) {
       <div className="space-y-1">
         <Row label={t('roofArea')}>
           {prospect.roofAreaM2 != null
-            ? `${Math.round(Number(prospect.roofAreaM2)).toLocaleString('de-CH')} m²`
+            ? `${Math.round(Number(prospect.roofAreaM2)).toLocaleString(ADMIN_LOCALE)} m²`
             : '-'}
         </Row>
         <Row label={tw('facts.potential')}>
@@ -471,13 +472,13 @@ function RoofCard({ prospect }: { prospect: OutboundProspectDetail }) {
           </Row>
         )}
         <Row label={t('pvCheckedAt')}>
-          {prospect.pvCheckedAt ? new Date(prospect.pvCheckedAt).toLocaleDateString('de-CH') : '-'}
+          {prospect.pvCheckedAt ? new Date(prospect.pvCheckedAt).toLocaleDateString(ADMIN_LOCALE) : '-'}
         </Row>
         {prospect.linkOpens.map((open) => (
           <Row key={open.kind} label={t(open.kind === 'roof' ? 'linkOpenedRoof' : 'linkOpenedReference')}>
             {t('linkOpenedValue', {
               views: open.views,
-              last: new Date(open.lastAt).toLocaleString('de-CH', {
+              last: new Date(open.lastAt).toLocaleString(ADMIN_LOCALE, {
                 day: '2-digit',
                 month: '2-digit',
                 hour: '2-digit',
@@ -503,8 +504,8 @@ function RoofCard({ prospect }: { prospect: OutboundProspectDetail }) {
             <Sun className="w-4 h-4 shrink-0 text-amber-500" />
             {t('segmentsSummary', {
               count: segments.length,
-              area: suitableArea.toLocaleString('de-CH'),
-              mwh: suitableMwh.toLocaleString('de-CH'),
+              area: suitableArea.toLocaleString(ADMIN_LOCALE),
+              mwh: suitableMwh.toLocaleString(ADMIN_LOCALE),
             })}
           </p>
           <p className="text-[#062E25]/60">{tw('facts.potentialHint')}</p>
@@ -526,7 +527,7 @@ function RoofCard({ prospect }: { prospect: OutboundProspectDetail }) {
                   {segments.map((s, i) => (
                     <TableRow key={i} className={cn((s.suitabilityClass ?? 0) < 3 && 'text-[#062E25]/40')}>
                       <TableCell className="text-right tabular-nums">
-                        {s.area != null ? Math.round(s.area).toLocaleString('de-CH') : '-'}
+                        {s.area != null ? Math.round(s.area).toLocaleString(ADMIN_LOCALE) : '-'}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
                         {s.tilt != null ? `${s.tilt}°` : '-'}
@@ -565,7 +566,7 @@ function WebsiteTextCard({ prospect }: { prospect: OutboundProspectDetail }) {
         </>
       ) : (
         <button onClick={() => setOpen(true)} className="text-blue-600 hover:underline mt-2 block">
-          {t('websiteTextShow', { chars: text.length.toLocaleString('de-CH') })}
+          {t('websiteTextShow', { chars: text.length.toLocaleString(ADMIN_LOCALE) })}
         </button>
       )}
     </CardContent></Card>
@@ -1272,7 +1273,7 @@ function ActivityRow({ group }: { group: ActivityGroup }) {
     chips.push(tf('companies', { count: payload.companies.length }))
   }
   if (typeof payload.garea === 'number') {
-    chips.push(`${Math.round(payload.garea).toLocaleString('de-CH')} m²`)
+    chips.push(`${Math.round(payload.garea).toLocaleString(ADMIN_LOCALE)} m²`)
   }
 
   const osmName = asText(payload.osmName)
@@ -1314,7 +1315,7 @@ function ActivityRow({ group }: { group: ActivityGroup }) {
           )}
         </p>
         <span className="text-[#062E25]/60 whitespace-nowrap">
-          {new Date(group.createdAt).toLocaleString('de-CH')}
+          {new Date(group.createdAt).toLocaleString(ADMIN_LOCALE)}
           {group.actor ? ` · ${group.actor.firstName} ${group.actor.lastName}` : ''}
         </span>
       </div>

@@ -18,6 +18,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminNewsletterSubscription } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminNewsletterPage() {
   const t = useTranslations('admin.newsletter')
@@ -70,7 +71,7 @@ export default function AdminNewsletterPage() {
                         {sub.email}
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(sub.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(sub.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                     </TableRow>
                   ))}

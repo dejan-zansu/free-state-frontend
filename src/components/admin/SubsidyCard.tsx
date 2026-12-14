@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { adminProjectService, type SubsidyStatusValue, type UpdateSubsidyInput } from '@/services/admin-project.service'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const STATUSES: SubsidyStatusValue[] = [
   'NOT_STARTED',
@@ -61,7 +62,7 @@ export function SubsidyCard({ projectId, initial }: Props) {
         <h3 className="text-base font-medium">{t('title')}</h3>
         {form.estimatedSubsidyChf !== null ? (
           <span className="text-sm text-slate-500">
-            {t('estimated')}: CHF {form.estimatedSubsidyChf.toLocaleString('de-CH')}
+            {t('estimated')}: {ADMIN_CURRENCY} {form.estimatedSubsidyChf.toLocaleString(ADMIN_LOCALE)}
           </span>
         ) : null}
       </header>

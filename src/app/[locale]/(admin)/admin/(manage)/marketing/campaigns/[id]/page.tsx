@@ -46,6 +46,7 @@ import type {
   CampaignDetail,
   MarketingPlatform,
 } from '@/types/admin-marketing'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 type CampaignAd = CampaignDetail['ads'][number]
 
@@ -85,7 +86,7 @@ const TOOLTIP_ITEM_STYLE = { color: '#062E25' }
 const CHART_MARGIN = { top: 4, right: 8, left: 0, bottom: 0 }
 
 function formatChf(value: number) {
-  return value.toLocaleString('de-CH', { maximumFractionDigits: 2 })
+  return value.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 2 })
 }
 
 function formatMaybeChf(value: number | null) {
@@ -93,7 +94,7 @@ function formatMaybeChf(value: number | null) {
 }
 
 function formatCount(value: number) {
-  return value.toLocaleString('de-CH')
+  return value.toLocaleString(ADMIN_LOCALE)
 }
 
 function formatMaybeCount(value: number | null) {
@@ -102,11 +103,11 @@ function formatMaybeCount(value: number | null) {
 
 function formatPct(value: number | null) {
   if (value === null) return '-'
-  return `${value.toLocaleString('de-CH', { maximumFractionDigits: 2 })} %`
+  return `${value.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 2 })} %`
 }
 
 function formatDay(date: string) {
-  return new Date(date).toLocaleDateString('de-CH', {
+  return new Date(date).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     timeZone: 'UTC',
@@ -114,7 +115,7 @@ function formatDay(date: string) {
 }
 
 function formatFullDay(date: string) {
-  return new Date(date).toLocaleDateString('de-CH', {
+  return new Date(date).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -187,7 +188,7 @@ function BreakdownRows({
             )}
           </div>
           <span className="shrink-0 text-sm tabular-nums text-[#062E25] text-right whitespace-nowrap">
-            CHF {formatChf(row.spendChf)} · {formatPct(row.ctrPct)}
+            {ADMIN_CURRENCY} {formatChf(row.spendChf)} · {formatPct(row.ctrPct)}
             {row.extra ? ` · ${row.extra}` : ''}
           </span>
         </div>
@@ -239,7 +240,7 @@ function GoogleAdCard({
         : '-'
 
   const stats = [
-    { label: t('detail.spend'), value: `CHF ${formatChf(ad.spendChf)}` },
+    { label: t('detail.spend'), value: `${ADMIN_CURRENCY} ${formatChf(ad.spendChf)}` },
     { label: t('detail.impressions'), value: formatCount(ad.impressions) },
     { label: t('detail.clicks'), value: formatCount(ad.clicks) },
     { label: t('detail.ctr'), value: formatPct(ad.ctrPct) },
@@ -512,7 +513,7 @@ export default function AdminMarketingCampaignDetailPage() {
       : null,
     campaign.createdTime !== null
       ? t('detail.createdOn', {
-          date: new Date(campaign.createdTime).toLocaleDateString('de-CH'),
+          date: new Date(campaign.createdTime).toLocaleDateString(ADMIN_LOCALE),
         })
       : null,
   ]
@@ -523,7 +524,7 @@ export default function AdminMarketingCampaignDetailPage() {
     ? [
         {
           label: t('detail.spend'),
-          value: `CHF ${formatChf(totals.spendChf)}`,
+          value: `${ADMIN_CURRENCY} ${formatChf(totals.spendChf)}`,
           sub: t('detail.impressionsSub', {
             count: formatCount(totals.impressions),
           }),
@@ -533,7 +534,7 @@ export default function AdminMarketingCampaignDetailPage() {
         {
           label: t('detail.cpc'),
           value:
-            totals.cpcChf !== null ? `CHF ${formatChf(totals.cpcChf)}` : '-',
+            totals.cpcChf !== null ? `${ADMIN_CURRENCY} ${formatChf(totals.cpcChf)}` : '-',
         },
         {
           label: t('detail.sessions'),
@@ -550,7 +551,7 @@ export default function AdminMarketingCampaignDetailPage() {
           label: t('detail.costPerSignup'),
           value:
             totals.costPerSignupChf !== null
-              ? `CHF ${formatChf(totals.costPerSignupChf)}`
+              ? `${ADMIN_CURRENCY} ${formatChf(totals.costPerSignupChf)}`
               : '-',
         },
         {
@@ -559,7 +560,7 @@ export default function AdminMarketingCampaignDetailPage() {
           sub:
             totals.conversions !== null
               ? t('detail.conversionsSub', {
-                  count: totals.conversions.toLocaleString('de-CH', {
+                  count: totals.conversions.toLocaleString(ADMIN_LOCALE, {
                     maximumFractionDigits: 1,
                   }),
                 })
@@ -569,7 +570,7 @@ export default function AdminMarketingCampaignDetailPage() {
     : [
         {
           label: t('detail.spend'),
-          value: `CHF ${formatChf(totals.spendChf)}`,
+          value: `${ADMIN_CURRENCY} ${formatChf(totals.spendChf)}`,
         },
         {
           label: t('detail.clicks'),
@@ -593,7 +594,7 @@ export default function AdminMarketingCampaignDetailPage() {
           label: t('trueCpl'),
           value:
             totals.trueCplChf !== null
-              ? `CHF ${formatChf(totals.trueCplChf)}`
+              ? `${ADMIN_CURRENCY} ${formatChf(totals.trueCplChf)}`
               : '-',
         },
         { label: t('detail.signups'), value: formatCount(totals.signups) },
@@ -601,7 +602,7 @@ export default function AdminMarketingCampaignDetailPage() {
           label: t('detail.costPerSignup'),
           value:
             totals.costPerSignupChf !== null
-              ? `CHF ${formatChf(totals.costPerSignupChf)}`
+              ? `${ADMIN_CURRENCY} ${formatChf(totals.costPerSignupChf)}`
               : '-',
         },
         { label: t('detail.consults'), value: formatCount(totals.consults) },
@@ -747,7 +748,7 @@ export default function AdminMarketingCampaignDetailPage() {
         <p className="text-sm text-[#062E25]/75 ml-auto">
           {data.lastSyncAt
             ? t('lastSync', {
-                date: new Date(data.lastSyncAt).toLocaleString('de-CH'),
+                date: new Date(data.lastSyncAt).toLocaleString(ADMIN_LOCALE),
               })
             : t('neverSynced')}
         </p>
@@ -809,7 +810,7 @@ export default function AdminMarketingCampaignDetailPage() {
                       contentStyle={TOOLTIP_STYLE}
                       itemStyle={TOOLTIP_ITEM_STYLE}
                       labelFormatter={value => formatFullDay(String(value))}
-                      formatter={value => `CHF ${formatChf(Number(value))}`}
+                      formatter={value => `${ADMIN_CURRENCY} ${formatChf(Number(value))}`}
                     />
                     <Bar
                       dataKey="spendChf"
@@ -1261,7 +1262,7 @@ export default function AdminMarketingCampaignDetailPage() {
                   >
                     <span className="font-medium">{ad.name}</span>
                     <span className="tabular-nums">
-                      {t('detail.spend')} CHF {formatChf(ad.spendChf)}
+                      {t('detail.spend')} {ADMIN_CURRENCY} {formatChf(ad.spendChf)}
                     </span>
                     <span className="tabular-nums">
                       {t('detail.impressions')} {formatCount(ad.impressions)}
@@ -1471,7 +1472,7 @@ export default function AdminMarketingCampaignDetailPage() {
                         </TableCell>
                         <TableCell className="text-right tabular-nums text-[#062E25]">
                           {keyword.conversions !== null
-                            ? keyword.conversions.toLocaleString('de-CH', {
+                            ? keyword.conversions.toLocaleString(ADMIN_LOCALE, {
                                 maximumFractionDigits: 1,
                               })
                             : '-'}
@@ -1580,7 +1581,7 @@ export default function AdminMarketingCampaignDetailPage() {
                         </TableCell>
                         <TableCell className="text-right tabular-nums text-[#062E25]">
                           {row.conversions !== null
-                            ? row.conversions.toLocaleString('de-CH', {
+                            ? row.conversions.toLocaleString(ADMIN_LOCALE, {
                                 maximumFractionDigits: 1,
                               })
                             : '-'}
@@ -1684,7 +1685,7 @@ export default function AdminMarketingCampaignDetailPage() {
                       extra:
                         row.conversions !== null &&
                         row.conversions !== undefined
-                          ? `${row.conversions.toLocaleString('de-CH', { maximumFractionDigits: 1 })} ${t('detail.conversions')}`
+                          ? `${row.conversions.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 1 })} ${t('detail.conversions')}`
                           : undefined,
                     }))}
                     emptyLabel={t('detail.breakdownNoData')}
@@ -1722,7 +1723,7 @@ export default function AdminMarketingCampaignDetailPage() {
                     ? t('lastSync', {
                         date: new Date(
                           dataSources.ga4.lastSyncAt
-                        ).toLocaleString('de-CH'),
+                        ).toLocaleString(ADMIN_LOCALE),
                       })
                     : t('neverSynced')}
                 </span>
@@ -1748,7 +1749,7 @@ export default function AdminMarketingCampaignDetailPage() {
                     ? t('lastSync', {
                         date: new Date(
                           dataSources.googleAds.lastSyncAt
-                        ).toLocaleString('de-CH'),
+                        ).toLocaleString(ADMIN_LOCALE),
                       })
                     : t('neverSynced')}
                 </span>

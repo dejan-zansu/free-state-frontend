@@ -17,6 +17,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { ImageUpload } from '@/components/admin/ImageUpload'
 import { adminEquipmentService } from '@/services/admin-equipment.service'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const EQUIPMENT_TYPES = [
   { value: 'SOLAR_PANEL', label: 'Solar Panel' },
@@ -67,7 +68,7 @@ export default function AdminPackageDetailPage() {
   const [maxCapacityKwp, setMaxCapacityKwp] = useState('')
   const [contractTermYears, setContractTermYears] = useState('35')
   const [pricePerKwp, setPricePerKwp] = useState('')
-  const [currency, setCurrency] = useState('CHF')
+  const [currency, setCurrency] = useState(ADMIN_CURRENCY)
   const [displayOrder, setDisplayOrder] = useState('0')
   const [isActive, setIsActive] = useState(true)
   const [highlightedFeature, setHighlightedFeature] = useState('')
@@ -105,7 +106,7 @@ export default function AdminPackageDetailPage() {
       setMaxCapacityKwp(data.maxCapacityKwp?.toString() || '')
       setContractTermYears(data.contractTermYears?.toString() || '35')
       setPricePerKwp(data.pricePerKwp?.toString() || '')
-      setCurrency(data.currency || 'CHF')
+      setCurrency(data.currency || ADMIN_CURRENCY)
       setDisplayOrder(data.displayOrder?.toString() || '0')
       setIsActive(data.isActive ?? true)
       setHighlightedFeature(data.highlightedFeature || '')
@@ -676,13 +677,13 @@ export default function AdminPackageDetailPage() {
                             <tr key={size} className="border-b last:border-0">
                               <td className="py-2 px-3">{size} kWp</td>
                               <td className="py-2 px-3 text-right">
-                                {Math.round(gross).toLocaleString('de-CH')}
+                                {Math.round(gross).toLocaleString(ADMIN_LOCALE)}
                               </td>
                               <td className="py-2 px-3 text-right text-green-700">
-                                -{Math.round(subsidy).toLocaleString('de-CH')}
+                                -{Math.round(subsidy).toLocaleString(ADMIN_LOCALE)}
                               </td>
                               <td className="py-2 px-3 text-right font-medium">
-                                {Math.round(net).toLocaleString('de-CH')}
+                                {Math.round(net).toLocaleString(ADMIN_LOCALE)}
                               </td>
                             </tr>
                           )

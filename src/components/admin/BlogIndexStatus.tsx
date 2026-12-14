@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 type IndexState = 'indexed' | 'notIndexed' | 'indexUnknown'
 
@@ -27,7 +28,7 @@ function indexState(verdict: string | null): IndexState {
 }
 
 function formatDate(value: string) {
-  return new Date(value).toLocaleDateString('de-CH', {
+  return new Date(value).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',

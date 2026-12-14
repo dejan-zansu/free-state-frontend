@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { Card, CardContent } from '@/components/ui/card'
-import { chf } from '@/lib/format-chf'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 import {
   formatDate,
   formatDateTime,
@@ -92,7 +92,7 @@ export function LeadDetails({ lead }: { lead: SalesLeadDetail }) {
                   </Field>
                 )}
               <Field label={t('property.budget')}>
-                {lead.estimatedBudget != null ? chf(lead.estimatedBudget) : '-'}
+                {lead.estimatedBudget != null ? `${ADMIN_CURRENCY} ${Math.round(lead.estimatedBudget).toLocaleString(ADMIN_LOCALE)}` : '-'}
               </Field>
               <Field label={t('property.ownership')}>
                 {isOwner ? (

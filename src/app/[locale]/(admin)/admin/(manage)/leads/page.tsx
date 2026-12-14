@@ -27,6 +27,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminLead } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminLeadsPage() {
   const locale = useLocale()
@@ -155,7 +156,7 @@ export default function AdminLeadsPage() {
                         )}
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(lead.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(lead.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

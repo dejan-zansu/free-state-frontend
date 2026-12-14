@@ -52,6 +52,7 @@ import {
   type OutboundChannel,
   type QrlCriterion,
 } from '@/types/outreach/owner-first'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const NO_OUTCOME = '__none__'
 const NO_EVIDENCE = '__none__'
@@ -63,7 +64,7 @@ function errorCode(error: unknown): string | null {
 }
 
 function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('de-CH', {
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',

@@ -3,13 +3,14 @@ import { useLocale } from 'next-intl'
 import { STATUS_COLORS } from '@/components/admin/StatusBadge'
 import { personName } from '@/lib/sales-lead'
 import type { SalesLeadListItem } from '@/types/sales-lead'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
-const countFormatter = new Intl.NumberFormat('de-CH')
-const kwpFormatter = new Intl.NumberFormat('de-CH', {
+const countFormatter = new Intl.NumberFormat(ADMIN_LOCALE)
+const kwpFormatter = new Intl.NumberFormat(ADMIN_LOCALE, {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 })
-const chfFormatter = new Intl.NumberFormat('de-CH', {
+const chfFormatter = new Intl.NumberFormat(ADMIN_LOCALE, {
   maximumFractionDigits: 0,
 })
 

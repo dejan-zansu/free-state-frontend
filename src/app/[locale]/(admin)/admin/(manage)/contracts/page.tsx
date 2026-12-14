@@ -27,6 +27,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminContract } from '@/types/admin'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminContractsPage() {
   const locale = useLocale()
@@ -142,12 +143,12 @@ export default function AdminContractsPage() {
                       </TableCell>
                       <TableCell className="text-sm">
                         {contract.netAmount
-                          ? `CHF ${parseFloat(contract.netAmount).toLocaleString('de-CH')}`
+                          ? `${ADMIN_CURRENCY} ${parseFloat(contract.netAmount).toLocaleString(ADMIN_LOCALE)}`
                           : '-'}
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
                         {new Date(contract.createdAt).toLocaleDateString(
-                          'de-CH'
+                          ADMIN_LOCALE
                         )}
                       </TableCell>
                       <TableCell>

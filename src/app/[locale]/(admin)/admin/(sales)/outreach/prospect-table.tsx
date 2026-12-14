@@ -11,6 +11,7 @@ import type {
   OutboundProspectListItem,
   OutboundReplyClassification,
 } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const REPLY_TONE: Record<OutboundReplyClassification, string> = {
   INTERESTED: 'bg-green-100 text-green-800',
@@ -102,7 +103,7 @@ function HistoryCell({ p }: { p: OutboundProspectListItem }) {
       </span>
       {s.lastSentAt && (
         <span className="text-[#062E25]/60 whitespace-nowrap">
-          {new Date(s.lastSentAt).toLocaleDateString('de-CH')}
+          {new Date(s.lastSentAt).toLocaleDateString(ADMIN_LOCALE)}
         </span>
       )}
       {s.hasUnsentDraft && (
@@ -127,7 +128,7 @@ function HistoryCell({ p }: { p: OutboundProspectListItem }) {
             'rounded-full px-2 py-0.5 whitespace-nowrap',
             REPLY_TONE[s.lastReplyClassification],
           )}
-          title={s.lastReplyAt ? new Date(s.lastReplyAt).toLocaleString('de-CH') : undefined}
+          title={s.lastReplyAt ? new Date(s.lastReplyAt).toLocaleString(ADMIN_LOCALE) : undefined}
         >
           {tr(s.lastReplyClassification)}
         </span>
@@ -181,10 +182,10 @@ export function ProspectRowCells({ p }: { p: OutboundProspectListItem }) {
       <TableCell className="align-top text-right tabular-nums whitespace-nowrap">
         {p.roofAreaM2 != null ? (
           <>
-            <p>{Math.round(Number(p.roofAreaM2)).toLocaleString('de-CH')} m²</p>
+            <p>{Math.round(Number(p.roofAreaM2)).toLocaleString(ADMIN_LOCALE)} m²</p>
             <p className="text-[#062E25]/60">
               {p.roofKwhYear != null
-                ? t('kwhShort', { kwh: Math.round(p.roofKwhYear / 1000).toLocaleString('de-CH') })
+                ? t('kwhShort', { kwh: Math.round(p.roofKwhYear / 1000).toLocaleString(ADMIN_LOCALE) })
                 : '-'}
             </p>
           </>
@@ -211,7 +212,7 @@ export function ProspectRowCells({ p }: { p: OutboundProspectListItem }) {
           )}
         >
           {next.key === 'snoozedUntil'
-            ? t('nextSnoozedUntil', { date: new Date(next.date).toLocaleDateString('de-CH') })
+            ? t('nextSnoozedUntil', { date: new Date(next.date).toLocaleDateString(ADMIN_LOCALE) })
             : next.key === 'draftGated'
               ? t('nextDraftGated', { reason: gateReason(next.reason) })
               : t(

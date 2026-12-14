@@ -28,6 +28,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminReference, ReferenceCategory } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const CATEGORIES: ReferenceCategory[] = [
   'INDUSTRIEDACH',
@@ -159,7 +160,7 @@ export default function AdminReferencesListPage() {
                         {reference.translations.map(tl => tl.language.toUpperCase()).join(', ')}
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(reference.updatedAt).toLocaleDateString('de-CH')}
+                        {new Date(reference.updatedAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

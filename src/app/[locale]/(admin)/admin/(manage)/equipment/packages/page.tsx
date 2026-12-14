@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { adminEquipmentService } from '@/services/admin-equipment.service'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminPackagesPage() {
   const t = useTranslations('admin.equipment')
@@ -45,7 +46,7 @@ export default function AdminPackagesPage() {
       columns={[
         { header: t('columns.code'), accessor: (item: any) => <span className="font-mono">{item.code}</span> },
         { header: t('columns.name'), accessor: (item: any) => item.translations?.[0]?.name || item.code },
-        { header: t('columns.pricePerKwp'), accessor: (item: any) => item.pricePerKwp ? `${item.currency || 'CHF'} ${Number(item.pricePerKwp).toLocaleString('de-CH')}` : '-' },
+        { header: t('columns.pricePerKwp'), accessor: (item: any) => item.pricePerKwp ? `${item.currency || ADMIN_CURRENCY} ${Number(item.pricePerKwp).toLocaleString(ADMIN_LOCALE)}` : '-' },
         { header: t('columns.items'), accessor: (item: any) => item._count?.items ?? 0 },
         { header: t('columns.minKwp'), accessor: (item: any) => item.minCapacityKwp ?? '-' },
         { header: t('columns.maxKwp'), accessor: (item: any) => item.maxCapacityKwp ?? '-' },

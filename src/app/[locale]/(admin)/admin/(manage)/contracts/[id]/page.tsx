@@ -13,6 +13,7 @@ import { adminService } from '@/services/admin.service'
 import { adminEquipmentService } from '@/services/admin-equipment.service'
 import type { AdminContract } from '@/types/admin'
 import type { SubsidyStatusValue } from '@/services/admin-project.service'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminContractDetailPage() {
   const params = useParams()
@@ -94,7 +95,7 @@ export default function AdminContractDetailPage() {
               <div className="flex justify-between">
                 <span className="text-sm text-[#062E25]">{t('created')}</span>
                 <span className="text-sm font-medium text-[#062E25]">
-                  {new Date(contract.createdAt).toLocaleDateString('de-CH')}
+                  {new Date(contract.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                 </span>
               </div>
             </div>
@@ -111,7 +112,7 @@ export default function AdminContractDetailPage() {
                 <span className="text-sm text-[#062E25]">{t('grossAmount')}</span>
                 <span className="text-sm font-medium text-[#062E25]">
                   {contract.grossAmount
-                    ? `CHF ${parseFloat(contract.grossAmount).toLocaleString('de-CH')}`
+                    ? `${ADMIN_CURRENCY} ${parseFloat(contract.grossAmount).toLocaleString(ADMIN_LOCALE)}`
                     : '-'}
                 </span>
               </div>
@@ -119,7 +120,7 @@ export default function AdminContractDetailPage() {
                 <span className="text-sm text-[#062E25]">{t('subsidy')}</span>
                 <span className="text-sm font-medium text-green-700">
                   {contract.subsidyAmount
-                    ? `- CHF ${parseFloat(contract.subsidyAmount).toLocaleString('de-CH')}`
+                    ? `- ${ADMIN_CURRENCY} ${parseFloat(contract.subsidyAmount).toLocaleString(ADMIN_LOCALE)}`
                     : '-'}
                 </span>
               </div>
@@ -127,7 +128,7 @@ export default function AdminContractDetailPage() {
                 <span className="text-sm font-medium text-[#062E25]">{t('netAmount')}</span>
                 <span className="text-sm font-bold text-[#062E25]">
                   {contract.netAmount
-                    ? `CHF ${parseFloat(contract.netAmount).toLocaleString('de-CH')}`
+                    ? `${ADMIN_CURRENCY} ${parseFloat(contract.netAmount).toLocaleString(ADMIN_LOCALE)}`
                     : '-'}
                 </span>
               </div>
@@ -176,7 +177,7 @@ export default function AdminContractDetailPage() {
                 <span className="text-sm text-[#062E25]">{t('customerSigned')}</span>
                 <span className="text-sm font-medium text-[#062E25]">
                   {contract.customerSignedAt
-                    ? new Date(contract.customerSignedAt).toLocaleString('de-CH')
+                    ? new Date(contract.customerSignedAt).toLocaleString(ADMIN_LOCALE)
                     : '-'}
                 </span>
               </div>

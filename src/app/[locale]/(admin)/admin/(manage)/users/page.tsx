@@ -30,6 +30,7 @@ import { useHasCapability } from '@/lib/capabilities'
 import { adminService } from '@/services/admin.service'
 import type { AdminUser } from '@/types/admin'
 import { ChevronLeft, ChevronRight, UserPlus } from 'lucide-react'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminUsersPage() {
   const locale = useLocale()
@@ -153,7 +154,7 @@ export default function AdminUsersPage() {
                       </TableCell>
                       <TableCell>{user._count.assignedLeads}</TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(user.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(user.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

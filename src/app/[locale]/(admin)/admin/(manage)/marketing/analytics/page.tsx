@@ -47,6 +47,7 @@ import {
 import { cn } from '@/lib/utils'
 import { adminMarketingService } from '@/services/admin-marketing.service'
 import type { MarketingAnalyticsOverview } from '@/types/admin-marketing'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const RANGE_OPTIONS = [7, 30, 90]
 const MONTH_OPTIONS = 12
@@ -83,22 +84,22 @@ const FALLBACK_COLOR = '#b9b6b0'
 const CALENDAR_LOCALES = { de, en: enUS, fr, it } as const
 
 function formatCount(value: number) {
-  return value.toLocaleString('de-CH')
+  return value.toLocaleString(ADMIN_LOCALE)
 }
 
 function formatChf(value: number) {
-  return `CHF ${formatChfAmount(value)}`
+  return `${ADMIN_CURRENCY} ${formatChfAmount(value)}`
 }
 
 function formatChfAmount(value: number) {
-  return value.toLocaleString('de-CH', {
+  return value.toLocaleString(ADMIN_LOCALE, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
 }
 
 function formatDay(date: string) {
-  return new Date(date).toLocaleDateString('de-CH', {
+  return new Date(date).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     timeZone: 'UTC',
@@ -106,7 +107,7 @@ function formatDay(date: string) {
 }
 
 function formatFullDay(date: string) {
-  return new Date(date).toLocaleDateString('de-CH', {
+  return new Date(date).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -115,7 +116,7 @@ function formatFullDay(date: string) {
 }
 
 function formatMonth(value: string) {
-  return new Date(`${value}-01T00:00:00.000Z`).toLocaleDateString('de-CH', {
+  return new Date(`${value}-01T00:00:00.000Z`).toLocaleDateString(ADMIN_LOCALE, {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
@@ -160,7 +161,7 @@ function deltaPct(current: number, previous: number): number | null {
 function formatDelta(value: number | null) {
   if (value === null) return null
   const sign = value > 0 ? '+' : ''
-  return `${sign}${value.toLocaleString('de-CH')}%`
+  return `${sign}${value.toLocaleString(ADMIN_LOCALE)}%`
 }
 
 type RangeMode =
@@ -358,7 +359,7 @@ export default function AdminMarketingAnalyticsPage() {
     },
     {
       label: t('viewsPerSession'),
-      value: totals.viewsPerSession.toLocaleString('de-CH'),
+      value: totals.viewsPerSession.toLocaleString(ADMIN_LOCALE),
       unit: null,
       delta: null,
       sub: null,
@@ -373,7 +374,7 @@ export default function AdminMarketingAnalyticsPage() {
     {
       label: t('spend'),
       value: formatChfAmount(spendTotal),
-      unit: 'CHF',
+      unit: ADMIN_CURRENCY,
       delta: null,
       sub: null,
     },
@@ -385,7 +386,7 @@ export default function AdminMarketingAnalyticsPage() {
       sub:
         comparison.capturedMultiple !== null
           ? t('capturedMultiple', {
-              value: comparison.capturedMultiple.toLocaleString('de-CH'),
+              value: comparison.capturedMultiple.toLocaleString(ADMIN_LOCALE),
             })
           : null,
     },

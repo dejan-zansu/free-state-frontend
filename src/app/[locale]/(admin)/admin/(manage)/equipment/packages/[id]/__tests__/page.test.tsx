@@ -4,6 +4,7 @@ import { NextIntlClientProvider, type AbstractIntlMessages } from 'next-intl'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import deMessages from '../../../../../../../../../../messages/de.json'
 import AdminPackageDetailPage from '../page'
+import { ADMIN_CURRENCY } from '@/lib/admin-country'
 
 vi.mock('next/navigation', () => ({
   useParams: () => ({ id: 'pkg-1', locale: 'de' }),
@@ -28,7 +29,7 @@ const packageData = {
   id: 'pkg-1',
   code: 'HOME',
   pricePerKwp: 1200,
-  currency: 'CHF',
+  currency: ADMIN_CURRENCY,
   contractTermYears: 35,
   displayOrder: 0,
   isActive: true,

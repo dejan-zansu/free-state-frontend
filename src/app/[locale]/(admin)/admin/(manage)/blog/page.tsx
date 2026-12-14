@@ -30,6 +30,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminBlogPost, BlogAnalytics, BlogPostAnalyticsRow } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const ANALYTICS_DAYS = 90
 
@@ -168,7 +169,7 @@ export default function AdminBlogListPage() {
                           <StatusBadge status={post.status} />
                         </TableCell>
                         <TableCell className="text-right text-sm text-[#062E25] tabular-nums">
-                          {stats ? stats.views.toLocaleString('de-CH') : '-'}
+                          {stats ? stats.views.toLocaleString(ADMIN_LOCALE) : '-'}
                         </TableCell>
                         <TableCell className="text-right text-sm text-[#062E25] tabular-nums">
                           {stats && stats.avgDepth !== null ? `${stats.avgDepth}%` : '-'}
@@ -187,7 +188,7 @@ export default function AdminBlogListPage() {
                         </TableCell>
                         <TableCell className="text-[#062E25] text-sm">
                           {post.publishedAt
-                            ? new Date(post.publishedAt).toLocaleDateString('de-CH')
+                            ? new Date(post.publishedAt).toLocaleDateString(ADMIN_LOCALE)
                             : '-'}
                         </TableCell>
                         <TableCell className="text-sm text-[#062E25]">

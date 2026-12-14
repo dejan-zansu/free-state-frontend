@@ -28,6 +28,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminProject } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const CHANNEL_STYLES: Record<string, string> = {
   google_ads: 'bg-amber-100 text-amber-900',
@@ -191,7 +192,7 @@ export default function AdminProjectsPage() {
                         )}
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(project.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(project.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

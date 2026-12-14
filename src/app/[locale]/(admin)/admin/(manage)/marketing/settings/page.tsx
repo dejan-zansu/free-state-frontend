@@ -26,6 +26,7 @@ import type {
   MarketingSettings,
   MarketingTargetsUpdate,
 } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const GOOGLE_ADS_CREDENTIAL_PREFIX = 'GOOGLE_ADS_'
 const GOOGLE_ADS_DOC_PATH = 'docs/marketing/59-google-ads-visibility.md'
@@ -144,7 +145,7 @@ export default function AdminMarketingSettingsPage() {
                     </TableCell>
                     <TableCell className="text-sm text-[#062E25]">
                       {connector.lastRunAt
-                        ? new Date(connector.lastRunAt).toLocaleString('de-CH')
+                        ? new Date(connector.lastRunAt).toLocaleString(ADMIN_LOCALE)
                         : t('never')}
                     </TableCell>
                     <TableCell>

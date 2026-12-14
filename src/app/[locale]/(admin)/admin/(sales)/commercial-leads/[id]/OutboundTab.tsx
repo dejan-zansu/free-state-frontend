@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { useHasCapability } from '@/lib/capabilities'
 import { cn } from '@/lib/utils'
 import type { OutboundLeadThread, OutboundThreadEmail } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 function ThreadEmail({ email }: { email: OutboundThreadEmail }) {
   const t = useTranslations('admin.commercialLeads.outbound')
@@ -26,7 +27,7 @@ function ThreadEmail({ email }: { email: OutboundThreadEmail }) {
           {inbound ? (email.fromAddress ?? t('inbound')) : email.subject}
         </p>
         <span className="text-[#062E25]/60 whitespace-nowrap">
-          {new Date(date).toLocaleString('de-CH')}
+          {new Date(date).toLocaleString(ADMIN_LOCALE)}
         </span>
       </div>
       <p className="text-[#062E25]/75">

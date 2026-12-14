@@ -24,6 +24,7 @@ import { useHasCapability } from '@/lib/capabilities'
 import { adminWorkspaceService } from '@/services/admin-workspace.service'
 import type { ListQuery } from '@/types/admin'
 import type { WorkspaceListItem } from '@/types/workspace'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const VIEWS = ['all', 'mine', 'archived'] as const
 
@@ -160,7 +161,7 @@ export default function AdminWorkspacesPage() {
                         {workspace.activities[0]
                           ? new Date(
                               workspace.activities[0].createdAt
-                            ).toLocaleDateString('de-CH')
+                            ).toLocaleDateString(ADMIN_LOCALE)
                           : '-'}
                       </TableCell>
                       <TableCell>

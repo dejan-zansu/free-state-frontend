@@ -24,6 +24,7 @@ import type {
   OutboundProspectStatus,
   OutreachSort,
 } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const QUEUE_LIMIT = 100
 
@@ -70,13 +71,13 @@ const RUN_STATE_KEY = {
 } as const
 
 function formatDay(iso: string | null) {
-  return iso ? new Date(iso).toLocaleDateString('de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-'
+  return iso ? new Date(iso).toLocaleDateString(ADMIN_LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-'
 }
 
 function formatRunTime(iso: string) {
   const d = new Date(iso)
-  const day = d.toLocaleDateString('de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' })
-  const time = d.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' })
+  const day = d.toLocaleDateString(ADMIN_LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' })
+  const time = d.toLocaleTimeString(ADMIN_LOCALE, { hour: '2-digit', minute: '2-digit' })
   return `${day} ${time}`
 }
 

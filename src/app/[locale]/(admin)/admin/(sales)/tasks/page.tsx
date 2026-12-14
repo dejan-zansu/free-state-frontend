@@ -49,6 +49,7 @@ import type {
   ListQuery,
   UserLite,
 } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const OPEN_STATUSES: InternalTaskStatus[] = ['OPEN', 'IN_PROGRESS', 'BLOCKED']
 const STATUSES: InternalTaskStatus[] = ['OPEN', 'IN_PROGRESS', 'BLOCKED', 'DONE', 'CANCELLED']
@@ -258,11 +259,11 @@ export default function AdminTasksPage() {
                         {task.dueDate ? (
                           isOverdue(task.dueDate, task.status) ? (
                             <span className="text-red-600 font-medium">
-                              {new Date(task.dueDate).toLocaleDateString('de-CH')}{' '}
+                              {new Date(task.dueDate).toLocaleDateString(ADMIN_LOCALE)}{' '}
                               ({t('overdue')})
                             </span>
                           ) : (
-                            new Date(task.dueDate).toLocaleDateString('de-CH')
+                            new Date(task.dueDate).toLocaleDateString(ADMIN_LOCALE)
                           )
                         ) : (
                           '-'
@@ -277,7 +278,7 @@ export default function AdminTasksPage() {
                         </span>
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25]/75">
-                        {new Date(task.updatedAt).toLocaleDateString('de-CH')}
+                        {new Date(task.updatedAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                     </TableRow>
                   ))}

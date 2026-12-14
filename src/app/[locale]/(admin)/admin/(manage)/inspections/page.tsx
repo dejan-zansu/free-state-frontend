@@ -27,6 +27,7 @@ import {
   type AdminInspectionRow,
   type InspectionStatus,
 } from '@/services/admin-technical-inspections.service'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const ALL = '__all__'
 const PAGE_SIZE = 50
@@ -47,7 +48,7 @@ const STATUS_COLOR: Record<InspectionStatus, string> = {
 
 function fmtDate(iso: string | null): string {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('de-CH', {
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',

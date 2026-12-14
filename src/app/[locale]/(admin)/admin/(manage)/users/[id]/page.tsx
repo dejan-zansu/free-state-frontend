@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/select'
 import { adminService } from '@/services/admin.service'
 import type { AdminUserDetail, StaffAuditEntry } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminUserDetailPage() {
   const params = useParams()
@@ -152,7 +153,7 @@ export default function AdminUserDetailPage() {
                 </label>
                 <p className="font-medium text-[#062E25]">
                   {user.dateOfBirth
-                    ? new Date(user.dateOfBirth).toLocaleDateString('de-CH')
+                    ? new Date(user.dateOfBirth).toLocaleDateString(ADMIN_LOCALE)
                     : '-'}
                 </p>
               </div>
@@ -178,14 +179,14 @@ export default function AdminUserDetailPage() {
                 </label>
                 <p className="font-medium text-[#062E25]">
                   {user.lastLoginAt
-                    ? new Date(user.lastLoginAt).toLocaleString('de-CH')
+                    ? new Date(user.lastLoginAt).toLocaleString(ADMIN_LOCALE)
                     : t('never')}
                 </p>
               </div>
               <div>
                 <label className="text-sm text-[#062E25]">{t('joined')}</label>
                 <p className="font-medium text-[#062E25]">
-                  {new Date(user.createdAt).toLocaleDateString('de-CH')}
+                  {new Date(user.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                 </p>
               </div>
             </div>
@@ -414,7 +415,7 @@ export default function AdminUserDetailPage() {
                       className="border-b border-[#062E25]/10 pb-3 last:border-0 last:pb-0"
                     >
                       <p className="text-sm text-[#062E25]/75">
-                        {new Date(entry.createdAt).toLocaleString('de-CH')},{' '}
+                        {new Date(entry.createdAt).toLocaleString(ADMIN_LOCALE)},{' '}
                         {actorName}
                       </p>
                       <p className="text-sm font-medium text-[#062E25]">

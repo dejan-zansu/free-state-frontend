@@ -30,6 +30,7 @@ import { adminService } from '@/services/admin.service'
 import type { AdminContactSubmission } from '@/types/admin'
 
 import { CONTACT_ENTITY_TYPES, contactEntityTypeLabel } from './entity-type'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const statusColors: Record<string, string> = {
   NEW: 'bg-blue-100 text-blue-700',
@@ -173,7 +174,7 @@ function AdminContactsList() {
                         </span>
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(submission.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(submission.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

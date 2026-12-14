@@ -41,6 +41,7 @@ import type { OwnerSignalListItem } from '@/types/outreach/signals'
 
 import { SignalActions } from '../_components/owner-first/signals/SignalActions'
 import { SignalStats } from '../_components/owner-first/signals/SignalStats'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const PAGE_SIZE = 50
 const ALL = '__all__'
@@ -54,7 +55,7 @@ const STATUS_STYLE: Record<OwnerSignalStatus, string> = {
 
 function formatDay(value: string | null): string {
   if (!value) return '-'
-  return new Date(value).toLocaleDateString('de-CH', {
+  return new Date(value).toLocaleDateString(ADMIN_LOCALE, {
     timeZone: 'Europe/Zurich',
   })
 }

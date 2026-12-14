@@ -31,16 +31,17 @@ import type {
   InternalTaskUpdateInput,
   UserLite,
 } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const STATUSES: InternalTaskStatus[] = ['OPEN', 'IN_PROGRESS', 'BLOCKED', 'DONE', 'CANCELLED']
 const PRIORITIES: InternalTaskPriority[] = ['LOW', 'MEDIUM', 'HIGH', 'URGENT']
 
 function fmtDate(value: string): string {
-  return new Date(value).toLocaleDateString('de-CH')
+  return new Date(value).toLocaleDateString(ADMIN_LOCALE)
 }
 
 function fmtDateTime(value: string): string {
-  return new Date(value).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' })
+  return new Date(value).toLocaleString(ADMIN_LOCALE, { dateStyle: 'short', timeStyle: 'short' })
 }
 
 function localToday(): string {

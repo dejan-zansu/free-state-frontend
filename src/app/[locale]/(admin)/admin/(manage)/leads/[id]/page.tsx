@@ -28,6 +28,7 @@ import { adminService } from '@/services/admin.service'
 import { adminEquipmentService } from '@/services/admin-equipment.service'
 import type { AdminLeadDetail, SalesRep } from '@/types/admin'
 import { MilestoneControls } from './MilestoneControls'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const LEAD_STATUSES = [
   'NEW',
@@ -233,7 +234,7 @@ export default function AdminLeadDetailPage() {
                 </label>
                 <p className="font-medium text-[#062E25]">
                   {lead.customer.user.dateOfBirth
-                    ? new Date(lead.customer.user.dateOfBirth).toLocaleDateString('de-CH')
+                    ? new Date(lead.customer.user.dateOfBirth).toLocaleDateString(ADMIN_LOCALE)
                     : '-'}
                 </p>
               </div>
@@ -360,14 +361,14 @@ export default function AdminLeadDetailPage() {
                 <label className="text-sm text-[#062E25]">{t('estimatedBudget')}</label>
                 <p className="font-medium text-[#062E25]">
                   {lead.estimatedBudget
-                    ? `CHF ${lead.estimatedBudget.toLocaleString('de-CH')}`
+                    ? `${ADMIN_CURRENCY} ${lead.estimatedBudget.toLocaleString(ADMIN_LOCALE)}`
                     : '-'}
                 </p>
               </div>
               <div>
                 <label className="text-sm text-[#062E25]">{t('created')}</label>
                 <p className="font-medium text-[#062E25]">
-                  {new Date(lead.createdAt).toLocaleDateString('de-CH')}
+                  {new Date(lead.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                 </p>
               </div>
             </div>

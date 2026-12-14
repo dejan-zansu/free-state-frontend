@@ -27,6 +27,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminInquiry } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminSupportPage() {
   const locale = useLocale()
@@ -107,7 +108,7 @@ export default function AdminSupportPage() {
                         <StatusBadge status={inquiry.status} />
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
-                        {new Date(inquiry.createdAt).toLocaleDateString('de-CH')}
+                        {new Date(inquiry.createdAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="sm" asChild>

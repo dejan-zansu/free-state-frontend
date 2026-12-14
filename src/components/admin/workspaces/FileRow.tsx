@@ -29,6 +29,7 @@ import type {
 
 import { FileActionsMenu, type FileActionId } from './FileActionsMenu'
 import { FileIcon } from './FileIcon'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 interface FileRowProps {
   workspaceId: string
@@ -217,7 +218,7 @@ export function FileRow({
             {ownerLabel}
           </TableCell>
           <TableCell className="text-sm text-[#062E25]/75">
-            {dateValue ? new Date(dateValue).toLocaleDateString('de-CH') : '-'}
+            {dateValue ? new Date(dateValue).toLocaleDateString(ADMIN_LOCALE) : '-'}
           </TableCell>
           <TableCell className="text-right">
             <DropdownMenu>

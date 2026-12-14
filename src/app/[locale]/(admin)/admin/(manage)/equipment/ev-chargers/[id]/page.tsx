@@ -3,6 +3,7 @@
 import { EquipmentFormPage } from '@/components/admin/EquipmentFormPage'
 import type { FieldDef, TranslationFieldDef } from '@/components/admin/EquipmentFormPage'
 import { adminEquipmentService } from '@/services/admin-equipment.service'
+import { ADMIN_CURRENCY } from '@/lib/admin-country'
 
 const fields: FieldDef[] = [
   { name: 'imageUrl', label: 'Image', type: 'image', section: 'General' },
@@ -42,7 +43,7 @@ const fields: FieldDef[] = [
   { name: 'leadTimeDays', label: 'Lead Time (days)', type: 'number', section: 'Availability' },
   { name: 'isStocked', label: 'Stocked', type: 'boolean', section: 'Availability' },
   { name: 'isActive', label: 'Active', type: 'boolean', section: 'Availability' },
-  { name: 'priceChf', label: 'Price (CHF)', type: 'number', step: '0.01', section: 'Pricing' },
+  { name: 'priceChf', label: `Price (${ADMIN_CURRENCY})`, type: 'number', step: '0.01', section: 'Pricing' },
   { name: 'isPublic', label: 'Public (visible in calculator)', type: 'boolean', section: 'Pricing' },
 ]
 

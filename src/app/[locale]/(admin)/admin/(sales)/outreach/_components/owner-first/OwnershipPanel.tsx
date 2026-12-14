@@ -20,10 +20,11 @@ import type {
 } from '@/types/admin-outreach'
 
 import { CONFIDENCE_CLASSES } from './OwnershipBadge'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 function day(iso: string | null | undefined): string {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('de-CH', {
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',

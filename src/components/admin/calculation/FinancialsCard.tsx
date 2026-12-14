@@ -9,6 +9,7 @@ import type {
 } from '@/types/admin'
 
 import { fmtChf, fmtNumber } from './format'
+import { ADMIN_CENTS } from '@/lib/admin-country'
 
 type Props = {
   financials: AdminLeadFinancials
@@ -125,7 +126,7 @@ export function FinancialsCard({ financials, calc }: Props) {
             </p>
             <p className="text-xl font-semibold text-[#062E25] tabular-nums">
               {financials.electricityTariffRpKwh != null
-                ? `${fmtNumber(financials.electricityTariffRpKwh, 1)} Rp/kWh`
+                ? `${fmtNumber(financials.electricityTariffRpKwh, 1)} ${ADMIN_CENTS}/kWh`
                 : '-'}
             </p>
           </div>
@@ -133,7 +134,7 @@ export function FinancialsCard({ financials, calc }: Props) {
             <p className="text-base text-[#062E25]">{t('feedInTariffLabel')}</p>
             <p className="text-xl font-semibold text-[#062E25] tabular-nums">
               {financials.feedInTariffRpKwh != null
-                ? `${fmtNumber(financials.feedInTariffRpKwh, 1)} Rp/kWh`
+                ? `${fmtNumber(financials.feedInTariffRpKwh, 1)} ${ADMIN_CENTS}/kWh`
                 : '-'}
             </p>
           </div>

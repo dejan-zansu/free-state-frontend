@@ -23,16 +23,17 @@ import {
 } from '@/components/ui/table'
 import { adminOutreachService } from '@/services/admin-outreach.service'
 import { OUTBOUND_PROSPECT_STATUSES } from '@/types/admin-outreach'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const BAR_COLOR = '#178f63'
 
 function formatPct(v: number | undefined): string {
   if (v == null) return '-'
-  return `${(v * 100).toLocaleString('de-CH', { maximumFractionDigits: 1 })}%`
+  return `${(v * 100).toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 1 })}%`
 }
 
 function formatDay(day: string): string {
-  return new Date(day).toLocaleDateString('de-CH', { day: '2-digit', month: '2-digit' })
+  return new Date(day).toLocaleDateString(ADMIN_LOCALE, { day: '2-digit', month: '2-digit' })
 }
 
 function KpiCard({ label, value }: { label: string; value: string }) {
@@ -79,15 +80,15 @@ export default function AdminOutreachStatsPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-        <KpiCard label={t('cardProspects')} value={stats.total.toLocaleString('de-CH')} />
+        <KpiCard label={t('cardProspects')} value={stats.total.toLocaleString(ADMIN_LOCALE)} />
         <KpiCard label={t('cardContactFindRate')} value={formatPct(stats.contactFindRate)} />
-        <KpiCard label={t('cardMeetingsBooked')} value={(stats.meetingsBooked ?? 0).toLocaleString('de-CH')} />
+        <KpiCard label={t('cardMeetingsBooked')} value={(stats.meetingsBooked ?? 0).toLocaleString(ADMIN_LOCALE)} />
         <KpiCard label={t('cardDraftsUnedited')} value={formatPct(stats.draftsUneditedPct)} />
         <KpiCard
           label={t('cardMedianDraftToSend')}
           value={stats.medianDraftToSendHours != null
             ? t('hoursValue', {
-                hours: stats.medianDraftToSendHours.toLocaleString('de-CH', { maximumFractionDigits: 1 }),
+                hours: stats.medianDraftToSendHours.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 1 }),
               })
             : '-'}
         />
@@ -135,7 +136,7 @@ export default function AdminOutreachStatsPage() {
                   {statusRows.map((r) => (
                     <TableRow key={r.status}>
                       <TableCell><StatusBadge status={r.status} namespace="admin.outreach.statusLabels" /></TableCell>
-                      <TableCell className="text-right tabular-nums">{r.count.toLocaleString('de-CH')}</TableCell>
+                      <TableCell className="text-right tabular-nums">{r.count.toLocaleString(ADMIN_LOCALE)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -161,7 +162,7 @@ export default function AdminOutreachStatsPage() {
                   {replyMix.map(([classification, count]) => (
                     <TableRow key={classification}>
                       <TableCell>{tr.has(classification) ? tr(classification) : classification}</TableCell>
-                      <TableCell className="text-right tabular-nums">{count.toLocaleString('de-CH')}</TableCell>
+                      <TableCell className="text-right tabular-nums">{count.toLocaleString(ADMIN_LOCALE)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -181,7 +182,7 @@ export default function AdminOutreachStatsPage() {
               {notInterestedReasons.map(([reason, count]) => (
                 <span key={reason} className="inline-flex items-center gap-2">
                   <span>{tn.has(reason) ? tn(reason) : reason}</span>
-                  <span className="font-bold tabular-nums">{count.toLocaleString('de-CH')}</span>
+                  <span className="font-bold tabular-nums">{count.toLocaleString(ADMIN_LOCALE)}</span>
                 </span>
               ))}
             </div>
@@ -208,8 +209,8 @@ export default function AdminOutreachStatsPage() {
                 {perTemplate.map((row) => (
                   <TableRow key={row.templateId}>
                     <TableCell className="font-mono">{row.key} v{row.version}</TableCell>
-                    <TableCell className="text-right tabular-nums">{row.sent.toLocaleString('de-CH')}</TableCell>
-                    <TableCell className="text-right tabular-nums">{row.replied.toLocaleString('de-CH')}</TableCell>
+                    <TableCell className="text-right tabular-nums">{row.sent.toLocaleString(ADMIN_LOCALE)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{row.replied.toLocaleString(ADMIN_LOCALE)}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {row.sent > 0 ? formatPct(row.replied / row.sent) : '-'}
                     </TableCell>
@@ -230,7 +231,7 @@ export default function AdminOutreachStatsPage() {
               <StatusBadge status={run.status} namespace="admin.outreach.statusLabels" />
               {run.itemsUpserted != null && <span className="tabular-nums">{run.itemsUpserted}</span>}
               <span className="text-[#062E25]/75">
-                {run.finishedAt ? new Date(run.finishedAt).toLocaleString('de-CH') : '-'}
+                {run.finishedAt ? new Date(run.finishedAt).toLocaleString(ADMIN_LOCALE) : '-'}
               </span>
             </span>
           ))}

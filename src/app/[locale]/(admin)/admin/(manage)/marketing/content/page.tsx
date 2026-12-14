@@ -31,6 +31,7 @@ import type {
   MarketingContentWinners,
   MarketingSocialPlatform,
 } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const PLATFORM_CLASSES: Record<MarketingSocialPlatform, string> = {
   INSTAGRAM: 'bg-pink-100 text-pink-700',
@@ -61,7 +62,7 @@ function PlatformBadge({ platform }: { platform: MarketingSocialPlatform }) {
 }
 
 function formatCount(value: number | null) {
-  return value !== null ? value.toLocaleString('de-CH') : '-'
+  return value !== null ? value.toLocaleString(ADMIN_LOCALE) : '-'
 }
 
 function sortValue(row: MarketingContentPostRow, key: SortKey): number {
@@ -282,7 +283,7 @@ export default function AdminMarketingContentPage() {
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25] whitespace-nowrap">
                         {row.publishedAt
-                          ? new Date(row.publishedAt).toLocaleDateString('de-CH')
+                          ? new Date(row.publishedAt).toLocaleDateString(ADMIN_LOCALE)
                           : '-'}
                       </TableCell>
                       <TableCell className="text-sm text-[#062E25]">{row.type}</TableCell>
@@ -329,7 +330,7 @@ export default function AdminMarketingContentPage() {
                       </TableCell>
                       <TableCell className="text-right tabular-nums text-[#062E25]/80">
                         {row.engagementRatePct !== null
-                          ? `${row.engagementRatePct.toLocaleString('de-CH', { maximumFractionDigits: 1 })} %`
+                          ? `${row.engagementRatePct.toLocaleString(ADMIN_LOCALE, { maximumFractionDigits: 1 })} %`
                           : '-'}
                       </TableCell>
                     </TableRow>
@@ -342,7 +343,7 @@ export default function AdminMarketingContentPage() {
           <div className="flex items-center justify-end mt-4 pt-4 border-t border-[#062E25]/10">
             <p className="text-sm text-[#062E25]/75">
               {data.lastSyncAt
-                ? t('lastSync', { date: new Date(data.lastSyncAt).toLocaleString('de-CH') })
+                ? t('lastSync', { date: new Date(data.lastSyncAt).toLocaleString(ADMIN_LOCALE) })
                 : t('neverSynced')}
             </p>
           </div>

@@ -26,6 +26,7 @@ import {
 import { useAdminQuery } from '@/hooks/use-admin-query'
 import { adminService } from '@/services/admin.service'
 import type { AdminInvestorRequest } from '@/types/admin'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const statusColors: Record<string, string> = {
   NEW: 'bg-blue-100 text-blue-700',
@@ -135,7 +136,7 @@ export default function AdminInvestorRequestsPage() {
                       </TableCell>
                       <TableCell className="text-[#062E25] text-sm">
                         {new Date(request.createdAt).toLocaleDateString(
-                          'de-CH'
+                          ADMIN_LOCALE
                         )}
                       </TableCell>
                       <TableCell>

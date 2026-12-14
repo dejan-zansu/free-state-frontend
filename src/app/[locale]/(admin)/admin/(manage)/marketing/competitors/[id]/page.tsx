@@ -32,6 +32,7 @@ import type {
   MarketingCompetitorDiffs,
   MarketingCompetitors,
 } from '@/types/admin-marketing'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const EMPTY_AD_FORM = {
   headline: '',
@@ -64,13 +65,13 @@ function AdCard({ ad }: { ad: MarketingCompetitorAdRow }) {
           <StatusBadge status={ad.isActive ? 'ACTIVE' : 'INACTIVE'} />
           {ad.euReach !== null && (
             <Badge variant="secondary" className="font-medium border-0 bg-gray-100 text-gray-700">
-              {t('euReach', { count: ad.euReach.toLocaleString('de-CH') })}
+              {t('euReach', { count: ad.euReach.toLocaleString(ADMIN_LOCALE) })}
             </Badge>
           )}
           <span className="text-sm text-[#062E25]/75 ml-auto tabular-nums">
-            {new Date(ad.firstSeenAt).toLocaleDateString('de-CH')}
+            {new Date(ad.firstSeenAt).toLocaleDateString(ADMIN_LOCALE)}
             {' – '}
-            {new Date(ad.lastSeenAt).toLocaleDateString('de-CH')}
+            {new Date(ad.lastSeenAt).toLocaleDateString(ADMIN_LOCALE)}
           </span>
         </div>
         {ad.headline && <p className="font-medium text-[#062E25] mb-2">{ad.headline}</p>}
@@ -265,7 +266,7 @@ export default function AdminMarketingCompetitorDetailPage() {
                 {diffs.rows.map((diff) => (
                   <div key={diff.id} className="flex items-start gap-3">
                     <span className="text-sm text-[#062E25]/75 w-24 shrink-0 tabular-nums">
-                      {new Date(diff.changedAt).toLocaleDateString('de-CH')}
+                      {new Date(diff.changedAt).toLocaleDateString(ADMIN_LOCALE)}
                     </span>
                     <div className="min-w-0">
                       <a

@@ -23,6 +23,7 @@ import type {
 } from '@/types/admin'
 
 import { contactEntityTypeLabel } from '../entity-type'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminContactDetailPage() {
   const params = useParams()
@@ -118,7 +119,7 @@ export default function AdminContactDetailPage() {
               <div>
                 <label className="text-sm text-[#062E25]">{t('created')}</label>
                 <p className="font-medium text-[#062E25]">
-                  {new Date(submission.createdAt).toLocaleDateString('de-CH', {
+                  {new Date(submission.createdAt).toLocaleDateString(ADMIN_LOCALE, {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',

@@ -24,6 +24,7 @@ import {
   adminReferenceMarketPricesService,
   type AdminReferenceMarketPriceRow,
 } from '@/services/admin-reference-market-prices.service'
+import { ADMIN_CENTS, ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const ALL = '__all__'
 
@@ -35,14 +36,14 @@ const TECH_KEYS: Record<string, 'techPhotovoltaik' | 'techWasserkraft' | 'techWi
 }
 
 function fmtRp(chfPerMwh: number): string {
-  return (chfPerMwh / 10).toLocaleString('de-CH', {
+  return (chfPerMwh / 10).toLocaleString(ADMIN_LOCALE, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
 }
 
 function fmtChfMwh(n: number): string {
-  return n.toLocaleString('de-CH', {
+  return n.toLocaleString(ADMIN_LOCALE, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -50,7 +51,7 @@ function fmtChfMwh(n: number): string {
 
 function fmtVolume(n: number | null): string {
   if (n == null) return '-'
-  return Math.round(n).toLocaleString('de-CH')
+  return Math.round(n).toLocaleString(ADMIN_LOCALE)
 }
 
 export default function AdminReferenceMarketPricesPage() {
@@ -131,10 +132,10 @@ export default function AdminReferenceMarketPricesPage() {
               <div>
                 <p className="text-sm text-[#062E25]">{t('price')}</p>
                 <p className="text-base font-semibold text-[#062E25] tabular-nums">
-                  {fmtRp(latestPv.priceChfPerMwh)} Rp/kWh
+                  {fmtRp(latestPv.priceChfPerMwh)} {ADMIN_CENTS}/kWh
                 </p>
                 <p className="text-sm text-[#062E25]/75 tabular-nums">
-                  {fmtChfMwh(latestPv.priceChfPerMwh)} CHF/MWh
+                  {fmtChfMwh(latestPv.priceChfPerMwh)} {ADMIN_CURRENCY}/MWh
                 </p>
               </div>
               <div>
@@ -146,7 +147,7 @@ export default function AdminReferenceMarketPricesPage() {
               <div>
                 <p className="text-sm text-[#062E25]">{t('imported')}</p>
                 <p className="text-base font-semibold text-[#062E25]">
-                  {new Date(latestPv.importedAt).toLocaleDateString('de-CH')}
+                  {new Date(latestPv.importedAt).toLocaleDateString(ADMIN_LOCALE)}
                 </p>
               </div>
             </div>
@@ -223,7 +224,7 @@ export default function AdminReferenceMarketPricesPage() {
                     {r.days ?? '-'}
                   </TableCell>
                   <TableCell className="text-sm text-[#062E25]">
-                    {new Date(r.importedAt).toLocaleDateString('de-CH')}
+                    {new Date(r.importedAt).toLocaleDateString(ADMIN_LOCALE)}
                   </TableCell>
                 </TableRow>
               ))}

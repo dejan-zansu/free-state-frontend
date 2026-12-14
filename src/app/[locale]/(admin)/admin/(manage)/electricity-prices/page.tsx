@@ -28,6 +28,7 @@ import {
   type AdminSwissTariffListResponse,
   type AdminSwissTariffRow,
 } from '@/services/admin-electricity-prices.service'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 const PAGE_SIZE = 50
 const ALL = '__all__'
@@ -123,7 +124,7 @@ export default function AdminElectricityPricesPage() {
                 {t('entries')}
               </p>
               <p className="text-xl font-semibold text-[#062E25] tabular-nums">
-                {total.toLocaleString('de-CH')}
+                {total.toLocaleString(ADMIN_LOCALE)}
               </p>
             </CardContent>
           </Card>
@@ -135,7 +136,7 @@ export default function AdminElectricityPricesPage() {
               <p className="text-xl font-semibold text-[#062E25] tabular-nums">
                 {formatRp(summary.avgRpKwh)} Rp
               </p>
-              <p className="text-sm text-[#062E25]/75">{avgChf} CHF/kWh</p>
+              <p className="text-sm text-[#062E25]/75">{avgChf} {ADMIN_CURRENCY}/kWh</p>
             </CardContent>
           </Card>
           <Card className="border-[#062E25]/10">
@@ -284,7 +285,7 @@ export default function AdminElectricityPricesPage() {
               {t('pagination', {
                 page,
                 totalPages,
-                total: total.toLocaleString('de-CH'),
+                total: total.toLocaleString(ADMIN_LOCALE),
               })}
             </p>
             <div className="flex gap-2">

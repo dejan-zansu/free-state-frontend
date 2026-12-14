@@ -18,6 +18,7 @@ import {
   adminFeedInTariffsService,
   type AdminFeedInTariffRow,
 } from '@/services/admin-feed-in-tariffs.service'
+import { ADMIN_CENTS, ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 function isActive(row: AdminFeedInTariffRow): boolean {
   const now = Date.now()
@@ -28,18 +29,18 @@ function isActive(row: AdminFeedInTariffRow): boolean {
 
 function fmtDate(iso: string | null): string {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('de-CH')
+  return new Date(iso).toLocaleDateString(ADMIN_LOCALE)
 }
 
 function fmtChf(n: number): string {
-  return n.toLocaleString('de-CH', {
+  return n.toLocaleString(ADMIN_LOCALE, {
     minimumFractionDigits: 4,
     maximumFractionDigits: 6,
   })
 }
 
 function fmtRp(n: number): string {
-  return (n * 100).toLocaleString('de-CH', {
+  return (n * 100).toLocaleString(ADMIN_LOCALE, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -107,10 +108,10 @@ export default function AdminFeedInTariffsPage() {
               <div>
                 <p className="text-sm text-[#062E25]">{t('tariff')}</p>
                 <p className="text-base font-semibold text-[#062E25] tabular-nums">
-                  {fmtRp(nationalActive.chfPerKwh)} Rp/kWh
+                  {fmtRp(nationalActive.chfPerKwh)} {ADMIN_CENTS}/kWh
                 </p>
                 <p className="text-sm text-[#062E25]/75">
-                  {fmtChf(nationalActive.chfPerKwh)} CHF/kWh
+                  {fmtChf(nationalActive.chfPerKwh)} {ADMIN_CURRENCY}/kWh
                 </p>
               </div>
               <div>

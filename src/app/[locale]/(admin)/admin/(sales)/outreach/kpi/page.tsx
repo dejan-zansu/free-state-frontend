@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/table'
 import { outreachKpiService } from '@/services/outreach/kpi.service'
 import type { KpiDay, OutboundLeadRow } from '@/types/outreach/kpi'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -42,7 +43,7 @@ function shortDay(day: string): string {
 }
 
 function formatNumber(value: number, digits = 1): string {
-  return value.toLocaleString('de-CH', {
+  return value.toLocaleString(ADMIN_LOCALE, {
     maximumFractionDigits: digits,
     minimumFractionDigits: digits,
   })
@@ -337,7 +338,7 @@ export default function AdminOutreachKpiPage() {
                   {warm.data!.items.map(item => (
                     <TableRow key={item.emailId}>
                       <TableCell className="tabular-nums">
-                        {new Date(item.receivedAt).toLocaleString('de-CH')}
+                        {new Date(item.receivedAt).toLocaleString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
                         {formatNumber(item.ageWorkingHours)}
@@ -393,7 +394,7 @@ export default function AdminOutreachKpiPage() {
                   {leads.data!.items.map(lead => (
                     <TableRow key={lead.id}>
                       <TableCell className="tabular-nums">
-                        {new Date(lead.qualifiedAt).toLocaleDateString('de-CH')}
+                        {new Date(lead.qualifiedAt).toLocaleDateString(ADMIN_LOCALE)}
                       </TableCell>
                       <TableCell>{t(`leadKind.${lead.kind}`)}</TableCell>
                       <TableCell>{t(`criterion.${lead.criterion}`)}</TableCell>

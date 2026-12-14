@@ -9,6 +9,7 @@ import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import CommercialPipelineWidget from '@/components/admin/CommercialPipelineWidget'
 import { adminService } from '@/services/admin.service'
 import type { DashboardStats } from '@/types/admin'
+import { ADMIN_CURRENCY, ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminDashboardPage() {
   const t = useTranslations('admin.dashboard')
@@ -83,7 +84,7 @@ export default function AdminDashboardPage() {
     },
     {
       label: t('revenueSigned'),
-      value: `CHF ${Math.round(stats.revenue.totalSigned).toLocaleString('de-CH')}`,
+      value: `${ADMIN_CURRENCY} ${Math.round(stats.revenue.totalSigned).toLocaleString(ADMIN_LOCALE)}`,
       icon: TrendingUp,
       detail: t('totalNet'),
     },

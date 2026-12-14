@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import type { AdminLeadContract } from '@/types/admin'
 
 import { fmtChf } from './format'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 type Props = {
   contracts: AdminLeadContract[]
@@ -42,13 +43,13 @@ export function ContractsCard({ contracts }: Props) {
                 </div>
                 <p className="text-base text-[#062E25]/75 mt-1">
                   {t('contractCreatedOn', {
-                    date: new Date(contract.createdAt).toLocaleDateString('de-CH'),
+                    date: new Date(contract.createdAt).toLocaleDateString(ADMIN_LOCALE),
                   })}
                   {contract.customerSignedAt &&
                     ` · ${t('signedOn', {
                       date: new Date(
                         contract.customerSignedAt,
-                      ).toLocaleDateString('de-CH'),
+                      ).toLocaleDateString(ADMIN_LOCALE),
                     })}`}
                 </p>
               </div>

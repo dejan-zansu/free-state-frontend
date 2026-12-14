@@ -5,6 +5,7 @@ import type {
   RoofLeadSegment,
   RoofLeadStatus,
 } from '@/types/roof-lead'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export const ROOF_LEADS_QUERY_KEY = ['admin', 'roof-leads'] as const
 
@@ -51,14 +52,14 @@ export const ROOF_LEAD_STATUS_CLASS: Partial<Record<RoofLeadStatus, string>> = {
   EXCLUDED: 'bg-gray-100 text-gray-500',
 }
 
-const numberFormat = new Intl.NumberFormat('de-CH')
+const numberFormat = new Intl.NumberFormat(ADMIN_LOCALE)
 
 export function formatNumber(value: number): string {
   return numberFormat.format(value)
 }
 
 export function formatDate(value: string): string {
-  return new Date(value).toLocaleDateString('de-CH')
+  return new Date(value).toLocaleDateString(ADMIN_LOCALE)
 }
 
 export function formatPoints(points: number): string {

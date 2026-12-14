@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { adminCommercialLeadService } from '@/services/admin-commercial-lead.service'
 import { statusLabel } from '@/lib/commercial-lead-labels'
 import type { CommercialLeadStatus } from '@/types/commercial-lead'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 const FUNNEL_ORDER: CommercialLeadStatus[] = [
   'NEW','CONTACTED','QUALIFIED','QUOTE_SENT','WON',
@@ -58,7 +59,7 @@ export default function CommercialPipelineWidget() {
                 <Link href={`/${locale}/admin/commercial-leads/${u.id}`} className="text-blue-600 hover:underline">
                   {u.reference} · {u.companyName}
                 </Link>
-                <span className="text-[#062E25]/75">{new Date(u.nextFollowUpAt).toLocaleDateString('de-CH')}</span>
+                <span className="text-[#062E25]/75">{new Date(u.nextFollowUpAt).toLocaleDateString(ADMIN_LOCALE)}</span>
               </li>
             ))}
           </ul>

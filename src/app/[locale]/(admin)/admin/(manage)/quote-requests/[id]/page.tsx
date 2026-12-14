@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { adminService } from '@/services/admin.service'
+import { ADMIN_LOCALE } from '@/lib/admin-country'
 
 export default function AdminQuoteRequestDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -113,7 +114,7 @@ export default function AdminQuoteRequestDetailPage() {
               <div>
                 <p className="text-[#062E25]">{t('created')}</p>
                 <p className="text-[#062E25]">
-                  {new Date(request.createdAt).toLocaleString('de-CH')}
+                  {new Date(request.createdAt).toLocaleString(ADMIN_LOCALE)}
                 </p>
               </div>
             </div>
