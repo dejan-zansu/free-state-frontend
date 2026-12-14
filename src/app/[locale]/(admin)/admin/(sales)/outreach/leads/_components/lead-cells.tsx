@@ -10,7 +10,7 @@ import {
   LEAD_KIND_TONE,
   LEAD_PILL_TONE_CLASS,
   LEAD_TURN_TONE,
-  formatCh,
+  formatAdminNumber,
   formatLeadShortDateTime,
   formatRoofMwh,
   leadAnswerTagKey,
@@ -356,7 +356,7 @@ export function BuildingCell({ lead }: { lead: OutboundLeadListItem }) {
     <div className="flex min-w-0 flex-col items-start gap-1.5">
       {prospect.roofAreaM2 !== null ? (
         <span className="font-semibold tabular-nums text-[#062E25]">
-          {t('roofArea', { area: formatCh(prospect.roofAreaM2) })}
+          {t('roofArea', { area: formatAdminNumber(prospect.roofAreaM2) })}
         </span>
       ) : null}
       {prospect.roofKwhYear !== null ? (
@@ -439,7 +439,7 @@ export function LeadGroupHeading({
       <span className="inline-flex items-center gap-2 text-lg font-bold text-[#062E25]">
         {t(leadStateKey(state))}
         <span className="inline-flex h-6 min-w-7 items-center justify-center rounded-full bg-[#062E25]/10 px-1.5 text-base font-semibold tabular-nums">
-          {formatCh(count)}
+          {formatAdminNumber(count)}
         </span>
       </span>
       <span className="min-w-0 text-[#062E25]/70">

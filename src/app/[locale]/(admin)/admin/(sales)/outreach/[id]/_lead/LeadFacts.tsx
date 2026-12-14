@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 
 import { Card, CardContent } from '@/components/ui/card'
 import {
-  formatCh,
+  formatAdminNumber,
   formatLeadDate,
   formatLeadDateTime,
   formatRoofMwh,
@@ -55,7 +55,7 @@ export function LeadFacts({ prospect }: { prospect: OutboundProspectDetail }) {
             <span className="tabular-nums">
               {prospect.roofAreaM2 != null
                 ? t('facts.roofAreaValue', {
-                    area: formatCh(prospect.roofAreaM2),
+                    area: formatAdminNumber(prospect.roofAreaM2),
                   })
                 : '-'}
             </span>

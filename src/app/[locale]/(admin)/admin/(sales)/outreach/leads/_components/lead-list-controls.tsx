@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { LEAD_LIST_TABS, formatCh, leadKindKey } from '@/lib/outbound-lead-work'
+import { LEAD_LIST_TABS, formatAdminNumber, leadKindKey } from '@/lib/outbound-lead-work'
 import { cn } from '@/lib/utils'
 import type {
   LeadAssigneeFilter,
@@ -105,7 +105,7 @@ export function LeadTabs({
                   selected ? 'bg-white/20 text-white' : 'bg-[#062E25]/10'
                 )}
               >
-                {formatCh(count)}
+                {formatAdminNumber(count)}
               </span>
             )}
           </button>
@@ -204,7 +204,7 @@ export function LeadToggles({
                     : 'bg-[#062E25]/10'
                 )}
               >
-                {formatCh(count)}
+                {formatAdminNumber(count)}
               </span>
             )}
           </button>

@@ -1,3 +1,4 @@
+import { ADMIN_THOUSANDS } from '@/lib/admin-country'
 import type { OutboundActivity, PvVerdict } from '@/types/admin-outreach'
 import type {
   LeadDecisionOutcome,
@@ -159,9 +160,15 @@ export function formatCh(value: number | string | null | undefined): string {
   return String(number).replace(/\B(?=(\d{3})+(?!\d))/g, "'")
 }
 
+export function formatAdminNumber(
+  value: number | string | null | undefined
+): string {
+  return formatCh(value).replace(/'/g, ADMIN_THOUSANDS)
+}
+
 export function formatRoofMwh(kwhYear: number | null | undefined): string {
   if (kwhYear === null || kwhYear === undefined) return '-'
-  return formatCh(kwhYear / 1000)
+  return formatAdminNumber(kwhYear / 1000)
 }
 
 export function assigneeName(

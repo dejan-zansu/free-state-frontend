@@ -44,9 +44,11 @@ function readCountry(): AdminCountry {
 }
 
 export const ADMIN_COUNTRY: AdminCountry = readCountry()
-export const ADMIN_LOCALE = ADMIN_COUNTRY === 'at' ? 'de-AT' : 'de-CH'
+export const ADMIN_LOCALE = ADMIN_COUNTRY === 'at' ? 'de-DE' : 'de-CH'
 export const ADMIN_CURRENCY = ADMIN_COUNTRY === 'at' ? 'EUR' : 'CHF'
 export const ADMIN_CENTS = ADMIN_COUNTRY === 'at' ? 'ct' : 'Rp'
+export const ADMIN_THOUSANDS = ADMIN_COUNTRY === 'at' ? '.' : "'"
+export const ADMIN_DECIMAL = ADMIN_COUNTRY === 'at' ? ',' : '.'
 
 export function setAdminCountry(country: AdminCountry): void {
   writeStorage(() => localStorage, STORAGE_KEY, country)
