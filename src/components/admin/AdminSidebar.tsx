@@ -82,7 +82,6 @@ const AT_HIDDEN_PATHS = new Set([
   'pv-service',
   'roof-leads',
   'equipment/heat-pumps',
-  'outreach/inbox',
 ])
 
 function useNavGroups() {
