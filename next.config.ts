@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
         hostname: 'pub-4c6192458b6640b4882edb8106c3751f.r2.dev',
         port: '',
       },
+      {
+        protocol: 'https',
+        hostname: 'api.freestate.at',
+        pathname: '/media/**',
+      },
     ],
   },
   async headers() {
@@ -59,6 +64,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: '/at-admin/:path*',
+        destination: '/:path*?country=at',
+        permanent: false,
+      },
       ...Object.entries(RENAMED_PACKAGE_SLUGS).flatMap(([from, to]) => [
         {
           source: `/pakete/${from}`,

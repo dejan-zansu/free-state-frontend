@@ -62,6 +62,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+import { ADMIN_COUNTRY } from '@/lib/admin-country'
 import { useCapabilities } from '@/lib/capabilities'
 import { cn } from '@/lib/utils'
 import type { Capability } from '@/types/auth'
@@ -72,7 +73,17 @@ interface NavItem {
   icon: React.ElementType
   badge?: React.ReactNode
   capability?: Capability
+  atOnly?: boolean
 }
+
+const AT_HIDDEN_PATHS = new Set([
+  'contracts',
+  'investor-requests',
+  'pv-service',
+  'roof-leads',
+  'equipment/heat-pumps',
+  'outreach/inbox',
+])
 
 function useNavGroups() {
   const locale = useLocale()
@@ -196,6 +207,13 @@ function useNavGroups() {
           href: `${prefix}/outreach/letters`,
           icon: FileText,
           capability: 'outreach.manage',
+        },
+        {
+          label: t('outreachAtLetters'),
+          href: `${prefix}/outreach/at-letters`,
+          icon: FileText,
+          capability: 'outreach.manage',
+          atOnly: true,
         },
         {
           label: t('outreachMailboxes'),
@@ -483,7 +501,11 @@ function useNavGroups() {
     .map(group => ({
       ...group,
       items: group.items.filter(
-        item => !item.capability || capabilities.includes(item.capability)
+        item =>
+          (!item.capability || capabilities.includes(item.capability)) &&
+          (ADMIN_COUNTRY === 'at'
+            ? !AT_HIDDEN_PATHS.has(item.href.slice(prefix.length + 1))
+            : !item.atOnly)
       ),
     }))
     .filter(group => group.items.length > 0)

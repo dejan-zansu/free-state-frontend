@@ -3,6 +3,11 @@
 
 import api from '@/lib/api'
 import type {
+  AtLetterKey,
+  AtProspectRow,
+  AtQueueRequest,
+  AtQueueResponse,
+  AtRenderResponse,
   CancelLetterResponse,
   LetterListQuery,
   LettersResponse,
@@ -72,6 +77,38 @@ class OutreachLettersService {
       data: SubmitDueResponse
     }>('/admin/outreach/letters/submit-due', input)
     return response.data.data
+  }
+
+  async atProspects(limit = 600): Promise<AtProspectRow[]> {
+    const response = await api.get<{ success: boolean; data: AtProspectRow[] }>(
+      '/admin/outreach/at-letters/prospects',
+      { params: { limit } }
+    )
+    return response.data.data
+  }
+
+  async atQueue(input: AtQueueRequest): Promise<AtQueueResponse> {
+    const response = await api.post<{ success: boolean; data: AtQueueResponse }>(
+      '/admin/outreach/at-letters/queue',
+      input
+    )
+    return response.data.data
+  }
+
+  async atRender(dryRun: boolean): Promise<AtRenderResponse> {
+    const response = await api.post<{ success: boolean; data: AtRenderResponse }>(
+      '/admin/outreach/at-letters/render',
+      { dryRun }
+    )
+    return response.data.data
+  }
+
+  async atPreviewPdfUrl(prospectId: string, key: AtLetterKey): Promise<string> {
+    const response = await api.get<Blob>('/admin/outreach/at-letters/preview/pdf', {
+      params: { prospectId, key },
+      responseType: 'blob',
+    })
+    return URL.createObjectURL(response.data)
   }
 }
 

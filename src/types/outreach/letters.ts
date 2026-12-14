@@ -151,3 +151,65 @@ export interface ProspectLetterPreview {
   imageCredit: string
   blockers: string[]
 }
+
+export const AT_LETTER_KEYS = ['letter_at_erstbrief', 'letter_at_erinnerung'] as const
+export type AtLetterKey = (typeof AT_LETTER_KEYS)[number]
+
+export type AtProspectRow = {
+  id: string
+  reference: string
+  status: string
+  companyName: string
+  contactName: string | null
+  contactRole: string | null
+  city: string | null
+  postalCode: string | null
+  roofAreaM2: number | null
+  roofKwhYear: number | null
+  letterBlockedReason: string | null
+  letters: Array<{
+    id: string
+    templateKey: string
+    status: string
+    submittedAt: string | null
+    failedReason: string | null
+  }>
+  consents: Array<{
+    channel: 'EMAIL' | 'PHONE'
+    confirmedAt: string | null
+    revokedAt: string | null
+  }>
+}
+
+export type AtQueueRequest = {
+  key: AtLetterKey
+  limit?: number
+  prospectIds?: string[]
+  dryRun: boolean
+}
+
+export type AtQueueResponse = {
+  dryRun: boolean
+  key: AtLetterKey
+  checked: number
+  queued: Array<{
+    prospectId: string
+    reference: string
+    companyName: string
+    letterId: string | null
+  }>
+  skipped: Array<{
+    prospectId: string
+    reference: string
+    companyName: string
+    reasons: string[]
+  }>
+}
+
+export type AtRenderResponse = {
+  dryRun: boolean
+  rendered: number
+  cancelled: number
+  skipped: Record<string, number>
+  stoppedBy?: string
+}
