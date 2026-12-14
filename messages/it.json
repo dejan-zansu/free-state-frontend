@@ -6959,7 +6959,8 @@
       "roofLeads": "Dach-Leads",
       "groupPvService": "PV-Service",
       "pvServiceRequests": "Service-Anfragen",
-      "outreachLinkedin": "LinkedIn"
+      "outreachLinkedin": "LinkedIn",
+      "outreachAtLetters": "Briefe Österreich"
     },
     "outreach": {
       "title": "Prospezione",
@@ -9260,6 +9261,52 @@
             "profile_gone": "Profil nicht mehr vorhanden",
             "name_mismatch": "Name passt nicht"
           }
+        }
+      },
+      "atLetters": {
+        "title": "Briefe Österreich",
+        "toLetters": "Alle Briefe und Versand",
+        "lawNote": "In Österreich sind Werbe-E-Mails und Werbeanrufe ohne vorherige Einwilligung verboten, auch an Unternehmen (TKG 2021 § 174). Der erste Kontakt ist deshalb ein Brief. E-Mails gehen nur an Adressen, die auf der Dachseite eingewilligt und den Link bestätigt haben.",
+        "steps": "Ablauf: Briefe vorbereiten, jedes PDF lesen, PDFs erstellen, dann unter „Alle Briefe und Versand“ an Pingen übergeben.",
+        "firstLetters": "Erstbriefe",
+        "reminders": "Erinnerungen",
+        "limit": "Anzahl",
+        "check": "Prüfen",
+        "queue": "Vorbereiten",
+        "queueConfirm": "{count} Briefe vorbereiten? Sie werden noch nicht gedruckt.",
+        "queueResult": "{queued} Briefe vorbereitet, {skipped} übersprungen.",
+        "checkResult": "{queued} Briefe wären bereit, {skipped} würden übersprungen.",
+        "skippedReasons": "Gründe",
+        "render": "PDFs erstellen",
+        "renderCheck": "PDFs prüfen",
+        "renderResult": "{rendered} PDFs erstellt, {cancelled} storniert.",
+        "renderCheckResult": "{rendered} PDFs würden erstellt, {cancelled} storniert.",
+        "renderNeedsTemplate": "PDFs entstehen nur aus einer freigegebenen Vorlage (seed-at-letter-templates.ts --activate).",
+        "failed": "Das hat nicht geklappt.",
+        "loadFailed": "Die Liste konnte nicht geladen werden.",
+        "empty": "Noch keine Unternehmen importiert.",
+        "search": "Suche",
+        "count": "{shown} von {total} Unternehmen",
+        "colCompany": "Unternehmen",
+        "colPlace": "Ort",
+        "colRoof": "Dach m²",
+        "colContact": "Geschäftsführung",
+        "colLetters": "Briefe",
+        "colConsent": "Einwilligung",
+        "colNote": "Hinweis",
+        "preview": "Vorschau",
+        "pdfFailed": "Das PDF konnte nicht geladen werden.",
+        "none": "-",
+        "letterFirst": "Erstbrief",
+        "letterReminder": "Erinnerung",
+        "consentEmail": "E-Mail",
+        "consentEmailPending": "E-Mail offen",
+        "consentPhone": "Telefon",
+        "objected": "Widerspruch",
+        "reason": {
+          "company_name_not_a_company": "Firmenname prüfen",
+          "company_not_austrian": "Kein österreichisches Unternehmen",
+          "no_postal_address": "Keine zustellbare Adresse"
         }
       }
     },
@@ -11580,6 +11627,12 @@
       "delete": "Elimina",
       "confirmDelete": "Eliminare definitivamente questo commento?",
       "empty": "Nessun commento in questa vista."
+    },
+    "country": {
+      "label": "Land",
+      "ch": "Schweiz",
+      "at": "Österreich",
+      "missingAccount": "Für diese E-Mail gibt es kein österreichisches Konto. Der Admin zeigt wieder die Schweiz."
     }
   },
   "register": {

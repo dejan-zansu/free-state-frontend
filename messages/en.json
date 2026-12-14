@@ -6959,7 +6959,8 @@
       "roofLeads": "Roof leads",
       "groupPvService": "PV service",
       "pvServiceRequests": "Service requests",
-      "outreachLinkedin": "LinkedIn"
+      "outreachLinkedin": "LinkedIn",
+      "outreachAtLetters": "Letters Austria"
     },
     "outreach": {
       "title": "Outreach",
@@ -9260,6 +9261,52 @@
             "profile_gone": "Profile gone",
             "name_mismatch": "Name does not match"
           }
+        }
+      },
+      "atLetters": {
+        "title": "Letters Austria",
+        "toLetters": "All letters and sending",
+        "lawNote": "In Austria, marketing emails and calls without prior consent are illegal, also to businesses (TKG 2021 § 174). The first contact is therefore a letter. Emails only go to addresses that gave consent on the roof page and confirmed the link.",
+        "steps": "Steps: prepare letters, read every PDF, create the PDFs, then hand them to Pingen under “All letters and sending”.",
+        "firstLetters": "First letters",
+        "reminders": "Reminders",
+        "limit": "Number",
+        "check": "Check",
+        "queue": "Prepare",
+        "queueConfirm": "Prepare {count} letters? They are not printed yet.",
+        "queueResult": "{queued} letters prepared, {skipped} skipped.",
+        "checkResult": "{queued} letters would be ready, {skipped} would be skipped.",
+        "skippedReasons": "Reasons",
+        "render": "Create PDFs",
+        "renderCheck": "Check PDFs",
+        "renderResult": "{rendered} PDFs created, {cancelled} cancelled.",
+        "renderCheckResult": "{rendered} PDFs would be created, {cancelled} cancelled.",
+        "renderNeedsTemplate": "PDFs are only created from an approved template (seed-at-letter-templates.ts --activate).",
+        "failed": "That did not work.",
+        "loadFailed": "The list could not be loaded.",
+        "empty": "No companies imported yet.",
+        "search": "Search",
+        "count": "{shown} of {total} companies",
+        "colCompany": "Company",
+        "colPlace": "Place",
+        "colRoof": "Roof m²",
+        "colContact": "Managing director",
+        "colLetters": "Letters",
+        "colConsent": "Consent",
+        "colNote": "Note",
+        "preview": "Preview",
+        "pdfFailed": "The PDF could not be loaded.",
+        "none": "-",
+        "letterFirst": "First letter",
+        "letterReminder": "Reminder",
+        "consentEmail": "Email",
+        "consentEmailPending": "Email pending",
+        "consentPhone": "Phone",
+        "objected": "Objection",
+        "reason": {
+          "company_name_not_a_company": "Check company name",
+          "company_not_austrian": "Not an Austrian company",
+          "no_postal_address": "No deliverable address"
         }
       }
     },
@@ -11580,6 +11627,12 @@
       "delete": "Delete",
       "confirmDelete": "Delete this comment permanently?",
       "empty": "No comments in this view."
+    },
+    "country": {
+      "label": "Country",
+      "ch": "Switzerland",
+      "at": "Austria",
+      "missingAccount": "There is no Austrian account for this e-mail. The admin shows Switzerland again."
     }
   },
   "register": {

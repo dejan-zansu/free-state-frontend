@@ -1,5 +1,7 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios'
 
+import { bridgedPath, setAdminCountry } from './admin-country'
+
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080') + '/api'
 
 // Create axios instance
@@ -36,6 +38,7 @@ export const getAccessToken = (): string | null => {
 // Request interceptor to add auth header
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
+    config.url = bridgedPath(config.url)
     const token = getAccessToken()
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
@@ -70,6 +73,13 @@ api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean }
+
+    const errorCode = (error.response?.data as { error?: { code?: string } } | undefined)?.error?.code
+    if (error.response?.status === 403 && errorCode === 'AT_ACCOUNT_MISSING') {
+      sessionStorage.setItem('adminCountryNotice', 'missing')
+      setAdminCountry('ch')
+      return new Promise(() => {})
+    }
 
     // If error is 401 and we haven't tried refreshing yet
     if (error.response?.status === 401 && !originalRequest._retry) {
