@@ -276,13 +276,13 @@ function useNavGroups() {
           label: t('contacts'),
           href: `${prefix}/contacts`,
           icon: MessageSquareText,
-          capability: 'users.manage',
+          capability: 'sales.tools',
         },
         {
           label: t('quoteRequests'),
           href: `${prefix}/quote-requests`,
           icon: FileCheck,
-          capability: 'users.manage',
+          capability: 'sales.tools',
         },
         {
           label: t('investorRequests'),
@@ -294,7 +294,7 @@ function useNavGroups() {
           label: t('maintenanceInquiries'),
           href: `${prefix}/maintenance-inquiries`,
           icon: Wrench,
-          capability: 'users.manage',
+          capability: 'sales.tools',
         },
         {
           label: t('inspections'),
