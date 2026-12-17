@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { Skeleton } from '@/components/ui/skeleton'
 import { leadHasRedBar } from '@/lib/outbound-lead-work'
 import { cn } from '@/lib/utils'
@@ -60,6 +61,11 @@ function LeadCard({
       <div className="flex min-w-0 flex-col gap-1">
         <span className="font-medium text-[#062E25]/70">{t('col.owner')}</span>
         <OwnerCell lead={lead} assignees={assignees} />
+        <LeadPdfButton
+          type="outbound"
+          id={lead.id}
+          className="mt-1 self-start"
+        />
       </div>
     </article>
   )

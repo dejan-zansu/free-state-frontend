@@ -6770,7 +6770,8 @@
       "groupPvService": "PV-Service",
       "pvServiceRequests": "Service-Anfragen",
       "outreachLinkedin": "LinkedIn",
-      "outreachAtLetters": "Briefe Österreich"
+      "outreachAtLetters": "Briefe Österreich",
+      "allLeads": "Alle Leads"
     },
     "outreach": {
       "title": "Outreach",
@@ -9806,7 +9807,8 @@
       "NOT_INTERESTED": "Kein Interesse",
       "OPTED_OUT": "Widerspruch",
       "BOUNCED": "Unzustellbar",
-      "APPROVED": "Freigegeben"
+      "APPROVED": "Freigegeben",
+      "OFFER_SENT": "Offerte gesendet"
     },
     "users": {
       "title": "Benutzer",
@@ -11444,6 +11446,65 @@
       "at": "Österreich",
       "missingAccount": "Für diese E-Mail gibt es kein österreichisches Konto. Der Admin zeigt wieder die Schweiz.",
       "unreachable": "Österreich ist gerade nicht erreichbar. Der Admin zeigt wieder die Schweiz."
+    },
+    "allLeads": {
+      "title": "Alle Leads",
+      "subtitle": "Jeder Lead von der Website und aus dem Outbound an einem Ort.",
+      "tabs": {
+        "leads": "Leads",
+        "outbound": "Outbound"
+      },
+      "excel": "Excel herunterladen",
+      "excelFailed": "Die Excel-Datei konnte nicht erstellt werden. Bitte erneut versuchen.",
+      "pdf": "PDF",
+      "pdfLabel": "Lead-Datenblatt als PDF herunterladen",
+      "pdfFailed": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
+      "searchPlaceholder": "Name, Firma, E-Mail, Telefon, PLZ oder Ort",
+      "searchLabel": "Leads durchsuchen",
+      "clearSearch": "Suche löschen",
+      "typeLabel": "Art",
+      "allTypes": "Alle Arten",
+      "types": {
+        "calculator": "Kalkulator",
+        "contact": "Kontaktformular",
+        "offer": "Offertanfrage",
+        "roof": "Dachsanierung",
+        "roof_check": "Dachcheck",
+        "calculator_pending": "Kalkulator (unbestätigt)",
+        "quote": "Angebotsanfrage",
+        "maintenance": "Wartung",
+        "pv_service": "PV-Service",
+        "commercial": "Gewerbe"
+      },
+      "statusGroupLabel": "Status",
+      "statusGroups": {
+        "ALL": "Alle",
+        "NEW": "Neu",
+        "IN_PROGRESS": "In Bearbeitung",
+        "CLOSED": "Abgeschlossen"
+      },
+      "from": "Von",
+      "to": "Bis",
+      "showInternal": "Interne anzeigen",
+      "reset": "Filter zurücksetzen",
+      "originOutbound": "Outbound",
+      "col": {
+        "date": "Datum",
+        "type": "Art",
+        "name": "Name / Firma",
+        "place": "Ort",
+        "phone": "Telefon",
+        "email": "E-Mail",
+        "status": "Status",
+        "assignee": "Zuständig",
+        "pdf": "PDF"
+      },
+      "empty": {
+        "filteredTitle": "Keine Leads für diese Filter",
+        "filteredText": "Ändern Sie die Filter oder setzen Sie sie zurück.",
+        "noneTitle": "Noch keine Leads",
+        "noneText": "Sobald jemand ein Formular ausfüllt, erscheint der Lead hier."
+      }
     }
   },
   "register": {

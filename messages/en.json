@@ -6960,7 +6960,8 @@
       "groupPvService": "PV service",
       "pvServiceRequests": "Service requests",
       "outreachLinkedin": "LinkedIn",
-      "outreachAtLetters": "Letters Austria"
+      "outreachAtLetters": "Letters Austria",
+      "allLeads": "All leads"
     },
     "outreach": {
       "title": "Outreach",
@@ -9996,7 +9997,8 @@
       "NOT_INTERESTED": "Not interested",
       "OPTED_OUT": "Opted out",
       "BOUNCED": "Bounced",
-      "APPROVED": "Approved"
+      "APPROVED": "Approved",
+      "OFFER_SENT": "Offer sent"
     },
     "users": {
       "title": "Users",
@@ -11634,6 +11636,65 @@
       "at": "Austria",
       "missingAccount": "There is no Austrian account for this e-mail. The admin shows Switzerland again.",
       "unreachable": "Austria cannot be reached right now. The admin shows Switzerland again."
+    },
+    "allLeads": {
+      "title": "All leads",
+      "subtitle": "Every lead from the website and from outbound in one place.",
+      "tabs": {
+        "leads": "Leads",
+        "outbound": "Outbound"
+      },
+      "excel": "Download Excel",
+      "excelFailed": "The Excel file could not be created. Please try again.",
+      "pdf": "PDF",
+      "pdfLabel": "Download the lead data sheet as PDF",
+      "pdfFailed": "The PDF could not be created. Please try again.",
+      "searchPlaceholder": "Name, company, e-mail, phone, postcode or town",
+      "searchLabel": "Search leads",
+      "clearSearch": "Clear search",
+      "typeLabel": "Type",
+      "allTypes": "All types",
+      "types": {
+        "calculator": "Calculator",
+        "contact": "Contact form",
+        "offer": "Offer request",
+        "roof": "Roof renovation",
+        "roof_check": "Roof check",
+        "calculator_pending": "Calculator (unverified)",
+        "quote": "Quote request",
+        "maintenance": "Maintenance",
+        "pv_service": "PV service",
+        "commercial": "Commercial"
+      },
+      "statusGroupLabel": "Status",
+      "statusGroups": {
+        "ALL": "All",
+        "NEW": "New",
+        "IN_PROGRESS": "In progress",
+        "CLOSED": "Closed"
+      },
+      "from": "From",
+      "to": "To",
+      "showInternal": "Show internal",
+      "reset": "Reset filters",
+      "originOutbound": "Outbound",
+      "col": {
+        "date": "Date",
+        "type": "Type",
+        "name": "Name / company",
+        "place": "Town",
+        "phone": "Phone",
+        "email": "E-mail",
+        "status": "Status",
+        "assignee": "Assigned to",
+        "pdf": "PDF"
+      },
+      "empty": {
+        "filteredTitle": "No leads for these filters",
+        "filteredText": "Change the filters or reset them.",
+        "noneTitle": "No leads yet",
+        "noneText": "As soon as someone fills in a form, the lead appears here."
+      }
     }
   },
   "register": {

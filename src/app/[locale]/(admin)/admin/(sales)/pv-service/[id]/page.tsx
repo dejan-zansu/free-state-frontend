@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { StatusBadge } from '@/components/admin/StatusBadge'
 import { Button } from '@/components/ui/button'
@@ -281,6 +282,7 @@ export default function AdminPvServiceDetailPage() {
             namespace="admin.pvService.statusLabels"
             className={`text-base ${PV_SERVICE_STATUS_CLASS[request.status] ?? ''}`}
           />
+          <LeadPdfButton type="pv_service" id={request.id} />
           <span className="text-base text-[#062E25]/75">
             {t('received', { date: formatDateTime(request.createdAt) })}
           </span>

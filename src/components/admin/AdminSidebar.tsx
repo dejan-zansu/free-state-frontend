@@ -25,6 +25,7 @@ import {
   Images,
   Inbox,
   LayoutDashboard,
+  LayoutList,
   LineChart,
   Linkedin,
   Mail,
@@ -77,6 +78,7 @@ interface NavItem {
 }
 
 const AT_HIDDEN_PATHS = new Set([
+  'all-leads',
   'contracts',
   'investor-requests',
   'pv-service',
@@ -98,6 +100,12 @@ function useNavGroups() {
           href: `${prefix}/dashboard`,
           icon: LayoutDashboard,
           capability: 'users.manage',
+        },
+        {
+          label: t('allLeads'),
+          href: `${prefix}/all-leads`,
+          icon: LayoutList,
+          capability: 'sales.tools',
         },
       ],
     },

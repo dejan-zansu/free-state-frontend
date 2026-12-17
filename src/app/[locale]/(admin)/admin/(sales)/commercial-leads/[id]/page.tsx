@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { ChevronLeft } from 'lucide-react'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { WorkspaceLinkButton } from '@/components/admin/workspaces/WorkspaceLinkButton'
 import { Button } from '@/components/ui/button'
@@ -66,21 +67,24 @@ export default function CommercialLeadDetailPage() {
             {lead.companyName}
           </h1>
         </div>
-        <WorkspaceLinkButton
-          workspace={lead.workspace}
-          link={{
-            commercialLeadId: lead.id,
-            name: lead.companyName,
-            siteAddress: [
-              lead.addressStreet,
-              lead.addressNumber,
-              lead.addressPostalCode,
-              lead.addressCity,
-            ]
-              .filter(Boolean)
-              .join(' '),
-          }}
-        />
+        <div className="flex flex-wrap items-center gap-3">
+          <LeadPdfButton type="commercial" id={lead.id} />
+          <WorkspaceLinkButton
+            workspace={lead.workspace}
+            link={{
+              commercialLeadId: lead.id,
+              name: lead.companyName,
+              siteAddress: [
+                lead.addressStreet,
+                lead.addressNumber,
+                lead.addressPostalCode,
+                lead.addressCity,
+              ]
+                .filter(Boolean)
+                .join(' '),
+            }}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr_300px] gap-6">

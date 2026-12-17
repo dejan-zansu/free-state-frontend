@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
@@ -77,6 +78,7 @@ function LeadTableRow({
       </TableCell>
       <TableCell className={CELL_CLASS}>
         <OwnerCell lead={lead} assignees={assignees} />
+        <LeadPdfButton type="outbound" id={lead.id} className="mt-2" />
       </TableCell>
     </TableRow>
   )

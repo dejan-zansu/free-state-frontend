@@ -15,6 +15,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { Button } from '@/components/ui/button'
 import {
   Tooltip,
@@ -229,6 +230,11 @@ export function LeadHeader({ lead }: { lead: SalesLeadDetail }) {
               </Button>
             </DisabledAction>
           )}
+          <LeadPdfButton
+            type="calculator"
+            id={lead.id}
+            className="col-span-2 h-auto min-h-10 w-full sm:col-span-1"
+          />
           {!lead.consultationBookedAt && (
             <Button
               size="lg"

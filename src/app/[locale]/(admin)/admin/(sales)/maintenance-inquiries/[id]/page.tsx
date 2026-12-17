@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { StatusBadge } from '@/components/admin/StatusBadge'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { Badge } from '@/components/ui/badge'
@@ -73,6 +74,7 @@ export default function AdminMaintenanceInquiryDetailPage() {
           {inquiry.firstName} {inquiry.lastName}
         </h1>
         <StatusBadge status={inquiry.status} />
+        <LeadPdfButton type="maintenance" id={inquiry.id} className="ml-auto" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

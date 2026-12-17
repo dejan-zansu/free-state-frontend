@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -64,9 +65,12 @@ export default function AdminQuoteRequestDetailPage() {
         {t('backToList')}
       </Button>
 
-      <h1 className="text-2xl font-bold text-[#062E25] mb-6">
-        {request.firstName} {request.lastName}
-      </h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-[#062E25]">
+          {request.firstName} {request.lastName}
+        </h1>
+        <LeadPdfButton type="quote" id={id} />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="border-[#062E25]/10">

@@ -5,6 +5,8 @@ import { useParams } from 'next/navigation'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
+import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
+import { contactLeadType } from '@/services/all-leads.service'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -75,9 +77,12 @@ export default function AdminContactDetailPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-[#062E25] mb-6">
-        {submission.firstName} {submission.lastName}
-      </h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-[#062E25]">
+          {submission.firstName} {submission.lastName}
+        </h1>
+        <LeadPdfButton type={contactLeadType(submission.entityType)} id={submission.id} />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="border-[#062E25]/10">
