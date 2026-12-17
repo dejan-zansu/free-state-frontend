@@ -29,7 +29,6 @@ const STATUS_CHIPS: Array<AllLeadStatusGroup | null> = [
   'IN_PROGRESS',
   'CLOSED',
 ]
-// No focus rings anywhere: keyboard focus shows as a dark border or an underline.
 const FIELD_CLASS =
   'h-11 border-[#062E25]/20 text-base text-[#062E25] md:text-base focus-visible:ring-0 focus-visible:border-[#062E25]'
 
@@ -86,7 +85,7 @@ export function AllLeadsFilterBar({
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:flex md:flex-wrap md:items-end">
-        <div className="relative col-span-2 md:min-w-72 md:flex-1">
+        <div className="relative col-span-2 md:basis-full">
           <Search
             aria-hidden
             className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-[#062E25]/60"

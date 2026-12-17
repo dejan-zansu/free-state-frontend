@@ -16,7 +16,6 @@ interface LeadPdfButtonProps {
   className?: string
 }
 
-// The lead data sheet (PDF). Swiss backend only, so it stays hidden in Austria mode.
 export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
   const t = useTranslations('admin.allLeads')
   const [busy, setBusy] = useState(false)
@@ -24,7 +23,6 @@ export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
   if (ADMIN_COUNTRY === 'at') return null
 
   const download = async (event: React.MouseEvent) => {
-    // Rows open the lead on click, the button must not.
     event.stopPropagation()
     if (busy) return
     setBusy(true)

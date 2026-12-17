@@ -58,7 +58,6 @@ function AllLeadsContent() {
   const loading = !list.data && !list.isError
   const refreshing = list.isFetching && !loading
 
-  // A filter that shrank the list can leave the page number past the end.
   useEffect(() => {
     if (!meta || list.isPlaceholderData) return
     if (filters.page > meta.totalPages) update({ page: meta.totalPages })

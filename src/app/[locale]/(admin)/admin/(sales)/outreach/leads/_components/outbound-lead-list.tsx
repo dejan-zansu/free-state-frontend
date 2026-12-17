@@ -34,8 +34,6 @@ import {
 
 const ASSIGNEES_STALE_MS = 5 * 60 * 1000
 
-// The outbound lead list. `embedded` is the Outbound tab of Alle Leads, which has
-// its own title, so the page title and the back link are left out there.
 export function OutboundLeadList({ embedded = false }: { embedded?: boolean }) {
   const locale = useLocale()
   const t = useTranslations('admin.outreach.leads')

@@ -19,10 +19,9 @@ export const leadName = (row: AllLeadRow) =>
 export const leadPlace = (row: AllLeadRow) =>
   [row.postalCode, row.city].filter(Boolean).join(' ') || null
 
-// Contact links must not open the lead row they sit in.
 const stop = (event: React.MouseEvent) => event.stopPropagation()
 const LINK_CLASS =
-  'break-all text-[#062E25] underline-offset-4 outline-none hover:underline focus-visible:underline'
+  'break-words text-[#062E25] underline-offset-4 outline-none hover:underline focus-visible:underline'
 
 export function PhoneLink({ phone }: { phone: string | null }) {
   return phone ? (
@@ -39,7 +38,8 @@ export function PhoneLink({ phone }: { phone: string | null }) {
 export function EmailLink({ email }: { email: string | null }) {
   return email ? (
     <a href={`mailto:${email}`} onClick={stop} className={LINK_CLASS}>
-      {email}
+      {email.split('@')[0]}
+      <wbr />@{email.split('@').slice(1).join('@')}
     </a>
   ) : null
 }

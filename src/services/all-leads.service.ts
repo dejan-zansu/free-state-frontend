@@ -1,6 +1,5 @@
 import api from '@/lib/api'
 
-// Mirrors backend src/services/all-leads/all-leads.service.ts.
 export const ALL_LEAD_TYPES = [
   'calculator',
   'contact',
@@ -57,7 +56,6 @@ export interface AllLeadsResponse {
 
 const BASE = '/admin/all-leads'
 
-// Downloads a file the backend streams, named by its Content-Disposition.
 export async function downloadFile(
   path: string,
   params?: object
@@ -89,7 +87,6 @@ export const allLeadsService = {
     const { data, meta, counts } = response.data
     return { data, meta, counts }
   },
-  // The export ignores page and limit, it always holds every filtered row.
   downloadXlsx(query: AllLeadsQuery) {
     return downloadFile(`${BASE}/export.xlsx`, query)
   },
@@ -104,7 +101,6 @@ export const allLeadsService = {
   },
 }
 
-// Which lead type a contact submission is, as the backend maps its entityType.
 export function contactLeadType(
   entityType: string | null | undefined
 ): AllLeadType {

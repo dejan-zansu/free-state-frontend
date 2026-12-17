@@ -28,7 +28,6 @@ const SEARCH_DEBOUNCE_MS = 300
 const STATUS_GROUPS: AllLeadStatusGroup[] = ['NEW', 'IN_PROGRESS', 'CLOSED']
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
-// The filters live in the URL, so a copied link shows the same view.
 function parse(params: URLSearchParams): AllLeadsFilters {
   const type = params.get('type')
   const status = params.get('status')
@@ -88,7 +87,6 @@ export function useAllLeadsFilters() {
   )
   const [searchInput, setSearchInput] = useState(filters.search)
 
-  // Every change but paging starts again on page 1.
   const update = useCallback(
     (patch: Partial<AllLeadsFilters>) => {
       const next = { ...filters, page: 1, ...patch }
