@@ -109,7 +109,12 @@ export function AllLeadsTable({
                     </td>
                     <td className={CELL_CLASS}>{row.assignee}</td>
                     <td className={`${CELL_CLASS} text-right`}>
-                      <LeadPdfButton type={row.type} id={row.id} />
+                      <div className="flex justify-end gap-2">
+                        {row.hasOffer && (
+                          <LeadPdfButton type={row.type} id={row.id} offer />
+                        )}
+                        <LeadPdfButton type={row.type} id={row.id} />
+                      </div>
                     </td>
                   </tr>
                 )

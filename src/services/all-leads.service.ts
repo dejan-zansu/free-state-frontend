@@ -35,6 +35,7 @@ export interface AllLeadRow {
   assignee: string | null
   note: string | null
   detailPath: string
+  hasOffer: boolean
 }
 
 export interface AllLeadsQuery {

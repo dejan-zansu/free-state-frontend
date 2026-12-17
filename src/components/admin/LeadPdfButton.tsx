@@ -9,14 +9,21 @@ import { Button } from '@/components/ui/button'
 import { ADMIN_COUNTRY } from '@/lib/admin-country'
 import { cn } from '@/lib/utils'
 import { allLeadsService, type AllLeadType } from '@/services/all-leads.service'
+import { salesLeadService } from '@/services/sales-lead.service'
 
 interface LeadPdfButtonProps {
   type: AllLeadType | 'outbound'
   id: string
+  offer?: boolean
   className?: string
 }
 
-export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
+export function LeadPdfButton({
+  type,
+  id,
+  offer = false,
+  className,
+}: LeadPdfButtonProps) {
   const t = useTranslations('admin.allLeads')
   const [busy, setBusy] = useState(false)
 
@@ -27,9 +34,11 @@ export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
     if (busy) return
     setBusy(true)
     try {
-      await (type === 'outbound'
-        ? allLeadsService.downloadOutboundPdf(id)
-        : allLeadsService.downloadPdf(type, id))
+      await (offer
+        ? salesLeadService.downloadReport(id)
+        : type === 'outbound'
+          ? allLeadsService.downloadOutboundPdf(id)
+          : allLeadsService.downloadPdf(type, id))
     } catch {
       toast.error(t('pdfFailed'))
     } finally {
@@ -43,7 +52,7 @@ export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
       variant="outline"
       onClick={download}
       disabled={busy}
-      aria-label={t('pdfLabel')}
+      aria-label={t(offer ? 'offerLabel' : 'pdfLabel')}
       className={cn(
         'h-10 gap-2 border-[#062E25]/20 bg-white px-3 text-base text-[#062E25] hover:bg-[#F5F7EE] focus-visible:ring-0 focus-visible:border-[#062E25] focus-visible:underline underline-offset-4',
         className
@@ -54,7 +63,7 @@ export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
       ) : (
         <FileDown aria-hidden className="size-4" />
       )}
-      {t('pdf')}
+      {t(offer ? 'offer' : 'pdf')}
     </Button>
   )
 }

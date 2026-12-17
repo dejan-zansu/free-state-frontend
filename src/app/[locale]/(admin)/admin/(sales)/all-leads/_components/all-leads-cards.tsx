@@ -70,7 +70,12 @@ export function AllLeadsCards({
                 <StatusLabel status={row.status} />
                 {row.assignee ? ` · ${row.assignee}` : ''}
               </span>
-              <LeadPdfButton type={row.type} id={row.id} />
+              <div className="flex gap-2">
+                {row.hasOffer && (
+                  <LeadPdfButton type={row.type} id={row.id} offer />
+                )}
+                <LeadPdfButton type={row.type} id={row.id} />
+              </div>
             </div>
           </li>
         )

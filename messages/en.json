@@ -11648,6 +11648,8 @@
       "excelFailed": "The Excel file could not be created. Please try again.",
       "pdf": "PDF",
       "pdfLabel": "Download the lead data sheet as PDF",
+      "offer": "Offer",
+      "offerLabel": "Download the offer as PDF",
       "pdfFailed": "The PDF could not be created. Please try again.",
       "searchPlaceholder": "Name, company, e-mail, phone, postcode or town",
       "searchLabel": "Search leads",

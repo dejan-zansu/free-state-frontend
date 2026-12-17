@@ -11458,6 +11458,8 @@
       "excelFailed": "Die Excel-Datei konnte nicht erstellt werden. Bitte erneut versuchen.",
       "pdf": "PDF",
       "pdfLabel": "Lead-Datenblatt als PDF herunterladen",
+      "offer": "Offerte",
+      "offerLabel": "Offerte als PDF herunterladen",
       "pdfFailed": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
       "searchPlaceholder": "Name, Firma, E-Mail, Telefon, PLZ oder Ort",
       "searchLabel": "Leads durchsuchen",
