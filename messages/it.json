@@ -409,18 +409,64 @@
       "kontakt": "Contatto"
     }
   },
-  "contactHero": {
-    "badge": "Mettiti in contatto",
-    "title": "Parliamone",
-    "subtitle": "Che tu abbia una domanda, una richiesta di progetto o bisogno di un consiglio, attendiamo il tuo messaggio con piacere e ti risponderemo a breve.",
-    "cta": "Contattaci",
-    "phoneTel": "tel:+41525253305"
-  },
-  "contactCTA": {
-    "eyebrow": "Consulenza gratuita",
-    "title": "Parliamo quando ti fa comodo",
-    "description": "Prenota senza impegno uno slot di 30 minuti con uno dei nostri consulenti e ricevi risposte personalizzate su fotovoltaico, pompe di calore o mobilità elettrica.",
-    "cta": "Prenota un incontro"
+  "contactPage": {
+    "hero": {
+      "title": "Parliamone",
+      "description": "Ivan Miric e Peter Aragai ti consigliano personalmente. Chiamaci, scrivici o prenota un appuntamento."
+    },
+    "booking": {
+      "title": "30 minuti con uno dei nostri consulenti",
+      "description": "Senza impegno. Scegli tu il giorno e l’ora.",
+      "cta": "Prenota un appuntamento"
+    },
+    "topics": {
+      "title": "Come possiamo aiutarti?",
+      "items": {
+        "advice": {
+          "title": "Consulenza e offerta",
+          "body": "Domande su impianto solare, batteria, pompa di calore o stazione di ricarica? Chiama direttamente Ivan o Peter."
+        },
+        "invoice": {
+          "title": "Fattura",
+          "body": "Scrivici tramite il modulo e indica il numero della fattura."
+        },
+        "service": {
+          "title": "Assistenza",
+          "body": "Hai bisogno di aiuto con il tuo impianto? Descrivi la tua richiesta nel modulo."
+        },
+        "fault": {
+          "title": "Guasto",
+          "body": "Qualcosa nell’impianto solare, nella pompa di calore o nella stazione di ricarica non funziona? Chiamaci."
+        }
+      }
+    },
+    "form": {
+      "title": "Scrivi un messaggio",
+      "entityType": {
+        "label": "Scrivo come",
+        "private": "Privato",
+        "company": "Azienda"
+      },
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "email": "E-mail",
+      "phone": "Telefono",
+      "postalCode": "NPA",
+      "city": "Località",
+      "message": "Il tuo messaggio (facoltativo)",
+      "privacy": "Acconsento che Free State AG utilizzi i miei dati per elaborare la mia richiesta. Si applica l’<privacyLink>informativa sulla privacy</privacyLink>.",
+      "submit": "Invia il messaggio",
+      "successTitle": "Grazie, abbiamo ricevuto il tuo messaggio.",
+      "successMessage": "Ti risponderemo.",
+      "errorMessage": "Non ha funzionato. Riprova oppure chiamaci al numero {phone}.",
+      "errors": {
+        "required": "Compila questo campo.",
+        "email": "Inserisci un indirizzo e-mail valido.",
+        "privacy": "Conferma il tuo consenso affinché possiamo elaborare la tua richiesta."
+      },
+      "aside": "Puoi anche contattarci direttamente.",
+      "hours": "Dal lunedì al venerdì, dalle 9 alle 18"
+    }
   },
   "contactMap": {
     "address": "Indirizzo",
@@ -428,35 +474,6 @@
     "contact": "Contatto",
     "email": "Email",
     "phone": "Telefono"
-  },
-  "contactValues": {
-    "title": "I nostri valori",
-    "subtitle": "Siamo a favore di soluzioni energetiche sostenibili, standard di qualità elevati e collaborazione trasparente.",
-    "cta": "Scopri di più",
-    "items": [
-      {
-        "title": "Consulenza",
-        "description": "Domande sulle nostre soluzioni, prodotti o preventivi? Contattaci per telefono o email."
-      },
-      {
-        "title": "Fatturazione",
-        "description": "Domande su una fattura? Contattaci tramite il modulo.",
-        "linkText": "Domande sulla fattura"
-      },
-      {
-        "title": "Assistenza",
-        "description": "Hai bisogno di supporto? Invia la tua richiesta direttamente dal modulo."
-      },
-      {
-        "title": "Guasti",
-        "description": "Un guasto al vostro impianto solare, alla pompa di calore o alla stazione di ricarica? Contattateci telefonicamente o tramite il modulo."
-      }
-    ],
-    "serviceLinks": {
-      "photovoltaik": "Fotovoltaico",
-      "heatPump": "Pompa di calore",
-      "chargingStation": "Stazione di ricarica"
-    }
   },
   "login": {
     "title": "Bentornato",
@@ -1541,60 +1558,6 @@
       "phone": "Il telefono è obbligatorio",
       "ownsHome": "Seleziona un'opzione",
       "consent": "Fornisci il consenso per continuare"
-    }
-  },
-  "contactForm": {
-    "eyebrow": "Contatto generale",
-    "title": "Modulo di contatto generale",
-    "entityType": {
-      "placeholder": "Azienda o privato?",
-      "company": "Azienda",
-      "private": "Privato"
-    },
-    "salutation": {
-      "placeholder": "Appellativo",
-      "mr": "Sig.",
-      "mrs": "Sig.ra",
-      "diverse": "Altro"
-    },
-    "firstName": {
-      "label": "Nome*"
-    },
-    "lastName": {
-      "label": "Cognome*"
-    },
-    "email": {
-      "label": "E-mail*"
-    },
-    "phone": {
-      "label": "Numero di telefono*"
-    },
-    "address": {
-      "label": "Indirizzo*"
-    },
-    "postalCode": {
-      "label": "NAP*"
-    },
-    "city": {
-      "label": "Località*"
-    },
-    "message": {
-      "label": "Descrizione specifica della tua richiesta"
-    },
-    "privacy": "Informazioni sul prodotto e protezione dei dati nella nostra informativa sulla privacy.",
-    "submit": "Invia",
-    "successTitle": "Messaggio inviato",
-    "successMessage": "Grazie per il tuo messaggio. Ti risponderemo a breve.",
-    "errorMessage": "Qualcosa è andato storto. Riprova.",
-    "errors": {
-      "firstName": "Il nome è obbligatorio",
-      "lastName": "Il cognome è obbligatorio",
-      "phone": "Il numero di telefono è obbligatorio",
-      "email": "L'e-mail è obbligatoria",
-      "address": "L'indirizzo è obbligatorio",
-      "postalCode": "Il NAP è obbligatorio",
-      "city": "La località è obbligatoria",
-      "privacy": "Devi accettare l'informativa sulla privacy"
     }
   },
   "portfolioPage": {
@@ -12486,7 +12449,7 @@
     },
     "steps": {
       "title": "In quattro passi all'impianto",
-      "subtitle": "Ecco come si svolge il tuo progetto. Ivan e Peter ti consigliano di persona.",
+      "subtitle": "Ecco come si svolge il tuo progetto. Ivan e Peter ti consigliano personalmente.",
       "cta": "Avvia il calcolatore solare",
       "items": {
         "roof": {

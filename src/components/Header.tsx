@@ -52,6 +52,7 @@ const Header = () => {
     '/team',
     '/investors',
     '/careers',
+    '/contact',
   ]
 
   const isBlogPost = /^\/blog\/[^/]+/.test(pathname ?? '')

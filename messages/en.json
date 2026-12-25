@@ -409,18 +409,64 @@
       "kontakt": "Kontakt"
     }
   },
-  "contactHero": {
-    "badge": "Get in touch",
-    "title": "Let's talk",
-    "subtitle": "Whether you have a question, a project inquiry, or need advice, we look forward to your message and will get back to you soon.",
-    "cta": "Get in touch",
-    "phoneTel": "tel:+41525253305"
-  },
-  "contactCTA": {
-    "eyebrow": "Free consultation",
-    "title": "Let's talk when it suits you",
-    "description": "Pick a 30-minute slot with one of our advisors and get personalised answers on photovoltaics, heat pumps, or electric mobility, no strings attached.",
-    "cta": "Book a meeting"
+  "contactPage": {
+    "hero": {
+      "title": "Let's talk",
+      "description": "Ivan Miric and Peter Aragai advise you personally. Call, write to us or book a meeting."
+    },
+    "booking": {
+      "title": "30 minutes with one of our advisors",
+      "description": "No obligation. You choose the day and time.",
+      "cta": "Book a meeting"
+    },
+    "topics": {
+      "title": "How can we help?",
+      "items": {
+        "advice": {
+          "title": "Advice and quotes",
+          "body": "Questions about a solar system, battery storage, heat pump or charging station? Call Ivan or Peter directly."
+        },
+        "invoice": {
+          "title": "Invoice",
+          "body": "Write to us using the form and include the invoice number."
+        },
+        "service": {
+          "title": "Service",
+          "body": "Do you need support with your system? Describe your request in the form."
+        },
+        "fault": {
+          "title": "Fault",
+          "body": "Is something on your solar system, heat pump or charging station not working? Call us."
+        }
+      }
+    },
+    "form": {
+      "title": "Write a message",
+      "entityType": {
+        "label": "I am writing as",
+        "private": "Private person",
+        "company": "Company"
+      },
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "postalCode": "Postcode",
+      "city": "Town",
+      "message": "Your message (optional)",
+      "privacy": "I agree that Free State AG may use my details to process my request. The <privacyLink>privacy policy</privacyLink> applies.",
+      "submit": "Send message",
+      "successTitle": "Thank you, we have received your message.",
+      "successMessage": "We will get back to you.",
+      "errorMessage": "That did not work. Please try again or call us on {phone}.",
+      "errors": {
+        "required": "Please fill in this field.",
+        "email": "Please enter a valid email address.",
+        "privacy": "Please confirm your consent so that we may process your request."
+      },
+      "aside": "You can also reach us directly.",
+      "hours": "Monday to Friday, 9 am to 6 pm"
+    }
   },
   "contactMap": {
     "address": "Address",
@@ -428,35 +474,6 @@
     "contact": "Contact",
     "email": "Email",
     "phone": "Phone"
-  },
-  "contactValues": {
-    "title": "Our Values",
-    "subtitle": "We stand for sustainable energy solutions, high quality standards, and transparent collaboration.",
-    "cta": "Learn more",
-    "items": [
-      {
-        "title": "Consultation",
-        "description": "Questions about our solutions, products, or quotes? Contact us by phone or email."
-      },
-      {
-        "title": "Invoice",
-        "description": "Questions about an invoice? Contact us via the form.",
-        "linkText": "Invoice questions"
-      },
-      {
-        "title": "Service",
-        "description": "Need support? Submit your request directly in the form."
-      },
-      {
-        "title": "Disruptions",
-        "description": "A fault with your solar system, heat pump or charging station? Contact us by phone or via the form."
-      }
-    ],
-    "serviceLinks": {
-      "photovoltaik": "Photovoltaics",
-      "heatPump": "Heat Pump",
-      "chargingStation": "Charging Station"
-    }
   },
   "login": {
     "title": "Welcome back",
@@ -1541,60 +1558,6 @@
       "phone": "Phone is required",
       "ownsHome": "Please select an option",
       "consent": "Please provide your consent to continue"
-    }
-  },
-  "contactForm": {
-    "eyebrow": "General Contact",
-    "title": "General Contact Form",
-    "entityType": {
-      "placeholder": "Company or private individual?",
-      "company": "Company",
-      "private": "Private individual"
-    },
-    "salutation": {
-      "placeholder": "Salutation",
-      "mr": "Mr",
-      "mrs": "Mrs",
-      "diverse": "Diverse"
-    },
-    "firstName": {
-      "label": "First name*"
-    },
-    "lastName": {
-      "label": "Last name*"
-    },
-    "email": {
-      "label": "Email*"
-    },
-    "phone": {
-      "label": "Phone number*"
-    },
-    "address": {
-      "label": "Address line*"
-    },
-    "postalCode": {
-      "label": "Postal code*"
-    },
-    "city": {
-      "label": "City*"
-    },
-    "message": {
-      "label": "Specific description of your request"
-    },
-    "privacy": "Product info and data protection in our privacy policy.",
-    "submit": "Submit",
-    "successTitle": "Message Sent",
-    "successMessage": "Thank you for your message. We will get back to you shortly.",
-    "errorMessage": "Something went wrong. Please try again.",
-    "errors": {
-      "firstName": "First name is required",
-      "lastName": "Last name is required",
-      "phone": "Phone number is required",
-      "email": "Email is required",
-      "address": "Address is required",
-      "postalCode": "Postal code is required",
-      "city": "City is required",
-      "privacy": "You must accept the privacy policy"
     }
   },
   "portfolioPage": {
@@ -12486,7 +12449,7 @@
     },
     "steps": {
       "title": "Four steps to your system",
-      "subtitle": "This is how your project runs. Ivan and Peter advise you in person.",
+      "subtitle": "This is how your project runs. Ivan and Peter advise you personally.",
       "cta": "Start solar calculator",
       "items": {
         "roof": {

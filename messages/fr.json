@@ -409,18 +409,64 @@
       "kontakt": "Contact"
     }
   },
-  "contactHero": {
-    "badge": "Prenez contact",
-    "title": "Parlons-nous",
-    "subtitle": "Vous avez une question, un projet ou besoin de conseils ? Nous attendons votre message avec plaisir et vous répondrons rapidement.",
-    "cta": "Prendre contact",
-    "phoneTel": "tel:+41525253305"
-  },
-  "contactCTA": {
-    "eyebrow": "Consultation gratuite",
-    "title": "Discutons quand cela vous convient",
-    "description": "Réservez sans engagement un créneau de 30 minutes avec l'un de nos conseillers et obtenez des réponses personnalisées sur le photovoltaïque, les pompes à chaleur ou la mobilité électrique.",
-    "cta": "Prendre rendez-vous"
+  "contactPage": {
+    "hero": {
+      "title": "Parlons-en",
+      "description": "Ivan Miric et Peter Aragai vous conseillent personnellement. Appelez-nous, écrivez-nous ou prenez rendez-vous."
+    },
+    "booking": {
+      "title": "30 minutes avec l’un de nos conseillers",
+      "description": "Sans engagement. Vous choisissez le jour et l’heure.",
+      "cta": "Prendre rendez-vous"
+    },
+    "topics": {
+      "title": "Comment pouvons-nous vous aider ?",
+      "items": {
+        "advice": {
+          "title": "Conseil et offre",
+          "body": "Des questions sur une installation solaire, une batterie, une pompe à chaleur ou une borne de recharge ? Appelez directement Ivan ou Peter."
+        },
+        "invoice": {
+          "title": "Facture",
+          "body": "Écrivez-nous via le formulaire en indiquant le numéro de la facture."
+        },
+        "service": {
+          "title": "Service",
+          "body": "Vous avez besoin d’aide pour votre installation ? Décrivez votre demande dans le formulaire."
+        },
+        "fault": {
+          "title": "Panne",
+          "body": "Votre installation solaire, votre pompe à chaleur ou votre borne de recharge ne fonctionne pas ? Appelez-nous."
+        }
+      }
+    },
+    "form": {
+      "title": "Écrire un message",
+      "entityType": {
+        "label": "J'écris en tant que",
+        "private": "Particulier",
+        "company": "Entreprise"
+      },
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "postalCode": "NPA",
+      "city": "Localité",
+      "message": "Votre message (facultatif)",
+      "privacy": "J'accepte que Free State AG utilise mes données pour traiter ma demande. La <privacyLink>politique de confidentialité</privacyLink> s'applique.",
+      "submit": "Envoyer le message",
+      "successTitle": "Merci, nous avons bien reçu votre message.",
+      "successMessage": "Nous vous répondrons.",
+      "errorMessage": "Cela n'a pas fonctionné. Veuillez réessayer ou nous appeler au {phone}.",
+      "errors": {
+        "required": "Veuillez remplir ce champ.",
+        "email": "Veuillez saisir une adresse e-mail valide.",
+        "privacy": "Veuillez confirmer votre consentement afin que nous puissions traiter votre demande."
+      },
+      "aside": "Vous pouvez aussi nous joindre directement.",
+      "hours": "Du lundi au vendredi, de 9 h à 18 h"
+    }
   },
   "contactMap": {
     "address": "Adresse",
@@ -428,35 +474,6 @@
     "contact": "Contact",
     "email": "E-mail",
     "phone": "Téléphone"
-  },
-  "contactValues": {
-    "title": "Nos valeurs",
-    "subtitle": "Nous défendons des solutions énergétiques durables, des normes de qualité élevées et une collaboration transparente.",
-    "cta": "En savoir plus",
-    "items": [
-      {
-        "title": "Conseil",
-        "description": "Des questions sur nos solutions, produits ou devis ? Contactez-nous par téléphone ou e-mail."
-      },
-      {
-        "title": "Facturation",
-        "description": "Des questions sur une facture ? Contactez-nous via le formulaire.",
-        "linkText": "Questions de facturation"
-      },
-      {
-        "title": "Service",
-        "description": "Besoin d'aide ? Envoyez votre demande directement via le formulaire."
-      },
-      {
-        "title": "Pannes",
-        "description": "Une panne sur votre installation solaire, votre pompe à chaleur ou votre borne de recharge ? Contactez-nous par téléphone ou via le formulaire."
-      }
-    ],
-    "serviceLinks": {
-      "photovoltaik": "Photovoltaïque",
-      "heatPump": "Pompe à chaleur",
-      "chargingStation": "Borne de recharge"
-    }
   },
   "login": {
     "title": "Bon retour",
@@ -1541,60 +1558,6 @@
       "phone": "Le téléphone est obligatoire",
       "ownsHome": "Veuillez sélectionner une option",
       "consent": "Veuillez donner votre consentement pour continuer"
-    }
-  },
-  "contactForm": {
-    "eyebrow": "Contact général",
-    "title": "Formulaire de contact général",
-    "entityType": {
-      "placeholder": "Entreprise ou particulier ?",
-      "company": "Entreprise",
-      "private": "Particulier"
-    },
-    "salutation": {
-      "placeholder": "Civilité",
-      "mr": "Monsieur",
-      "mrs": "Madame",
-      "diverse": "Divers"
-    },
-    "firstName": {
-      "label": "Prénom*"
-    },
-    "lastName": {
-      "label": "Nom*"
-    },
-    "email": {
-      "label": "E-mail*"
-    },
-    "phone": {
-      "label": "Numéro de téléphone*"
-    },
-    "address": {
-      "label": "Adresse*"
-    },
-    "postalCode": {
-      "label": "Code postal*"
-    },
-    "city": {
-      "label": "Ville*"
-    },
-    "message": {
-      "label": "Description précise de votre demande"
-    },
-    "privacy": "Informations produit et protection des données dans notre politique de confidentialité.",
-    "submit": "Envoyer",
-    "successTitle": "Message envoyé",
-    "successMessage": "Merci pour votre message. Nous vous recontacterons sous peu.",
-    "errorMessage": "Une erreur s'est produite. Veuillez réessayer.",
-    "errors": {
-      "firstName": "Le prénom est requis",
-      "lastName": "Le nom est requis",
-      "phone": "Le numéro de téléphone est requis",
-      "email": "L'e-mail est requis",
-      "address": "L'adresse est requise",
-      "postalCode": "Le code postal est requis",
-      "city": "La ville est requise",
-      "privacy": "Vous devez accepter la politique de confidentialité"
     }
   },
   "portfolioPage": {

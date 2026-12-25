@@ -409,18 +409,64 @@
       "kontakt": "Kontakt"
     }
   },
-  "contactHero": {
-    "badge": "Kontakt aufnehmen",
-    "title": "Lassen Sie uns sprechen",
-    "subtitle": "Ob Sie eine Frage haben, ein Projekt anfragen oder eine Beratung wünschen: Wir freuen uns auf Ihre Nachricht und melden uns zeitnah bei Ihnen.",
-    "cta": "Kontakt aufnehmen  ",
-    "phoneTel": "tel:+41525253305"
-  },
-  "contactCTA": {
-    "eyebrow": "Kostenlose Beratung",
-    "title": "Wünschen Sie eine Beratung oder eine Richtofferte?",
-    "description": "Reservieren Sie einen 30-minütigen Termin mit einem unserer Berater und erhalten Sie unverbindlich persönliche Antworten zu Photovoltaik, Wärmepumpen oder Elektromobilität.",
-    "cta": "Termin buchen"
+  "contactPage": {
+    "hero": {
+      "title": "Lassen Sie uns sprechen",
+      "description": "Ivan Miric und Peter Aragai beraten Sie persönlich. Rufen Sie an, schreiben Sie uns oder buchen Sie einen Termin."
+    },
+    "booking": {
+      "title": "30 Minuten mit einem unserer Berater",
+      "description": "Unverbindlich. Sie wählen Tag und Uhrzeit selbst.",
+      "cta": "Termin buchen"
+    },
+    "topics": {
+      "title": "Womit können wir helfen?",
+      "items": {
+        "advice": {
+          "title": "Beratung und Offerte",
+          "body": "Fragen zu Solaranlage, Batteriespeicher, Wärmepumpe oder Ladestation? Rufen Sie Ivan oder Peter direkt an."
+        },
+        "invoice": {
+          "title": "Rechnung",
+          "body": "Schreiben Sie uns über das Formular und geben Sie die Rechnungsnummer an."
+        },
+        "service": {
+          "title": "Service",
+          "body": "Sie brauchen Unterstützung bei Ihrer Anlage? Beschreiben Sie Ihr Anliegen im Formular."
+        },
+        "fault": {
+          "title": "Störung",
+          "body": "Etwas an der Solaranlage, Wärmepumpe oder Ladestation funktioniert nicht? Rufen Sie uns an."
+        }
+      }
+    },
+    "form": {
+      "title": "Nachricht schreiben",
+      "entityType": {
+        "label": "Ich schreibe als",
+        "private": "Privatperson",
+        "company": "Firma"
+      },
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "postalCode": "PLZ",
+      "city": "Ort",
+      "message": "Ihre Nachricht (optional)",
+      "privacy": "Ich bin einverstanden, dass Free State AG meine Angaben zur Bearbeitung meiner Anfrage verwendet. Es gilt die <privacyLink>Datenschutzerklärung</privacyLink>.",
+      "submit": "Nachricht senden",
+      "successTitle": "Danke, Ihre Nachricht ist bei uns.",
+      "successMessage": "Wir melden uns bei Ihnen.",
+      "errorMessage": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie uns unter {phone} an.",
+      "errors": {
+        "required": "Bitte füllen Sie dieses Feld aus.",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "privacy": "Bitte bestätigen Sie Ihre Einwilligung, damit wir Ihre Anfrage bearbeiten dürfen."
+      },
+      "aside": "Sie erreichen uns auch direkt.",
+      "hours": "Montag bis Freitag, 9 bis 18 Uhr"
+    }
   },
   "contactMap": {
     "address": "Adresse",
@@ -428,35 +474,6 @@
     "contact": "Kontakt",
     "email": "E-Mail",
     "phone": "Telefon"
-  },
-  "contactValues": {
-    "title": "Unsere Werte",
-    "subtitle": "Wir stehen für nachhaltige Energielösungen, hohe Qualitätsstandards und eine transparente Zusammenarbeit.",
-    "cta": "Mehr erfahren",
-    "items": [
-      {
-        "title": "Beratung",
-        "description": "Fragen zu unseren Lösungen, Produkten oder Offerten? Kontaktieren Sie uns telefonisch oder per E-Mail."
-      },
-      {
-        "title": "Rechnung",
-        "description": "Fragen zu einer Rechnung? Nehmen Sie über das Formular Kontakt mit uns auf.",
-        "linkText": "Fragen zur Rechnung"
-      },
-      {
-        "title": "Service",
-        "description": "Benötigen Sie Unterstützung? Erfassen Sie Ihr Anliegen direkt im Formular."
-      },
-      {
-        "title": "Störungen",
-        "description": "Störung an Ihrer Solaranlage, Wärmepumpe oder Ladestation? Melden Sie sich telefonisch oder über das Formular."
-      }
-    ],
-    "serviceLinks": {
-      "photovoltaik": "Photovoltaik",
-      "heatPump": "Wärmepumpe",
-      "chargingStation": "Ladestation"
-    }
   },
   "contracting": {
     "hero": {
@@ -1590,60 +1607,6 @@
       "phone": "Telefon ist erforderlich",
       "ownsHome": "Bitte eine Option auswählen",
       "consent": "Bitte stimmen Sie zu, um fortzufahren"
-    }
-  },
-  "contactForm": {
-    "eyebrow": "Allgemeiner Kontakt",
-    "title": "Allgemeines Kontaktformular",
-    "entityType": {
-      "placeholder": "Firma oder Privatperson?",
-      "company": "Firma",
-      "private": "Privatperson"
-    },
-    "salutation": {
-      "placeholder": "Anrede",
-      "mr": "Herr",
-      "mrs": "Frau",
-      "diverse": "Divers"
-    },
-    "firstName": {
-      "label": "Vorname*"
-    },
-    "lastName": {
-      "label": "Nachname*"
-    },
-    "email": {
-      "label": "E-Mail*"
-    },
-    "phone": {
-      "label": "Telefonnummer*"
-    },
-    "address": {
-      "label": "Adresszeile*"
-    },
-    "postalCode": {
-      "label": "Postleitzahl*"
-    },
-    "city": {
-      "label": "Ort*"
-    },
-    "message": {
-      "label": "Konkrete Beschreibung der Anfrage"
-    },
-    "privacy": "Infos zu Produkten und Datenschutz in unseren Datenschutzbestimmungen.",
-    "submit": "Senden",
-    "successTitle": "Nachricht gesendet",
-    "successMessage": "Vielen Dank für Ihre Nachricht. Wir werden uns in Kürze bei Ihnen melden.",
-    "errorMessage": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-    "errors": {
-      "firstName": "Vorname ist erforderlich",
-      "lastName": "Nachname ist erforderlich",
-      "phone": "Telefonnummer ist erforderlich",
-      "email": "E-Mail ist erforderlich",
-      "address": "Adresse ist erforderlich",
-      "postalCode": "Postleitzahl ist erforderlich",
-      "city": "Ort ist erforderlich",
-      "privacy": "Sie müssen die Datenschutzerklärung akzeptieren"
     }
   },
   "portfolioPage": {
