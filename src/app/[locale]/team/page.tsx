@@ -1,6 +1,7 @@
+import ExperienceTimeline from '@/components/ExperienceTimeline'
 import PageHero from '@/components/PageHero'
 import TeamGrid from '@/components/team/TeamGrid'
-import ValuesSection from '@/components/team/ValuesSection'
+import TeamSteps from '@/components/team/TeamSteps'
 import { LinkButton } from '@/components/ui/link-button'
 import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
@@ -40,7 +41,8 @@ const TeamPage = () => {
       </PageHero>
 
       <TeamGrid />
-      <ValuesSection />
+      <ExperienceTimeline />
+      <TeamSteps />
     </div>
   )
 }

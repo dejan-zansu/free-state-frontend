@@ -11649,7 +11649,6 @@
       "pdf": "PDF",
       "pdfLabel": "Lead-Datenblatt als PDF herunterladen",
       "offer": "Offerte",
-      "offerLabel": "Offerte als PDF herunterladen",
       "pdfFailed": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
       "searchPlaceholder": "Name, Firma, E-Mail, Telefon, PLZ oder Ort",
       "searchLabel": "Leads durchsuchen",
@@ -11696,7 +11695,8 @@
         "filteredText": "Ändern Sie die Filter oder setzen Sie sie zurück.",
         "noneTitle": "Noch keine Leads",
         "noneText": "Sobald jemand ein Formular ausfüllt, erscheint der Lead hier."
-      }
+      },
+      "offerLabel": "Offerte als PDF herunterladen"
     }
   },
   "register": {
@@ -12453,14 +12453,13 @@
   },
   "team": {
     "hero": {
-      "title": "Entreprise",
-      "description": "Votre énergie, notre responsabilité : durable et sans souci",
+      "title": "Notre équipe",
+      "description": "Ces cinq personnes planifient, construisent et suivent votre installation solaire.",
       "cta": "Prendre contact"
     },
     "grid": {
-      "eyebrow": "Notre culture",
-      "title": "Les principes directeurs de Free State AG",
-      "subtitle": "Chez FreeState, compétence, confiance, responsabilité et sécurité humaine sont au centre.",
+      "title": "Vos interlocuteurs",
+      "subtitle": "Appelez directement ou écrivez-nous un e-mail.",
       "ivan": {
         "name": "Ivan Miric",
         "role": "CEO / Membre du conseil"
@@ -12484,27 +12483,31 @@
       "milos": {
         "name": "Milos Zafirovic",
         "role": "Directeur du développement commercial et des opérations Europe"
-      }
+      },
+      "call": "Appeler {name}",
+      "mail": "Écrire à {name}"
     },
-    "values": {
-      "title": "Nos valeurs",
-      "subtitle": "Nous défendons des solutions énergétiques durables, des normes de qualité élevées et une collaboration transparente.",
-      "cta": "En savoir plus",
-      "trust": {
-        "title": "Confiance",
-        "description": "Transparence, fiabilité et partenariats sur un pied d'égalité."
-      },
-      "responsibility": {
-        "title": "Responsabilité",
-        "description": "Des décisions durables avec une responsabilité écologique, sociale et économique."
-      },
-      "dedication": {
-        "title": "Engagement",
-        "description": "Des solutions individuelles avec engagement, soin et passion."
-      },
-      "pragmatism": {
-        "title": "Pragmatisme",
-        "description": "Des solutions pratiques et efficaces à bénéfice client clair."
+    "steps": {
+      "title": "Votre installation en quatre étapes",
+      "subtitle": "Voici le déroulement de votre projet. Ivan et Peter vous conseillent personnellement.",
+      "cta": "Lancer le calculateur solaire",
+      "items": {
+        "roof": {
+          "title": "Vérifier le toit",
+          "body": "Vous saisissez votre adresse et voyez la surface, la production et les économies."
+        },
+        "visit": {
+          "title": "Conseil et visite",
+          "body": "Nous discutons du modèle adapté et examinons sur place le toit et l'installation électrique."
+        },
+        "offer": {
+          "title": "Offre et demandes",
+          "body": "Vous recevez une offre écrite. Après votre accord, nous nous chargeons de la demande de raccordement et de l'inscription auprès de Pronovo."
+        },
+        "build": {
+          "title": "Montage et mise en service",
+          "body": "Nous montons l'installation et la mettons en service. Comptez environ trois mois entre le contrat et la première électricité solaire."
+        }
       }
     },
     "partners": {

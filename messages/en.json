@@ -11649,7 +11649,6 @@
       "pdf": "PDF",
       "pdfLabel": "Download the lead data sheet as PDF",
       "offer": "Offer",
-      "offerLabel": "Download the offer as PDF",
       "pdfFailed": "The PDF could not be created. Please try again.",
       "searchPlaceholder": "Name, company, e-mail, phone, postcode or town",
       "searchLabel": "Search leads",
@@ -11696,7 +11695,8 @@
         "filteredText": "Change the filters or reset them.",
         "noneTitle": "No leads yet",
         "noneText": "As soon as someone fills in a form, the lead appears here."
-      }
+      },
+      "offerLabel": "Download the offer as PDF"
     }
   },
   "register": {
@@ -12453,14 +12453,13 @@
   },
   "team": {
     "hero": {
-      "title": "Company",
-      "description": "Your energy, our responsibility – sustainable and worry-free",
+      "title": "Our team",
+      "description": "These five people plan, build and look after your solar system.",
       "cta": "Get in touch"
     },
     "grid": {
-      "eyebrow": "Our Culture",
-      "title": "The guiding principles of Free State AG",
-      "subtitle": "At FreeState, competence, trust, responsibility and human safety are at the center.",
+      "title": "Your contacts",
+      "subtitle": "Call directly or send us an email.",
       "ivan": {
         "name": "Ivan Miric",
         "role": "CEO / Board Member"
@@ -12484,27 +12483,31 @@
       "milos": {
         "name": "Milos Zafirovic",
         "role": "Business Development & Operations Manager Europe"
-      }
+      },
+      "call": "Call {name}",
+      "mail": "Email {name}"
     },
-    "values": {
-      "title": "Our Values",
-      "subtitle": "We stand for sustainable energy solutions, high quality standards and transparent cooperation.",
-      "cta": "Learn more",
-      "trust": {
-        "title": "Trust",
-        "description": "Transparency, reliability and partnerships on equal footing."
-      },
-      "responsibility": {
-        "title": "Responsibility",
-        "description": "Sustainable decisions with ecological, social and economic responsibility."
-      },
-      "dedication": {
-        "title": "Dedication",
-        "description": "Individual solutions with commitment, care and passion."
-      },
-      "pragmatism": {
-        "title": "Pragmatism",
-        "description": "Practical and efficient solutions with clear customer benefit."
+    "steps": {
+      "title": "Four steps to your system",
+      "subtitle": "This is how your project runs. Ivan and Peter advise you in person.",
+      "cta": "Start solar calculator",
+      "items": {
+        "roof": {
+          "title": "Check the roof",
+          "body": "You enter your address and see the area, the yield and the savings."
+        },
+        "visit": {
+          "title": "Advice and site visit",
+          "body": "We discuss the right model and look at the roof and the electrical installation on site."
+        },
+        "offer": {
+          "title": "Quote and applications",
+          "body": "You receive a written quote. Once you accept, we handle the grid connection request and the registration with Pronovo."
+        },
+        "build": {
+          "title": "Installation and start-up",
+          "body": "We install the system and put it into operation. Allow around three months from the contract to the first solar power."
+        }
       }
     },
     "partners": {

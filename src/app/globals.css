@@ -102,6 +102,10 @@ body.calc-address-busy .pac-container {
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+@theme {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
   --radius: 0.75rem;
   --background: #ffffff;
@@ -245,4 +249,144 @@ body.calc-address-busy .pac-container {
   --text-xl--line-height: calc(2 / 1.625);
   --text-2xl: 2rem;
   --text-2xl--line-height: calc(2.25 / 2);
+}
+
+.energy-icon :not([transform]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.energy-icon[data-play] .ei-draw {
+  animation: ei-draw 500ms var(--ease-out-quint) var(--wait, 0ms) backwards;
+}
+
+.energy-icon[data-play] .ei-pop {
+  animation: ei-pop 450ms var(--ease-out-quint) var(--wait, 0ms) backwards;
+}
+
+.energy-icon[data-play] .ei-light {
+  animation: ei-light 600ms ease-out 150ms backwards;
+}
+
+.energy-icon[data-play] .ei-fill {
+  transform-origin: bottom;
+  animation: ei-fill 800ms var(--ease-out-quint) backwards;
+}
+
+.energy-icon[data-play] .ei-turn {
+  animation: ei-turn 1100ms var(--ease-out-quint);
+}
+
+.energy-icon[data-play] .ei-plug {
+  animation: ei-plug 600ms var(--ease-out-quint) backwards;
+}
+
+.energy-icon[data-play] .ei-needle {
+  transform-origin: 0% 100%;
+  animation: ei-needle 700ms var(--ease-out-quint) backwards;
+}
+
+.energy-icon[data-play] .ei-settle {
+  animation: ei-settle 500ms var(--ease-out-quint) var(--wait, 0ms) backwards;
+}
+
+.energy-icon[data-play] .ei-wrench {
+  transform-origin: 20% 80%;
+  animation: ei-wrench 700ms var(--ease-out-quint) backwards;
+}
+
+.energy-icon[data-play] .ei-drop {
+  animation: ei-drop 600ms var(--ease-out-quint) backwards;
+}
+
+.energy-icon[data-play] .ei-join {
+  animation: ei-join 600ms var(--ease-out-quint) backwards;
+}
+
+@keyframes ei-draw {
+  from {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ei-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes ei-light {
+  0%,
+  40% {
+    fill-opacity: 0;
+  }
+  50% {
+    fill-opacity: 0.8;
+  }
+  65% {
+    fill-opacity: 0.2;
+  }
+}
+
+@keyframes ei-fill {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes ei-turn {
+  to {
+    rotate: 480deg;
+  }
+}
+
+@keyframes ei-plug {
+  from {
+    translate: 0 4px;
+  }
+}
+
+@keyframes ei-needle {
+  from {
+    rotate: -88deg;
+  }
+}
+
+@keyframes ei-settle {
+  from {
+    opacity: 0;
+    translate: 0 -7px;
+  }
+}
+
+@keyframes ei-wrench {
+  from {
+    rotate: -30deg;
+  }
+}
+
+@keyframes ei-drop {
+  from {
+    opacity: 0;
+    translate: 0 -9px;
+  }
+}
+
+@keyframes ei-join {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-icon[data-play] * {
+    animation: none !important;
+  }
 }
