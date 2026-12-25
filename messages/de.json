@@ -12264,12 +12264,9 @@
   "team": {
     "hero": {
       "title": "Unser Team",
-      "description": "Diese fünf Personen planen, bauen und betreuen Ihre Solaranlage.",
-      "cta": "Kontakt aufnehmen"
+      "description": "Diese fünf Personen planen, bauen und betreuen Ihre Solaranlage. Rufen Sie direkt an oder schreiben Sie uns eine E-Mail."
     },
     "grid": {
-      "title": "Ihre Ansprechpersonen",
-      "subtitle": "Rufen Sie direkt an oder schreiben Sie uns eine E-Mail.",
       "ivan": {
         "name": "Ivan Miric",
         "role": "Geschäftsführer / Verwaltungsrat"
@@ -12383,64 +12380,53 @@
   },
   "aboutUs": {
     "hero": {
-      "title": "Über FreeState",
-      "description": "Free State AG entwickelt, finanziert und realisiert Photovoltaik- und Energiesysteme für Wohnhäuser, Unternehmen, Landwirtschaft und öffentliche Institutionen.",
-      "cta": "Unsere Lösungen"
+      "title": "Über Free State AG",
+      "description": "Wir planen, bauen und betreuen Solaranlagen in der Deutschschweiz, auf Einfamilienhäusern genauso wie auf Gewerbedächern.",
+      "cta": "Unsere Projekte"
     },
     "aboutFreeState": {
-      "eyebrow": "Über FreeState",
       "title": "Ungenutzte Dächer werden zu Energiequellen",
-      "subtitle": "FreeState macht Solarenergie für Haushalte, Unternehmen und öffentliche Institutionen zugänglicher, nachhaltiger und wirtschaftlich attraktiv."
+      "subtitle": "Auf Wohnhäusern, Gewerbebauten und Bauernhöfen bleibt viel Dachfläche ungenutzt. Wir prüfen, was Ihr Dach hergibt, planen die Anlage und montieren sie. Auf Wunsch kommen Batteriespeicher, Ladestation und Wärmepumpe dazu."
     },
-    "visionMission": {
-      "vision": {
-        "eyebrow": "Unsere Vision",
-        "title": "Energie für alle zugänglich machen",
-        "description": "Für mehr Menschen, mehr Gebäude und eine zukunftsfähige Versorgung wollen wir Energie zugänglicher, bezahlbarer und nachhaltiger machen."
+    "facts": {
+      "title": "Free State AG in Kürze",
+      "experience": {
+        "title": "Erfahrung seit 2008",
+        "body": "Unser Team baut seit 2008 Solaranlagen in der Schweiz (vormals Telemiiva GmbH)."
       },
-      "mission": {
-        "eyebrow": "Unsere Mission",
-        "title": "Dachflächen in Energiequellen verwandeln",
-        "description": "Wir aktivieren ungenutzte Dachflächen für Haushalte, Unternehmen und öffentliche Institutionen und schaffen daraus lokale, dezentrale Energie."
+      "founded": {
+        "title": "Gegründet 2024",
+        "body": "Ivan Miric hat die Free State AG im November 2024 in Schaffhausen gegründet."
+      },
+      "offices": {
+        "title": "Drei Standorte",
+        "body": "Sie erreichen uns in Schaffhausen, in der Region Zürich und in St. Gallen."
+      },
+      "member": {
+        "title": "Mitglied bei Swissolar",
+        "body": "Swissolar ist der Schweizer Fachverband für Sonnenenergie."
       }
     },
     "founder": {
-      "eyebrow": "Gründer & Hintergrund",
-      "title": "Warum FreeState gegründet wurde",
-      "description": "Free State AG wurde von Ivan Miric gegründet. Die Idee entstand aus einer einfachen Beobachtung: Energiepreise steigen, während viele Menschen und Unternehmen Solarenergie nutzen möchten, aber oft nicht selbst in eine Anlage investieren können. Genau daraus entstanden Modelle, die den Zugang zu Solarenergie deutlich einfacher machen."
+      "title": "Warum es Free State AG gibt",
+      "description": "Die Idee entstand aus einer einfachen Beobachtung. Die Energiepreise steigen, und viele Menschen und Unternehmen möchten Solarstrom nutzen, können aber oft nicht selbst in eine Anlage investieren. Dafür gibt es heute SolarFree. Wir bauen die Anlage auf Ihr Dach, und Sie zahlen nur den Solarstrom.",
+      "role": "Gründer und Geschäftsführer",
+      "cta": "Team kennenlernen"
     },
-    "solutions": {
-      "eyebrow": "Unsere Lösungen",
-      "title": "Passende Modelle für unterschiedliche Anforderungen",
-      "subtitle": "Mit flexiblen Modellen für verschiedene Bedürfnisse entwickelt FreeState Photovoltaik- und Energiesysteme für Haushalte, Unternehmen und öffentliche Institutionen.",
-      "solarAbo": {
-        "title": "Solar-Abo für Einfamilienhäuser",
-        "description": "Solarstrom vom eigenen Dach, ohne dass Sie investieren müssen.\n· Planung bis Wartung inklusive\n· Keine Anfangskosten\n· Einfach und risikoarm"
-      },
-      "contracting": {
-        "title": "Solar-Contracting für Unternehmen",
-        "description": "Individuelle Energielösungen für Gewerbe und öffentliche Gebäude.\n· Planung und Finanzierung aus einer Hand\n· Betrieb und Wartung inklusive\n· Langfristig planbare Energiekosten"
-      },
-      "roofRental": {
-        "title": "Dachvermietung",
-        "description": "Grosse Dachflächen sinnvoll für Energie nutzen.\n· Für Industrie, Logistik und Landwirtschaft\n· Keine eigene Umsetzung nötig\n· Beteiligung an der Energieproduktion"
-      },
-      "purchase": {
-        "title": "Anlagenkauf",
-        "description": "Die eigene Photovoltaikanlage direkt erwerben.\n· Vollständiger Besitz der Anlage\n· Attraktive Einkaufsvorteile\n· Starkes Preis-Leistungs-Verhältnis"
-      }
+    "project": {
+      "title": "Eines unserer Projekte",
+      "view": "Projekt ansehen",
+      "all": "Alle Projekte"
+    },
+    "locations": {
+      "title": "Unsere drei Standorte",
+      "subtitle": "Von Schaffhausen, Zürich und St. Gallen aus planen und bauen wir Solaranlagen in der Deutschschweiz.",
+      "ctaContact": "Kontaktieren Sie uns"
     },
     "partners": {
       "eyebrow": "Komponenten",
       "title": "Komponenten, die wir verbauen",
       "subtitle": "Wir verbauen Wechselrichter und Speicher von Huawei, Sofar und Sigenergy."
-    },
-    "locations": {
-      "eyebrow": "Unsere Standorte",
-      "title": "Regional verankert",
-      "subtitle": "Von Schaffhausen, Zürich und St. Gallen aus entwickelt und realisiert FreeState Photovoltaikprojekte in der Schweiz.",
-      "ctaContact": "Kontaktieren Sie uns",
-      "ctaCalculator": "Solarrechner starten"
     }
   },
   "mediaPage": {

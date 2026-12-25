@@ -12454,12 +12454,9 @@
   "team": {
     "hero": {
       "title": "Our team",
-      "description": "These five people plan, build and look after your solar system.",
-      "cta": "Get in touch"
+      "description": "These five people plan, build and look after your solar system. Call them directly or send an email."
     },
     "grid": {
-      "title": "Your contacts",
-      "subtitle": "Call directly or send us an email.",
       "ivan": {
         "name": "Ivan Miric",
         "role": "CEO / Board Member"
@@ -12573,64 +12570,53 @@
   },
   "aboutUs": {
     "hero": {
-      "title": "About FreeState",
-      "description": "Free State AG develops, finances and realizes photovoltaic and energy systems for residential buildings, businesses, agriculture and public institutions.",
-      "cta": "Our Solutions"
+      "title": "About Free State AG",
+      "description": "We plan, build and look after solar systems in German-speaking Switzerland, on single-family homes as well as on commercial roofs.",
+      "cta": "Our projects"
     },
     "aboutFreeState": {
-      "eyebrow": "About FreeState",
       "title": "Unused roofs become energy sources",
-      "subtitle": "FreeState makes solar energy more accessible, sustainable and economically attractive for households, businesses and public institutions."
+      "subtitle": "Homes, commercial buildings and farms have a lot of unused roof space. We check what your roof can deliver, plan the system and install it. If you wish, we add battery storage, a charging station or a heat pump."
     },
-    "visionMission": {
-      "vision": {
-        "eyebrow": "Our Vision",
-        "title": "Making energy accessible for everyone",
-        "description": "We want to make energy more accessible, affordable and sustainable – for more people, more buildings and a future-proof supply."
+    "facts": {
+      "title": "Free State AG at a glance",
+      "experience": {
+        "title": "Experience since 2008",
+        "body": "Our team has been building solar systems in Switzerland since 2008 (formerly Telemiiva GmbH)."
       },
-      "mission": {
-        "eyebrow": "Our Mission",
-        "title": "Turning roof surfaces into energy sources",
-        "description": "We activate unused roof surfaces and create local, decentralized energy from them – for households, businesses and public institutions."
+      "founded": {
+        "title": "Founded in 2024",
+        "body": "Ivan Miric founded Free State AG in Schaffhausen in November 2024."
+      },
+      "offices": {
+        "title": "Three offices",
+        "body": "You can reach us in Schaffhausen, in the Zurich region and in St. Gallen."
+      },
+      "member": {
+        "title": "Member of Swissolar",
+        "body": "Swissolar is the Swiss association for solar energy."
       }
     },
     "founder": {
-      "eyebrow": "Founder & Background",
-      "title": "Why FreeState was founded",
-      "description": "Free State AG was founded by Ivan Miric. The idea arose from a simple observation: energy prices are rising, while many people and companies would like to use solar energy, but often cannot invest in a system themselves. This is exactly how models were created that make access to solar energy much easier."
+      "title": "Why Free State AG exists",
+      "description": "The idea came from a simple observation. Energy prices are rising, and many people and companies would like to use solar power but often cannot invest in a system themselves. That is what SolarFree is for today. We build the system on your roof, and you only pay for the solar power.",
+      "role": "Founder and CEO",
+      "cta": "Meet the team"
     },
-    "solutions": {
-      "eyebrow": "Our Solutions",
-      "title": "Suitable models for different requirements",
-      "subtitle": "FreeState develops photovoltaic and energy systems for households, businesses and public institutions – with flexible models for various needs.",
-      "solarAbo": {
-        "title": "Solar subscription for single-family homes",
-        "description": "Solar power from your own roof – without upfront investment.\n· Planning to maintenance included\n· No initial costs\n· Simple and low-risk"
-      },
-      "contracting": {
-        "title": "Solar contracting for businesses",
-        "description": "Individual energy solutions for commercial and public buildings.\n· Planning and financing from a single source\n· Operation and maintenance included\n· Long-term plannable energy costs"
-      },
-      "roofRental": {
-        "title": "Roof rental",
-        "description": "Using large roof surfaces effectively for energy.\n· For industry, logistics and agriculture\n· No own implementation required\n· Participation in energy production"
-      },
-      "purchase": {
-        "title": "System purchase",
-        "description": "Acquire your own photovoltaic system directly.\n· Full ownership of the system\n· Attractive purchasing benefits\n· Strong price-performance ratio"
-      }
+    "project": {
+      "title": "One of our projects",
+      "view": "View project",
+      "all": "All projects"
+    },
+    "locations": {
+      "title": "Our three offices",
+      "subtitle": "From Schaffhausen, Zurich and St. Gallen we plan and build solar systems in German-speaking Switzerland.",
+      "ctaContact": "Contact us"
     },
     "partners": {
       "eyebrow": "Components",
       "title": "Components we install",
       "subtitle": "We install inverters and storage systems from Huawei, Sofar and Sigenergy."
-    },
-    "locations": {
-      "eyebrow": "Our Locations",
-      "title": "Regionally rooted",
-      "subtitle": "From Schaffhausen, Zurich and St. Gallen, FreeState develops and realises photovoltaic projects in Switzerland.",
-      "ctaContact": "Contact us",
-      "ctaCalculator": "Start solar calculator"
     }
   },
   "mediaPage": {

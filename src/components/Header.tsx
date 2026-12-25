@@ -41,7 +41,6 @@ const Header = () => {
     '/calculator',
     '/ratgeber',
     '/commercial/calculator',
-    '/about-us',
     '/battery-storage',
     '/login',
     '/solar-systems',

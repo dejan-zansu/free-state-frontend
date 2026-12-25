@@ -1,13 +1,13 @@
 import { useTranslations } from 'next-intl'
-import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
+import IconColumns from '@/components/IconColumns'
 import { LinkButton } from '@/components/ui/link-button'
 
-const STEPS: { key: string; icon: EnergyIconName }[] = [
+const STEPS = [
   { key: 'roof', icon: 'roof' },
   { key: 'visit', icon: 'team' },
   { key: 'offer', icon: 'contract' },
   { key: 'build', icon: 'sun' },
-]
+] as const
 
 const TeamSteps = () => {
   const t = useTranslations('team.steps')
@@ -25,27 +25,14 @@ const TeamSteps = () => {
           </p>
         </div>
 
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 lg:gap-0">
-          {STEPS.map((step, index) => (
-            <li
-              key={step.key}
-              data-icon-host
-              className="flex flex-col items-start lg:px-8 lg:first:pl-0 lg:last:pr-0 lg:not-first:border-l lg:border-foreground/20"
-            >
-              <EnergyIcon
-                name={step.icon}
-                size={72}
-                className="text-foreground"
-              />
-              <h3 className="mt-6 lg:mt-8 text-foreground text-[22px] font-bold">
-                {index + 1}. {t(`items.${step.key}.title`)}
-              </h3>
-              <p className="mt-3 text-foreground/80 text-base tracking-[-0.02em]">
-                {t(`items.${step.key}.body`)}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <IconColumns
+          as="ol"
+          items={STEPS.map((step, index) => ({
+            icon: step.icon,
+            title: `${index + 1}. ${t(`items.${step.key}.title`)}`,
+            body: t(`items.${step.key}.body`),
+          }))}
+        />
 
         <div className="mt-12 lg:mt-16 flex justify-center">
           <LinkButton href="/calculator" variant="primary">

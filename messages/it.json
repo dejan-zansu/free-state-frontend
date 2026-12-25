@@ -12454,12 +12454,9 @@
   "team": {
     "hero": {
       "title": "Il nostro team",
-      "description": "Queste cinque persone progettano, costruiscono e seguono il tuo impianto solare.",
-      "cta": "Contattaci"
+      "description": "Queste cinque persone progettano, costruiscono e seguono il tuo impianto solare. Chiama direttamente o scrivi un'e-mail."
     },
     "grid": {
-      "title": "Le tue persone di contatto",
-      "subtitle": "Chiama direttamente o scrivici un'e-mail.",
       "ivan": {
         "name": "Ivan Miric",
         "role": "CEO / Membro del Consiglio"
@@ -12573,64 +12570,53 @@
   },
   "aboutUs": {
     "hero": {
-      "title": "Chi è FreeState",
-      "description": "Free State AG sviluppa, finanzia e realizza sistemi fotovoltaici ed energetici per edifici residenziali, aziende, agricoltura e istituzioni pubbliche.",
-      "cta": "Le nostre soluzioni"
+      "title": "Chi è Free State AG",
+      "description": "Progettiamo, costruiamo e seguiamo impianti solari nella Svizzera tedesca, sulle case unifamiliari come sui tetti commerciali.",
+      "cta": "I nostri progetti"
     },
     "aboutFreeState": {
-      "eyebrow": "Chi è FreeState",
       "title": "Tetti inutilizzati diventano fonti di energia",
-      "subtitle": "FreeState rende l'energia solare più accessibile, sostenibile ed economicamente attraente per famiglie, aziende e istituzioni pubbliche."
+      "subtitle": "Su case, edifici commerciali e aziende agricole molte superfici del tetto restano inutilizzate. Verifichiamo quanto può rendere il tuo tetto, progettiamo l'impianto e lo montiamo. Se lo desideri, aggiungiamo una batteria, una stazione di ricarica o una pompa di calore."
     },
-    "visionMission": {
-      "vision": {
-        "eyebrow": "La nostra visione",
-        "title": "Rendere l'energia accessibile a tutti",
-        "description": "Vogliamo rendere l'energia più accessibile, conveniente e sostenibile per più persone, più edifici e un approvvigionamento a prova di futuro."
+    "facts": {
+      "title": "Free State AG in breve",
+      "experience": {
+        "title": "Esperienza dal 2008",
+        "body": "Il nostro team costruisce impianti solari in Svizzera dal 2008 (in precedenza Telemiiva GmbH)."
       },
-      "mission": {
-        "eyebrow": "La nostra missione",
-        "title": "Trasformare i tetti in fonti di energia",
-        "description": "Attiviamo superfici di tetto inutilizzate per ricavarne energia locale e decentralizzata destinata a famiglie, aziende e istituzioni pubbliche."
+      "founded": {
+        "title": "Fondata nel 2024",
+        "body": "Ivan Miric ha fondato Free State AG a Sciaffusa nel novembre 2024."
+      },
+      "offices": {
+        "title": "Tre sedi",
+        "body": "Ci trovi a Sciaffusa, nella regione di Zurigo e a San Gallo."
+      },
+      "member": {
+        "title": "Membro di Swissolar",
+        "body": "Swissolar è l'associazione svizzera dei professionisti dell'energia solare."
       }
     },
     "founder": {
-      "eyebrow": "Fondatore e background",
-      "title": "Perché è stata fondata FreeState",
-      "description": "Free State AG è stata fondata da Ivan Miric. L'idea è nata da una semplice osservazione: i prezzi dell'energia stanno aumentando, mentre molte persone e aziende vorrebbero utilizzare l'energia solare, ma spesso non possono investire in un impianto proprio. Proprio così sono stati creati modelli che rendono l'accesso all'energia solare molto più facile."
+      "title": "Perché esiste Free State AG",
+      "description": "L'idea è nata da una semplice osservazione. I prezzi dell'energia aumentano e molte persone e aziende vorrebbero usare l'energia solare, ma spesso non possono investire in un impianto proprio. Per questo oggi c'è SolarFree. Costruiamo l'impianto sul tuo tetto e tu paghi solo l'energia solare.",
+      "role": "Fondatore e CEO",
+      "cta": "Conosci il team"
     },
-    "solutions": {
-      "eyebrow": "Le nostre soluzioni",
-      "title": "Modelli adatti a esigenze diverse",
-      "subtitle": "Con modelli flessibili adatti a diverse esigenze, FreeState sviluppa sistemi fotovoltaici ed energetici per famiglie, aziende e istituzioni pubbliche.",
-      "solarAbo": {
-        "title": "Abbonamento solare per case unifamiliari",
-        "description": "Energia solare dal tuo tetto senza investimenti iniziali.\n· Dalla progettazione alla manutenzione incluso\n· Nessun costo iniziale\n· Semplice e a basso rischio"
-      },
-      "contracting": {
-        "title": "Contracting solare per aziende",
-        "description": "Soluzioni energetiche individuali per edifici commerciali e pubblici.\n· Pianificazione e finanziamento da un'unica fonte\n· Funzionamento e manutenzione inclusi\n· Costi energetici pianificabili a lungo termine"
-      },
-      "roofRental": {
-        "title": "Affitto del tetto",
-        "description": "Utilizzare efficacemente grandi superfici di tetto per l'energia.\n· Per industria, logistica e agricoltura\n· Nessuna implementazione propria richiesta\n· Partecipazione alla produzione di energia"
-      },
-      "purchase": {
-        "title": "Acquisto del sistema",
-        "description": "Acquisisci direttamente il tuo impianto fotovoltaico.\n· Piena proprietà dell'impianto\n· Interessanti vantaggi all'acquisto\n· Ottimo rapporto qualità-prezzo"
-      }
+    "project": {
+      "title": "Uno dei nostri progetti",
+      "view": "Vedi il progetto",
+      "all": "Tutti i progetti"
+    },
+    "locations": {
+      "title": "Le nostre tre sedi",
+      "subtitle": "Da Sciaffusa, Zurigo e San Gallo progettiamo e costruiamo impianti solari nella Svizzera tedesca.",
+      "ctaContact": "Contattaci"
     },
     "partners": {
       "eyebrow": "Componenti",
       "title": "I componenti che installiamo",
       "subtitle": "Installiamo inverter e sistemi di accumulo di Huawei, Sofar e Sigenergy."
-    },
-    "locations": {
-      "eyebrow": "Le nostre sedi",
-      "title": "Radicati nella regione",
-      "subtitle": "Da Sciaffusa, Zurigo e San Gallo, FreeState sviluppa e realizza progetti fotovoltaici in Svizzera.",
-      "ctaContact": "Contattaci",
-      "ctaCalculator": "Avvia calcolatore solare"
     }
   },
   "mediaPage": {

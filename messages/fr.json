@@ -12454,12 +12454,9 @@
   "team": {
     "hero": {
       "title": "Notre équipe",
-      "description": "Ces cinq personnes planifient, construisent et suivent votre installation solaire.",
-      "cta": "Prendre contact"
+      "description": "Ces cinq personnes planifient, construisent et suivent votre installation solaire. Appelez-les directement ou écrivez un e-mail."
     },
     "grid": {
-      "title": "Vos interlocuteurs",
-      "subtitle": "Appelez directement ou écrivez-nous un e-mail.",
       "ivan": {
         "name": "Ivan Miric",
         "role": "CEO / Membre du conseil"
@@ -12573,64 +12570,53 @@
   },
   "aboutUs": {
     "hero": {
-      "title": "À propos de FreeState",
-      "description": "Free State AG développe, finance et réalise des installations photovoltaïques et énergétiques pour les bâtiments résidentiels, les entreprises, l'agriculture et les institutions publiques.",
-      "cta": "Nos solutions"
+      "title": "À propos de Free State AG",
+      "description": "Nous planifions, construisons et suivons des installations solaires en Suisse alémanique, sur les maisons individuelles comme sur les toits commerciaux.",
+      "cta": "Nos projets"
     },
     "aboutFreeState": {
-      "eyebrow": "À propos de FreeState",
       "title": "Les toits inutilisés deviennent sources d'énergie",
-      "subtitle": "FreeState rend l'énergie solaire plus accessible, durable et économiquement attractive pour les ménages, les entreprises et les institutions publiques."
+      "subtitle": "Sur les maisons, les bâtiments commerciaux et les fermes, de nombreuses surfaces de toit restent inutilisées. Nous vérifions le potentiel de votre toit, planifions l'installation et la montons. Si vous le souhaitez, nous ajoutons une batterie, une borne de recharge ou une pompe à chaleur."
     },
-    "visionMission": {
-      "vision": {
-        "eyebrow": "Notre vision",
-        "title": "Rendre l'énergie accessible à tous",
-        "description": "Nous voulons rendre l'énergie plus accessible, abordable et durable pour plus de personnes, plus de bâtiments et un approvisionnement tourné vers l'avenir."
+    "facts": {
+      "title": "Free State AG en bref",
+      "experience": {
+        "title": "Expérience depuis 2008",
+        "body": "Notre équipe construit des installations solaires en Suisse depuis 2008 (anciennement Telemiiva GmbH)."
       },
-      "mission": {
-        "eyebrow": "Notre mission",
-        "title": "Transformer les surfaces de toit en sources d'énergie",
-        "description": "Nous activons les surfaces de toit inutilisées pour en faire de l'énergie locale et décentralisée au service des ménages, des entreprises et des institutions publiques."
+      "founded": {
+        "title": "Fondée en 2024",
+        "body": "Ivan Miric a fondé Free State AG à Schaffhouse en novembre 2024."
+      },
+      "offices": {
+        "title": "Trois sites",
+        "body": "Vous nous trouvez à Schaffhouse, dans la région de Zurich et à Saint-Gall."
+      },
+      "member": {
+        "title": "Membre de Swissolar",
+        "body": "Swissolar est l'association suisse des professionnels de l'énergie solaire."
       }
     },
     "founder": {
-      "eyebrow": "Fondateur & contexte",
-      "title": "Pourquoi FreeState a été fondée",
-      "description": "Free State AG a été fondée par Ivan Miric. L'idée est née d'une observation simple : les prix de l'énergie augmentent, tandis que beaucoup de particuliers et d'entreprises aimeraient utiliser l'énergie solaire mais ne peuvent souvent pas investir eux-mêmes dans une installation. C'est ainsi qu'ont été créés des modèles qui facilitent grandement l'accès à l'énergie solaire."
+      "title": "Pourquoi Free State AG existe",
+      "description": "L'idée est née d'une observation simple. Les prix de l'énergie augmentent, et beaucoup de particuliers et d'entreprises aimeraient utiliser l'électricité solaire, mais ne peuvent souvent pas investir eux-mêmes dans une installation. C'est à cela que sert aujourd'hui SolarFree. Nous construisons l'installation sur votre toit et vous ne payez que l'électricité solaire.",
+      "role": "Fondateur et CEO",
+      "cta": "Découvrir l'équipe"
     },
-    "solutions": {
-      "eyebrow": "Nos solutions",
-      "title": "Des modèles adaptés à différentes exigences",
-      "subtitle": "FreeState développe pour les ménages, les entreprises et les institutions publiques des installations photovoltaïques et énergétiques, avec des modèles flexibles adaptés à chaque besoin.",
-      "solarAbo": {
-        "title": "Abonnement solaire pour maisons individuelles",
-        "description": "De l'électricité solaire produite sur votre propre toit, sans investissement initial.\n· De la planification à l'entretien inclus\n· Aucun coût initial\n· Simple et sans risque"
-      },
-      "contracting": {
-        "title": "Contracting solaire pour entreprises",
-        "description": "Solutions énergétiques individuelles pour bâtiments commerciaux et publics.\n· Planification et financement d'une seule source\n· Exploitation et entretien inclus\n· Coûts énergétiques planifiables à long terme"
-      },
-      "roofRental": {
-        "title": "Location de toit",
-        "description": "Utiliser efficacement de grandes surfaces de toit pour l'énergie.\n· Pour l'industrie, la logistique et l'agriculture\n· Aucune réalisation à votre charge\n· Participation à la production d'énergie"
-      },
-      "purchase": {
-        "title": "Achat de l'installation",
-        "description": "Acquérez directement votre propre installation photovoltaïque.\n· Pleine propriété du système\n· Avantages d'achat attractifs\n· Excellent rapport qualité-prix"
-      }
+    "project": {
+      "title": "L'un de nos projets",
+      "view": "Voir le projet",
+      "all": "Tous les projets"
+    },
+    "locations": {
+      "title": "Nos trois sites",
+      "subtitle": "Depuis Schaffhouse, Zurich et Saint-Gall, nous planifions et construisons des installations solaires en Suisse alémanique.",
+      "ctaContact": "Nous contacter"
     },
     "partners": {
       "eyebrow": "Composants",
       "title": "Les composants que nous installons",
       "subtitle": "Nous installons des onduleurs et des batteries de Huawei, Sofar et Sigenergy."
-    },
-    "locations": {
-      "eyebrow": "Nos sites",
-      "title": "Ancrés dans la région",
-      "subtitle": "Depuis Schaffhouse, Zurich et Saint-Gall, FreeState développe et réalise des projets photovoltaïques en Suisse.",
-      "ctaContact": "Nous contacter",
-      "ctaCalculator": "Démarrer le calculateur solaire"
     }
   },
   "mediaPage": {

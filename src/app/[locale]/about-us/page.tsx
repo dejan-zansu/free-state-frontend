@@ -1,8 +1,9 @@
+import AboutFacts from '@/components/about-us/AboutFacts'
 import AboutFreeState from '@/components/about-us/AboutFreeState'
+import FeaturedProject from '@/components/about-us/FeaturedProject'
 import FounderSection from '@/components/about-us/FounderSection'
 import LocationsCTA from '@/components/about-us/LocationsCTA'
 import SolutionsSection from '@/components/about-us/SolutionsSection'
-import VisionMission from '@/components/about-us/VisionMission'
 import ContactMap from '@/components/ContactMap'
 import PageHero from '@/components/PageHero'
 import { LinkButton } from '@/components/ui/link-button'
@@ -33,18 +34,16 @@ const AboutUsPage = () => {
     <div>
       <div className="bg-[#EAEDDF]">
         <PageHero
-          backgroundImage="/images/about-us-hero.png"
+          backgroundImage="/images/photography/installer-carrying-module-roof-ridge-scaffold-1219.webp"
+          overlayClassName="bg-[linear-gradient(180deg,rgba(6,46,37,0.82)_0%,rgba(6,46,37,0.62)_60%,rgba(6,46,37,0.5)_100%)]"
+          className="bg-[#062E25]"
           title={t('hero.title')}
+          titleClassName="normal-case"
           description={t('hero.description')}
-          contentClassName="lg:items-start lg:text-left"
-          descriptionClassName="max-w-[563px]"
+          descriptionClassName="max-w-[640px]"
         >
-          <div className="mt-8">
-            <LinkButton
-              href="/portfolio"
-              variant="outline-secondary"
-              className="bg-transparent"
-            >
+          <div className="mt-8 pb-16">
+            <LinkButton href="/portfolio" variant="primary">
               {t('hero.cta')}
             </LinkButton>
           </div>
@@ -52,8 +51,9 @@ const AboutUsPage = () => {
       </div>
 
       <AboutFreeState />
-      <VisionMission />
+      <AboutFacts />
       <FounderSection />
+      <FeaturedProject />
       <SolutionsSection />
       <LocationsCTA />
       <ContactMap />

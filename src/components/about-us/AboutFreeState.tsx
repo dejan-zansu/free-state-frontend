@@ -16,25 +16,22 @@ const AboutFreeState = () => {
       <div className="absolute top-[-203px] left-[605px] w-[291px] h-[291px] rounded-full bg-solar blur-[170px]" />
 
       <div className="relative min-h-[500px] lg:min-h-[693px] pt-[40px]">
-        <div className="relative z-10 flex flex-col items-center text-center py-16 px-4 sm:px-6 lg:px-20 lg:py-0 lg:justify-center lg:items-start lg:text-left lg:max-w-[640px] lg:h-[693px]">
-          <span className="inline-flex items-center justify-center px-4 py-2.5 rounded-[20px] bg-white/20 border border-white/30 backdrop-blur-[65px] text-white text-base font-light tracking-tight">
-            {t('eyebrow')}
-          </span>
-
-          <h2 className="mt-5 text-white text-4xl sm:text-5xl lg:text-[65px] font-medium capitalize">
+        <div className="relative z-10 flex flex-col items-center text-center py-16 px-4 sm:px-6 lg:px-20 lg:py-0 lg:justify-center lg:items-start lg:text-left lg:max-w-[50%] lg:h-[693px]">
+          <h2 className="text-white text-4xl sm:text-5xl lg:text-[56px] font-medium text-balance">
             {t('title')}
           </h2>
 
-          <p className="mt-5 text-white/80 text-lg lg:text-[22px] font-light max-w-[505px] text-center lg:text-left">
+          <p className="mt-6 text-white/85 text-lg lg:text-[22px] font-light max-w-[540px]">
             {t('subtitle')}
           </p>
         </div>
 
         <div className="relative lg:absolute lg:right-0 lg:top-0 lg:w-1/2 h-[300px] sm:h-[400px] lg:h-full">
           <Image
-            src="/images/about-us-last-section-image-52b37f.webp"
+            src="/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp"
             alt=""
             fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
