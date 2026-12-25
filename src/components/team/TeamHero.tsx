@@ -6,40 +6,30 @@ const MEMBERS = [
   {
     key: 'ivan',
     image: '/images/team-ivan-320385.png',
-    width: 598,
-    height: 1365,
     email: 'ivan.m@freestate.ch',
     phone: '+41 76 364 77 75',
   },
   {
     key: 'peter',
     image: '/images/team-peter-700a37.png',
-    width: 622,
-    height: 1537,
     email: 'peter.aragai@freestate.ch',
     phone: '+41 78 608 88 50',
   },
   {
     key: 'dragica',
     image: '/images/team-dragica-241d4e.png',
-    width: 665,
-    height: 1505,
     email: 'dragica.miric@freestate.ch',
     phone: '+41 76 815 77 75',
   },
   {
     key: 'dejan',
     image: '/images/team-dejan-4f0bcf.png',
-    width: 620,
-    height: 1040,
     email: 'dejan.djokic@freestate.ch',
     phone: '+41 79 323 16 14',
   },
   {
     key: 'milos',
     image: '/images/team-milos-18abb7.png',
-    width: 526,
-    height: 1359,
     email: 'milos.z@freestate.ch',
     phone: '+381 66 951 25 41',
   },
@@ -49,7 +39,7 @@ const TeamHero = () => {
   const t = useTranslations('team')
 
   return (
-    <section className="relative z-20 overflow-hidden rounded-b-[40px] bg-[linear-gradient(180deg,#F2F4E8_0%,#DCE9E6_100%)] pt-32 lg:pt-[140px] text-foreground">
+    <section className="relative z-20 overflow-hidden rounded-b-[40px] bg-[#F2F4E8] pt-32 lg:pt-[140px] text-foreground">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[106px]">
         <div className="flex flex-col items-center text-center">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[70px] font-medium">
@@ -60,7 +50,7 @@ const TeamHero = () => {
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-10 pb-12 lg:pb-14">
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 pb-14 md:grid-cols-3 md:gap-x-6 lg:mt-14 lg:pb-16 xl:grid-cols-5 xl:gap-x-5">
           {MEMBERS.map(member => {
             const name = t(`grid.${member.key}.name`)
             const contacts = [
@@ -80,23 +70,22 @@ const TeamHero = () => {
             return (
               <li
                 key={member.key}
-                className="group relative flex flex-col items-center text-center max-md:last:col-span-2 lg:nth-3:z-20 lg:nth-4:z-10"
+                className="group flex flex-col items-center text-center max-md:last:col-span-2 max-md:last:mx-auto max-md:last:w-[calc(50%-0.5rem)]"
               >
-                <div className="flex w-full justify-center overflow-y-clip border-b border-foreground/20 lg:w-[118%]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,#DCE6E1_0%,#C3D5CD_100%)]">
                   <Image
                     src={member.image}
                     alt={name}
-                    width={member.width}
-                    height={member.height}
+                    fill
                     priority
-                    sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
-                    className="aspect-[4/5] w-[46vw] md:w-[30vw] lg:w-full max-w-none shrink-0 origin-bottom object-cover object-top transition-transform duration-500 ease-out-quint group-hover:scale-[1.03] motion-reduce:transform-none"
+                    sizes="(min-width: 1280px) 18vw, (min-width: 768px) 30vw, 46vw"
+                    className="origin-bottom object-cover object-top transition-transform duration-500 ease-out-quint group-hover:scale-[1.04] motion-reduce:transform-none"
                   />
                 </div>
                 <h2 className="mt-5 text-lg font-semibold tracking-tight">
                   {name}
                 </h2>
-                <p className="mt-1.5 px-2 text-base tracking-[-0.02em] text-foreground/80 lg:min-h-[4.2rem]">
+                <p className="mt-1.5 px-2 text-base tracking-[-0.02em] text-foreground/80 md:min-h-[4.5rem]">
                   {t(`grid.${member.key}.role`)}
                 </p>
                 <div className="mt-4 flex justify-center gap-3 sm:flex-col sm:items-center sm:gap-1">
