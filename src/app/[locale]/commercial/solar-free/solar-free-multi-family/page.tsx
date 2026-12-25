@@ -19,6 +19,8 @@ export async function generateMetadata({
   })
 }
 
-const SolarFreeMultiFamilyPage = () => <CommercialSolarFreePage segment="multiFamily" />
+const SolarFreeMultiFamilyPage = () => (
+  <CommercialSolarFreePage segment="multiFamily" />
+)
 
 export default SolarFreeMultiFamilyPage

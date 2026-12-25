@@ -1,13 +1,16 @@
-import PageHero from '@/components/PageHero'
-import EvChargingIntroSection from '@/components/commercial/charging-stations/apartment-building/sections/EvChargingIntroSection'
-import CalculatorCTASection from '@/components/commercial/charging-stations/apartment-building/sections/CalculatorCTASection'
-import FreeStateOffersSection from '@/components/commercial/charging-stations/apartment-building/sections/FreeStateOffersSection'
-import FAQSection from '@/components/commercial/charging-stations/apartment-building/sections/FAQSection'
-import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import LoadSharing from '@/components/charging-stations/LoadSharing'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
+import PageSection from '@/components/page/PageSection'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -26,20 +29,42 @@ export async function generateMetadata({
 
 const ApartmentBuildingPage = async () => {
   const t = await getTranslations('apartmentBuilding')
+  const tKit = await getTranslations('pageKit')
 
   return (
-    <div>
+    <>
       <JsonLdFaqFromNamespace namespace="apartmentBuilding" />
-      <PageHero
-        isCommercial
-        title={t('hero.title')}
-        backgroundImage="/images/apartment-building.png"
+      <LightHero title={t('hero.title')} description={t('hero.description')}>
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection
+        title={t('stages.title')}
+        description={t('stages.description')}
+      >
+        <DataTable
+          headers={t.raw('stages.headers') as string[]}
+          rows={t.raw('stages.rows') as { label: string; cells: string[] }[]}
+          note={t('stages.note')}
+        />
+      </PageSection>
+      <PageSection title={t('load.title')} tone="sage">
+        <LoadSharing />
+      </PageSection>
+      <IconSection
+        namespace="apartmentBuilding.process"
+        icons={{
+          survey: 'plan',
+          compare: 'apartment',
+          build: 'wallbox',
+          bill: 'meter',
+        }}
+        numbered
       />
-      <EvChargingIntroSection />
-      <CalculatorCTASection />
-      <FreeStateOffersSection />
-      <FAQSection />
-    </div>
+      <AdvisorSection namespace="apartmentBuilding" advisor="ivan" />
+      <PageFaq namespace="apartmentBuilding" />
+    </>
   )
 }
 

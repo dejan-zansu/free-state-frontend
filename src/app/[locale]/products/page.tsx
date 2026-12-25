@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import CheckSolarPotentialCTA from '@/components/CheckSolarPotentialCTA'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
 import ProductsExplorer, { type ProductListItem } from '@/components/products/ProductsExplorer'
-import ProductsHero from '@/components/products/ProductsHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildCatalog, loadSpecs, type SpecLocale } from '@/lib/products/catalog'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
@@ -105,7 +107,12 @@ export default async function ProductsPage({
   return (
     <>
       <JsonLd data={itemList} />
-      <ProductsHero productCount={catalog.length} />
+      <LightHero title={t('hero.title')} description={t('hero.subtitle')}>
+        <ul className="flex flex-col gap-x-10 gap-y-2 text-base tracking-[-0.02em] text-foreground/80 md:flex-row">
+          <li>{t('hero.trust.count', { count: catalog.length })}</li>
+          <li>{t('hero.trust.sources')}</li>
+        </ul>
+      </LightHero>
       {selected ? (
         <ProductsExplorer products={list} selected={selected} />
       ) : (
@@ -113,7 +120,15 @@ export default async function ProductsPage({
           {t('explorer.empty')}
         </section>
       )}
-      <CheckSolarPotentialCTA />
+      <PageSection title={t('guide.title')} tone="sage">
+        <DataTable
+          headers={t.raw('guide.headers') as string[]}
+          rows={
+            t.raw('guide.rows') as { label: string; cells: string[] }[]
+          }
+        />
+      </PageSection>
+      <AdvisorSection namespace="products" />
     </>
   )
 }

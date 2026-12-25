@@ -1,12 +1,12 @@
-import FusionSolarApp2 from '@/components/FusionSolarApp2'
-import PortfolioCTA from '@/components/PortfolioCTA'
-import PortfolioHero from '@/components/PortfolioHero'
-import PortfolioProjects from '@/components/PortfolioProjects'
-import PortfolioStrategy from '@/components/PortfolioStrategy'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import { LinkButton } from '@/components/ui/link-button'
+import PortfolioProjects from '@/components/PortfolioProjects'
 
 export async function generateMetadata({
   params,
@@ -24,14 +24,23 @@ export async function generateMetadata({
 }
 
 const PortfolioPage = async () => {
+  const t = await getTranslations('portfolioPage')
+
   return (
-    <div>
-      <PortfolioHero />
-      <FusionSolarApp2 />
+    <>
+      <LightHero title={t('hero.title')} description={t('hero.description')} />
       <PortfolioProjects />
-      <PortfolioStrategy />
-      <PortfolioCTA />
-    </div>
+      <IconSection
+        namespace="portfolioPage.path"
+        icons={{ check: 'roof', build: 'module', run: 'meter' }}
+        numbered
+      >
+        <LinkButton href="/how-it-works" variant="outline-primary">
+          {t('path.cta')}
+        </LinkButton>
+      </IconSection>
+      <AdvisorSection namespace="portfolioPage" advisor="ivan" />
+    </>
   )
 }
 

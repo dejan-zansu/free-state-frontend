@@ -12,12 +12,7 @@ import {
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import {
-  useEffect,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-} from 'react'
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import LogoDark from './icons/LogoDark'
 import LogoLight from './icons/LogoLight'
 import LogoutSquare from './icons/LogoutSquare'
@@ -53,6 +48,18 @@ const Header = () => {
     '/investors',
     '/careers',
     '/contact',
+    '/how-it-works',
+    '/amortization',
+    '/repowering',
+    '/solar-system-carport',
+    '/energy-storage',
+    '/commercial/solar-systems',
+    '/commercial/charging-stations',
+    '/faq',
+    '/foerderung',
+    '/products',
+    '/portfolio',
+    '/offer-request',
   ]
 
   const isBlogPost = /^\/blog\/[^/]+/.test(pathname ?? '')
@@ -163,7 +170,6 @@ const Header = () => {
         showCommercial &&
         'bg-energy text-white backdrop-blur-[65px] hover:bg-energy/90'
     )
-
 
   const dropdownTextClass = showDarkHeader ? 'text-[#062E25]' : 'text-white'
 
@@ -308,10 +314,7 @@ const Header = () => {
                 onMouseEnter={() => setOpenMenu('plans')}
                 onMouseLeave={() => setOpenMenu(null)}
               >
-                <Link
-                  href={plansHref}
-                  className={navItemClass(isPlansActive)}
-                >
+                <Link href={plansHref} className={navItemClass(isPlansActive)}>
                   {plansLabel}
                 </Link>
                 {renderDropdown(
@@ -319,7 +322,10 @@ const Header = () => {
                   'left-1/2 -translate-x-1/2',
                   <>
                     <div className="flex flex-col min-w-[220px] pt-3">
-                      {renderDropdownHeading(Plug2, tHome('hero.nav.ourPackages'))}
+                      {renderDropdownHeading(
+                        Plug2,
+                        tHome('hero.nav.ourPackages')
+                      )}
                       {planLinks.map((link, index) => (
                         <Link
                           key={link.href}
@@ -331,7 +337,12 @@ const Header = () => {
                         </Link>
                       ))}
                     </div>
-                    {renderPromo(promoHref, promoTitle, tHome('hero.nav.promoCta'), 'lg:block')}
+                    {renderPromo(
+                      promoHref,
+                      promoTitle,
+                      tHome('hero.nav.promoCta'),
+                      'lg:block'
+                    )}
                   </>
                 )}
               </div>
@@ -362,7 +373,10 @@ const Header = () => {
                                 ? 'translate-y-0 opacity-100'
                                 : '-translate-y-1 opacity-0'
                             )}
-                            style={dropdownDelay('products', 100 + columnIndex * 50)}
+                            style={dropdownDelay(
+                              'products',
+                              100 + columnIndex * 50
+                            )}
                           >
                             <Link
                               href={group.href}
@@ -371,7 +385,10 @@ const Header = () => {
                                 dropdownTextClass
                               )}
                             >
-                              <Icon className="w-[15px] h-[15px]" strokeWidth={1.5} />
+                              <Icon
+                                className="w-[15px] h-[15px]"
+                                strokeWidth={1.5}
+                              />
                               <span>{group.label}</span>
                             </Link>
                             <div className="flex flex-col">
@@ -425,7 +442,10 @@ const Header = () => {
                   'left-1/2 -translate-x-1/2',
                   <>
                     <div className="flex flex-col min-w-[220px] pt-3">
-                      {renderDropdownHeading(Building2, tFooter('company.title'))}
+                      {renderDropdownHeading(
+                        Building2,
+                        tFooter('company.title')
+                      )}
                       {companyLinks.map((link, index) => (
                         <Link
                           key={link.href}
@@ -501,10 +521,7 @@ const Header = () => {
         </div>
       </header>
 
-      <MobileMenu
-        open={isMobileMenuOpen}
-        onOpenChange={setIsMobileMenuOpen}
-      />
+      <MobileMenu open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen} />
     </>
   )
 }

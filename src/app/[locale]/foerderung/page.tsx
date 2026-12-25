@@ -1,38 +1,17 @@
+import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import SubsidyCalculator from '@/components/foerderung/SubsidyCalculator'
 import GuideContentSection from '@/components/guide/GuideContentSection'
-import { FOERDERUNG_CANTONS, type CantonCode } from '@/data/foerderung-cantons'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
+import { FOERDERUNG_CANTONS } from '@/data/foerderung-cantons'
+import { Link } from '@/i18n/navigation'
+import { getCostFigures } from '@/lib/pricing/public-cost-figures'
 import { siteConfig } from '@/lib/seo/site-config'
 
-const ALL_CANTONS: { code: CantonCode; name: string }[] = [
-  { code: 'AG', name: 'Aargau' },
-  { code: 'AI', name: 'Appenzell Innerrhoden' },
-  { code: 'AR', name: 'Appenzell Ausserrhoden' },
-  { code: 'BE', name: 'Bern' },
-  { code: 'BL', name: 'Basel-Landschaft' },
-  { code: 'BS', name: 'Basel-Stadt' },
-  { code: 'FR', name: 'Freiburg' },
-  { code: 'GE', name: 'Genf' },
-  { code: 'GL', name: 'Glarus' },
-  { code: 'GR', name: 'Graubünden' },
-  { code: 'JU', name: 'Jura' },
-  { code: 'LU', name: 'Luzern' },
-  { code: 'NE', name: 'Neuenburg' },
-  { code: 'NW', name: 'Nidwalden' },
-  { code: 'OW', name: 'Obwalden' },
-  { code: 'SG', name: 'St. Gallen' },
-  { code: 'SH', name: 'Schaffhausen' },
-  { code: 'SO', name: 'Solothurn' },
-  { code: 'SZ', name: 'Schwyz' },
-  { code: 'TG', name: 'Thurgau' },
-  { code: 'TI', name: 'Tessin' },
-  { code: 'UR', name: 'Uri' },
-  { code: 'VD', name: 'Waadt' },
-  { code: 'VS', name: 'Wallis' },
-  { code: 'ZG', name: 'Zug' },
-  { code: 'ZH', name: 'Zürich' },
-]
+const rate = (value: number) => value.toLocaleString('de-CH')
 
 export async function generateMetadata({
   params,
@@ -42,73 +21,79 @@ export async function generateMetadata({
   const { locale } = await params
   const localePrefix = locale === siteConfig.defaultLocale ? '' : `/${locale}`
   const canonical = `${siteConfig.url}${localePrefix}/foerderung`
+  const t = await getTranslations({ locale, namespace: 'foerderung' })
   return {
-    title: 'Photovoltaik Förderung Schweiz 2026 | Free State AG',
-    description:
-      'Alle Förderprogramme, Einspeisetarife und Solarpflicht-Regeln für PV in 26 Schweizer Kantonen 2026.',
+    title: `${t('hubTitle')} | Free State AG`,
+    description: t('metaDescription'),
     alternates: { canonical },
   }
 }
 
-export default async function FoerderungHubPage() {
+const FoerderungHubPage = async () => {
   const t = await getTranslations('foerderung')
-  const seededSlugByCode = new Map(
-    FOERDERUNG_CANTONS.map(c => [c.code, c.nameSlug])
-  )
+  const { subsidy } = await getCostFigures()
 
   return (
     <>
-    <article className="max-w-[1200px] mx-auto px-6 py-16 md:py-24 text-[#062E25]">
-      <header className="mb-12">
-        <h1 className="text-3xl md:text-5xl font-bold mb-4">
-          {t('hubTitle')}
-        </h1>
-        <p className="text-base md:text-lg text-[#062E25]/80 max-w-3xl">
-          {t('hubSubheading')}
-        </p>
-      </header>
+      <LightHero title={t('hubTitle')} description={t('hubSubheading')} />
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {ALL_CANTONS.map(c => {
-          const slug = seededSlugByCode.get(c.code)
-          if (slug) {
+      <PageSection
+        title={t('calculator.title')}
+        description={t('calculator.description')}
+      >
+        <SubsidyCalculator rates={subsidy} />
+      </PageSection>
+
+      <PageSection
+        title={t('cantons.title')}
+        description={t('cantons.description')}
+        tone="sage"
+      >
+        <ul className="border-t border-foreground/20">
+          {FOERDERUNG_CANTONS.map(canton => {
+            const rates = canton.einspeiseTariffsByEvu.map(
+              row => row.tariffRpKwh
+            )
+            const min = Math.min(...rates)
+            const max = Math.max(...rates)
             return (
-              <li key={c.code}>
+              <li key={canton.code} className="border-b border-foreground/20">
                 <Link
-                  href={`/foerderung/${slug}`}
-                  className="block rounded-xl border border-[#062E25]/15 bg-white p-5 hover:border-[#062E25] hover:shadow-sm transition-all"
+                  href={{
+                    pathname: '/foerderung/[kanton]',
+                    params: { kanton: canton.nameSlug },
+                  }}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-6"
                 >
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-semibold text-[#062E25]/75">
-                      {c.code}
+                  <span className="grid gap-x-8 gap-y-1 sm:grid-cols-2 sm:items-baseline">
+                    <span className="text-[22px] lg:text-[28px] font-medium underline-offset-4 group-hover:underline group-focus-visible:underline">
+                      {canton.name}
                     </span>
-                    <span className="text-base font-semibold">{c.name}</span>
-                  </div>
+                    <span className="text-lg tracking-[-0.02em] text-foreground/80 tabular-nums">
+                      {min === max
+                        ? t('cantons.rate', { rate: rate(min) })
+                        : t('cantons.rates', {
+                            min: rate(min),
+                            max: rate(max),
+                          })}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    aria-hidden
+                    strokeWidth={1.75}
+                    className="size-6 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
+                  />
                 </Link>
               </li>
             )
-          }
-          return (
-            <li key={c.code}>
-              <div className="rounded-xl border border-[#062E25]/10 bg-[#062E25]/5 p-5">
-                <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-sm font-semibold text-[#062E25]/75">
-                    {c.code}
-                  </span>
-                  <span className="text-base font-semibold text-[#062E25]/75">
-                    {c.name}
-                  </span>
-                </div>
-                <span className="inline-block text-xs font-medium text-[#062E25]/75 bg-white rounded-full px-2 py-1">
-                  {t('inPreparation')}
-                </span>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-    </article>
-    <GuideContentSection namespace="foerderung" />
+          })}
+        </ul>
+      </PageSection>
+
+      <GuideContentSection namespace="foerderung" layout="split" />
+      <AdvisorSection namespace="foerderung" />
     </>
   )
 }
+
+export default FoerderungHubPage

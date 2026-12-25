@@ -1,4 +1,5 @@
-import FAQAccordionSection from '@/components/faq/FAQAccordionSection'
+import DataTable from '@/components/page/DataTable'
+import PageFaq from '@/components/page/PageFaq'
 import RoofFaq from '@/components/roof-renovation/RoofFaq'
 import {
   RoofIconBadge,
@@ -12,12 +13,14 @@ import {
   OfferIncluded,
   OfferSteps,
 } from '@/components/solar-model-page/SolarOfferBlocks'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
 import { LinkButton } from '@/components/ui/link-button'
 import { Link } from '@/i18n/navigation'
 import {
   COMMERCIAL_CALCULATOR_HREF,
   COMMERCIAL_HUB_MEDIA,
   COMMERCIAL_PURCHASE_HREF,
+  COMMERCIAL_SOLAR_FREE_HREF,
   COMMERCIAL_SEGMENTS,
   COMMERCIAL_SEGMENT_KEYS,
   type CommercialSegmentKey,
@@ -44,7 +47,8 @@ import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
 const STEPS_IMAGE = '/images/pv-service/technicians-module-on-roof.webp'
-const CONTACT_IMAGE = '/images/solar-free/multi-family-contact-person-63995f.webp'
+const CONTACT_IMAGE =
+  '/images/solar-free/multi-family-contact-person-63995f.webp'
 
 const POINT_KEYS = ['1', '2', '3'] as const
 const STEP_KEYS = ['1', '2', '3', '4'] as const
@@ -71,7 +75,9 @@ export const CommercialHero = async ({ segment }: SegmentProps) => {
   const base = segment ? `segments.${segment}` : 'hub'
   return (
     <OfferHero
-      image={segment ? COMMERCIAL_SEGMENTS[segment].image : COMMERCIAL_HUB_MEDIA.hero}
+      image={
+        segment ? COMMERCIAL_SEGMENTS[segment].image : COMMERCIAL_HUB_MEDIA.hero
+      }
       title={t(`${base}.hero.title`)}
       subtitle={t(`${base}.hero.subtitle`)}
       primary={{
@@ -226,6 +232,32 @@ export const CommercialCosts = async () => {
   )
 }
 
+export const CommercialFocus = async ({
+  segment,
+}: {
+  segment: CommercialSegmentKey
+}) => {
+  const t = await getTranslations(
+    `commercialSolarFree.segments.${segment}.focus`
+  )
+  const tShared = await getTranslations('commercialSolarFree.shared')
+  return (
+    <RoofSection title={t('title')} intro={t('description')}>
+      <DataTable
+        headers={t.raw('headers') as string[]}
+        rows={t.raw('rows') as { label: string; cells: string[] }[]}
+      />
+      <LinkButton
+        href={COMMERCIAL_SOLAR_FREE_HREF}
+        variant="outline-primary"
+        className="mt-10"
+      >
+        {tShared('howCta')}
+      </LinkButton>
+    </RoofSection>
+  )
+}
+
 export const CommercialIncluded = async ({ segment }: SegmentProps) => {
   const t = await getTranslations('commercialSolarFree')
   const base = segment ? `segments.${segment}` : 'hub'
@@ -291,21 +323,17 @@ export const CommercialCommunitiesLink = async () => {
 
 export const CommercialFaq = async ({ segment }: SegmentProps) => {
   if (!segment) {
-    return <RoofFaq namespace="commercialSolarFree.shared.faq" keys={FAQ_KEYS} />
+    return (
+      <RoofFaq namespace="commercialSolarFree.shared.faq" keys={FAQ_KEYS} />
+    )
   }
-  const t = await getTranslations('commercialSolarFree.shared.faq')
   return (
-    <div className="bg-[#FDFFF5]">
-      <FAQAccordionSection
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        description={t('description')}
-        items={FAQ_KEYS.map(key => ({
-          question: t(`items.${key}.question`),
-          answer: t(`items.${key}.answer`),
-        }))}
+    <>
+      <JsonLdFaqFromNamespace
+        namespace={`commercialSolarFree.segments.${segment}`}
       />
-    </div>
+      <PageFaq namespace={`commercialSolarFree.segments.${segment}`} />
+    </>
   )
 }
 

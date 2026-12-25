@@ -12,13 +12,10 @@ function buildFaqs(canton: CantonalFoerderung) {
       .map(t => `${t.evu} (${t.tariffRpKwh} Rp/kWh)`)
       .join(', ') || 'Keine Daten verfügbar'
 
-  const cantonalText = canton.cantonalProgramSummary
-    ? `Pronovo zahlt die Einmalvergütung. ${
-        canton.cantonalProgramAmountChfPerKwp
-          ? `Zusätzlich gibt es ein kantonales Programm mit ca. CHF ${canton.cantonalProgramAmountChfPerKwp}/kWp.`
-          : 'Zusätzlich gibt es ein kantonales Programm.'
-      }`
-    : `Pronovo zahlt die Einmalvergütung. Ein eigenes kantonales Programm gibt es im Kanton ${canton.name} aktuell nicht.`
+  const cantonalText = `Pronovo zahlt die Einmalvergütung. ${
+    canton.cantonalProgramSummary ??
+    `Ein eigenes kantonales Programm gibt es im Kanton ${canton.name} aktuell nicht.`
+  }`
 
   const solarText = canton.solarpflicht.inForce
     ? `Ja, im Kanton ${canton.name} gilt eine Solarpflicht${
@@ -131,7 +128,9 @@ export function CantonalFoerderungPage({ canton }: Props) {
                 {canton.einspeiseTariffsByEvu.map((row, i) => (
                   <tr key={i} className="border-b border-[#062E25]/10">
                     <td className="py-3 pr-4 text-[#062E25]/80">{row.evu}</td>
-                    <td className="py-3 text-[#062E25]/80">{row.tariffRpKwh}</td>
+                    <td className="py-3 text-[#062E25]/80">
+                      {row.tariffRpKwh}
+                    </td>
                   </tr>
                 ))}
               </tbody>

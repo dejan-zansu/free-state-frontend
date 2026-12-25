@@ -19,6 +19,8 @@ export async function generateMetadata({
   })
 }
 
-const IndustryCommercialPage = () => <CommercialSolarFreePage segment="industry" />
+const IndustryCommercialPage = () => (
+  <CommercialSolarFreePage segment="industry" />
+)
 
 export default IndustryCommercialPage

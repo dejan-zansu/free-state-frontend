@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 import { CareerSubscriptionForm } from './CareerSubscriptionForm'
@@ -7,38 +6,17 @@ const CareersStayInformed = () => {
   const t = useTranslations('careersPage.stayInformed')
 
   return (
-    <section
-      className="relative w-full overflow-hidden"
-      style={{
-        background:
-          'linear-gradient(181deg, rgba(243, 245, 233, 1) 8%, rgba(220, 233, 230, 1) 100%)',
-      }}
-    >
-      <div className="flex flex-col lg:flex-row">
-        <div className="w-full lg:w-1/2 px-4 sm:px-6 py-12 md:py-16 lg:py-[80px] flex items-center justify-center">
-          <div className="flex flex-col items-center gap-[40px] w-full max-w-[436px]">
-            <div className="flex flex-col items-center gap-5 w-full">
-              <h2 className="text-[#062E25] text-3xl sm:text-4xl md:text-[45px] font-medium text-center">
-                {t('title')}
-              </h2>
-              <p className="text-[#062E25]/80 text-lg md:text-[22px] tracking-[-0.02em] text-center">
-                {t('description')}
-              </p>
-            </div>
-
-            <CareerSubscriptionForm className="flex items-center bg-white/10 border border-[#062E25]/40 rounded-2xl backdrop-blur-[20px] px-8 py-[26px] w-full" />
-          </div>
+    <section className="bg-[#FDFFF5] py-16 text-foreground md:py-24">
+      <div className="mx-auto grid max-w-[1440px] gap-x-20 gap-y-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-[106px]">
+        <div className="self-start lg:sticky lg:top-28">
+          <h2 className="text-3xl sm:text-4xl lg:text-[45px] font-medium text-balance">
+            {t('title')}
+          </h2>
+          <p className="mt-5 text-lg lg:text-[22px] tracking-[-0.02em] text-foreground/80">
+            {t('description')}
+          </p>
         </div>
-
-        <div className="relative w-full lg:w-1/2 aspect-[720/488] lg:aspect-auto lg:self-stretch min-h-[280px]">
-          <Image
-            src="/images/careers-stay-informed-right.webp"
-            alt=""
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[rgba(0,230,120,0.1)]" />
-        </div>
+        <CareerSubscriptionForm className="self-start rounded-[24px] bg-[#F2F4E8] p-5 sm:p-8 md:p-10" />
       </div>
     </section>
   )

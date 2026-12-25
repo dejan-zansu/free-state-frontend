@@ -1,15 +1,15 @@
-import PageHero from '@/components/PageHero'
-import HowItWorksSection from '@/components/how-it-works/HowItWorksSection'
-import HowSolarPanelWorksSection from '@/components/how-it-works/HowSolarPanelWorksSection'
-import InstallationSection from '@/components/how-it-works/InstallationSection'
-import PhotovoltaicSystemSection from '@/components/how-it-works/PhotovoltaicSystemSection'
-import PricingSection from '@/components/how-it-works/PricingSection'
-import SelectionCriteriaSection from '@/components/how-it-works/SelectionCriteriaSection'
-import SolarAboCTA from '@/components/solar-abo/SolarAboCTA'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import EnergyDay from '@/components/page/EnergyDay'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
+import PhotoText from '@/components/page/PhotoText'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -28,21 +28,66 @@ export async function generateMetadata({
 
 const HowItWorksPage = async () => {
   const t = await getTranslations('howItWorks')
+  const tKit = await getTranslations('pageKit')
+  const rows = (key: string) =>
+    t.raw(key) as { label: string; cells: string[] }[]
 
   return (
-    <div>
-      <PageHero
-        backgroundImage="/images/how-solar-power-system-works.png"
-        title={t('hero.title')}
+    <>
+      <LightHero title={t('hero.title')} description={t('hero.description')} />
+      <PageSection title={t('day.title')} description={t('day.description')}>
+        <EnergyDay />
+      </PageSection>
+      <IconSection
+        namespace="howItWorks.parts"
+        icons={{
+          modules: 'module',
+          inverter: 'inverter',
+          battery: 'battery',
+          meter: 'meter',
+        }}
+        tone="sage"
       />
-      <HowItWorksSection />
-      <HowSolarPanelWorksSection />
-      <PhotovoltaicSystemSection />
-      <PricingSection />
-      <SolarAboCTA translationNamespace="howItWorks" />
-      <SelectionCriteriaSection />
-      <InstallationSection />
-    </div>
+      <PageSection title={t('size.title')} description={t('size.description')}>
+        <DataTable
+          headers={t.raw('size.headers') as string[]}
+          rows={rows('size.rows')}
+          note={t('size.note')}
+        />
+        <div className="mt-10">
+          <LinkButton href="/calculator">{tKit('calculator')}</LinkButton>
+        </div>
+      </PageSection>
+      <PhotoText
+        title={t('roof.title')}
+        paragraphs={t.raw('roof.paragraphs') as string[]}
+        bullets={t.raw('roof.bullets') as string[]}
+        image="/images/photography/pv-installation-in-progress-rails-scaffold-1184.webp"
+        tone="sage"
+      >
+        <LinkButton href="/roof-renovation/solar" variant="outline-primary">
+          {t('roof.cta')}
+        </LinkButton>
+      </PhotoText>
+      <PageSection title={t('mounting.title')}>
+        <DataTable
+          headers={t.raw('mounting.headers') as string[]}
+          rows={rows('mounting.rows')}
+        />
+      </PageSection>
+      <IconSection
+        namespace="howItWorks.steps"
+        icons={{
+          plan: 'plan',
+          permits: 'contract',
+          build: 'roof',
+          start: 'sun',
+        }}
+        numbered
+        tone="sage"
+      />
+      <AdvisorSection namespace="solarSystems" />
+    </>
   )
 }
 

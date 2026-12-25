@@ -1,13 +1,16 @@
-import PageHero from '@/components/PageHero'
-import ChargingSolutionsSection from '@/components/charging-stations/company/ChargingSolutionsSection'
-import CompanySolutionSection from '@/components/charging-stations/company/CompanySolutionSection'
-import FreeStateOffersSection from '@/components/charging-stations/company/FreeStateOffersSection'
-import FAQSection from '@/components/charging-stations/company/FAQSection'
-import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import LoadSharing from '@/components/charging-stations/LoadSharing'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
+import PageSection from '@/components/page/PageSection'
+import PhotoText from '@/components/page/PhotoText'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -26,21 +29,40 @@ export async function generateMetadata({
 
 const CompanyPage = async () => {
   const t = await getTranslations('chargingStationsCompany')
+  const tKit = await getTranslations('pageKit')
 
   return (
-    <div>
+    <>
       <JsonLdFaqFromNamespace namespace="chargingStationsCompany" />
-      <PageHero
-        isCommercial
-        title={t('hero.title')}
-        backgroundImage="/images/charging-stations-company-hero.png"
-        className="bg-[#4F4970]"
-      />
-      <ChargingSolutionsSection />
-      <CompanySolutionSection />
-      <FreeStateOffersSection />
-      <FAQSection />
-    </div>
+      <LightHero title={t('hero.title')} description={t('hero.description')}>
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection title={t('load.title')} description={t('load.description')}>
+        <LoadSharing />
+      </PageSection>
+      <PageSection title={t('who.title')} tone="sage">
+        <DataTable
+          headers={t.raw('who.headers') as string[]}
+          rows={t.raw('who.rows') as { label: string; cells: string[] }[]}
+        />
+      </PageSection>
+      <PhotoText
+        title={t('solar.title')}
+        paragraphs={t.raw('solar.paragraphs') as string[]}
+        image="/images/photography/sigenergy-wallbox-closeup-concrete-wall-1174.webp"
+      >
+        <LinkButton
+          href="/commercial/solar-systems/solar-carport"
+          variant="outline-primary"
+        >
+          {t('solar.cta')}
+        </LinkButton>
+      </PhotoText>
+      <AdvisorSection namespace="commercialChargingStations" advisor="ivan" />
+      <PageFaq namespace="chargingStationsCompany" />
+    </>
   )
 }
 

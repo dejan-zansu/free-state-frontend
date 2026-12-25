@@ -170,7 +170,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="name"
                 maxLength={80}
-                className="mt-1.5 h-11 text-base"
+                className="mt-1.5 h-11 bg-white text-base md:text-base dark:bg-white"
                 aria-invalid={touched && !nameOk}
               />
               {touched && !nameOk && <p className="mt-1 text-base text-energy">{t('nameError')}</p>}
@@ -186,7 +186,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 maxLength={200}
-                className="mt-1.5 h-11 text-base"
+                className="mt-1.5 h-11 bg-white text-base md:text-base dark:bg-white"
                 aria-invalid={touched && !emailOk}
               />
               <p className="mt-1 text-base text-pine/55">{t('emailHint')}</p>
@@ -223,7 +223,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
                 placeholder={t('bodyPlaceholder')}
                 rows={5}
                 maxLength={2000}
-                className="mt-1.5 min-h-[130px] text-base"
+                className="mt-1.5 min-h-[130px] bg-white text-base md:text-base dark:bg-white"
                 aria-invalid={touched && !bodyOk}
               />
               {touched && !bodyOk && <p className="mt-1 text-base text-energy">{t('bodyError')}</p>}

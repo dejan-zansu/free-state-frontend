@@ -1,23 +1,19 @@
 'use client'
 
-import { useState } from 'react'
-import { useForm, Controller } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
-import { Check } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
+
+import { ArrowButton } from '@/components/ui/arrow-button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { ArrowButton } from '@/components/ui/arrow-button'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
+const FIELD_LOOK =
+  'mt-1.5 h-12 rounded-xl border-foreground/20 bg-white dark:bg-white px-4 text-base md:text-base shadow-none focus-visible:border-foreground'
 
 type InvestorFormData = {
   entityType: string
@@ -28,19 +24,47 @@ type InvestorFormData = {
   postalCode: string
   city: string
   email: string
-  phonePrefix: string
   phone: string
   comment: string
   language: string
   consentPrivacy: boolean
 }
 
-const inputClassName =
-  'h-10 bg-white border-[#E5E5E5] rounded-[5px] backdrop-blur-[65px] text-sm font-medium tracking-[-0.02em] placeholder:text-foreground/70'
+const CHOICES = {
+  entityType: [
+    { value: 'private', label: 'typePrivate' },
+    { value: 'company', label: 'typeCompany' },
+  ],
+  salutation: [
+    { value: 'mr', label: 'salutationMr' },
+    { value: 'mrs', label: 'salutationMrs' },
+    { value: 'diverse', label: 'salutationDiverse' },
+  ],
+  language: [
+    { value: 'german', label: 'languageGerman' },
+    { value: 'english', label: 'languageEnglish' },
+    { value: 'french', label: 'languageFrench' },
+  ],
+} as const
+
+const FIELDS = [
+  { name: 'firstName', autoComplete: 'given-name', required: true },
+  { name: 'lastName', autoComplete: 'family-name', required: true },
+  { name: 'email', autoComplete: 'email', type: 'email', required: true },
+  { name: 'phone', autoComplete: 'tel', type: 'tel' },
+  { name: 'address', autoComplete: 'street-address', wide: true },
+  { name: 'postalCode', autoComplete: 'postal-code', inputMode: 'numeric' },
+  { name: 'city', autoComplete: 'address-level2' },
+] as const
 
 const InvestorsForm = () => {
   const t = useTranslations('investorsPage.form')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const tErr = useTranslations('contactPage.form.errors')
+  const id = useId()
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [status, setStatus] = useState<
+    'idle' | 'loading' | 'success' | 'error'
+  >('idle')
 
   const {
     register,
@@ -49,17 +73,8 @@ const InvestorsForm = () => {
     formState: { errors },
   } = useForm<InvestorFormData>({
     defaultValues: {
-      entityType: '',
+      entityType: 'private',
       salutation: '',
-      firstName: '',
-      lastName: '',
-      address: '',
-      postalCode: '',
-      city: '',
-      email: '',
-      phonePrefix: '+41',
-      phone: '',
-      comment: '',
       language: 'german',
       consentPrivacy: false,
     },
@@ -71,248 +86,208 @@ const InvestorsForm = () => {
       const response = await fetch(`${API_URL}/api/investor-requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, salutation: data.salutation ?? '' }),
       })
       const result = await response.json()
-      if (result.success) {
-        setStatus('success')
-      } else {
-        setStatus('error')
-      }
+      setStatus(result.success ? 'success' : 'error')
     } catch {
       setStatus('error')
     }
   }
 
+  useEffect(() => {
+    if (status !== 'success') return
+    cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [status])
+
+  const renderChoice = (
+    name: keyof typeof CHOICES,
+    legend: 'entityType' | 'salutation' | 'languageLabel'
+  ) => (
+    <fieldset className="sm:col-span-2">
+      <legend className="text-base">{t(legend)}</legend>
+      <div className="mt-1.5 flex flex-wrap gap-3">
+        {CHOICES[name].map(({ value, label }) => (
+          <label
+            key={value}
+            className="flex min-h-12 cursor-pointer items-center rounded-xl border border-foreground/20 px-4 text-base transition-colors hover:border-foreground/60 has-checked:border-foreground has-checked:bg-[#DCE9E6] has-checked:font-medium has-focus-visible:underline has-focus-visible:underline-offset-4"
+          >
+            <input
+              type="radio"
+              value={value}
+              className="sr-only"
+              {...register(name)}
+            />
+            {t(label)}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+
   return (
-    <div className="flex flex-col items-center gap-5">
-      <span className="inline-flex items-center justify-center px-4 py-2.5 rounded-[20px] border border-foreground text-foreground text-base font-light tracking-[-0.02em]">
-        {t('eyebrow')}
-      </span>
-
-      <h2 className="text-foreground text-3xl lg:text-[45px] font-medium text-center">
-        {t('title')}
-      </h2>
-
-      {status === 'success' ? (
-        <div className="flex flex-col items-center py-16">
-          <Check className="h-8 w-8 text-green-600 mb-4" strokeWidth={2.5} />
-          <h3 className="text-xl font-semibold text-foreground mb-2">{t('successTitle')}</h3>
-          <p className="text-foreground">{t('successMessage')}</p>
+    <section
+      id="unterlagen"
+      className="scroll-mt-20 bg-[#F2F4E8] py-16 text-foreground md:py-24"
+    >
+      <div className="mx-auto grid max-w-[1440px] gap-x-20 gap-y-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-[106px]">
+        <div className="self-start lg:sticky lg:top-28">
+          <h2 className="text-3xl sm:text-4xl lg:text-[45px] font-medium text-balance">
+            {t('title')}
+          </h2>
+          <p className="mt-5 text-lg lg:text-[22px] tracking-[-0.02em] text-foreground/80">
+            {t('description')}
+          </p>
         </div>
-      ) : (
-        <div className="relative w-full max-w-[536px]">
-          <div className="rounded-2xl border border-[#062E25]/40 bg-white/10 backdrop-blur-[20px] p-7 lg:p-8">
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
-              <Controller
-                name="entityType"
-                control={control}
-                rules={{ required: true }}
-                render={({ field }) => (
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className={inputClassName}>
-                      <SelectValue placeholder={t('entityType')} />
-                    </SelectTrigger>
-                    <SelectContent position="popper">
-                      <SelectItem value="private">{t('typePrivate')}</SelectItem>
-                      <SelectItem value="company">{t('typeCompany')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                )}
-              />
 
-              <div className="flex gap-2.5">
-                <div className="w-[97px] shrink-0">
-                  <Controller
-                    name="salutation"
-                    control={control}
-                    render={({ field }) => (
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger className={inputClassName}>
-                          <SelectValue placeholder={t('salutation')} />
-                        </SelectTrigger>
-                        <SelectContent position="popper">
-                          <SelectItem value="mr">{t('salutationMr')}</SelectItem>
-                          <SelectItem value="mrs">{t('salutationMrs')}</SelectItem>
-                          <SelectItem value="diverse">{t('salutationDiverse')}</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                </div>
-                <div className="flex-1">
-                  <Input
-                    {...register('firstName', { required: true })}
-                    placeholder={t('firstName')}
-                    className={inputClassName}
-                  />
-                  {errors.firstName && <p className="text-red-500 text-sm mt-1">{t('required')}</p>}
-                </div>
-                <div className="flex-1">
-                  <Input
-                    {...register('lastName', { required: true })}
-                    placeholder={t('lastName')}
-                    className={inputClassName}
-                  />
-                  {errors.lastName && <p className="text-red-500 text-sm mt-1">{t('required')}</p>}
-                </div>
-              </div>
+        <div
+          ref={cardRef}
+          className="scroll-mt-28 self-start rounded-[24px] bg-white p-5 sm:p-8 md:p-10"
+          data-hj-suppress
+          data-cs-mask
+        >
+          {status === 'success' ? (
+            <div role="status">
+              <h3 className="text-[22px] font-bold">{t('successTitle')}</h3>
+              <p className="mt-3 text-base">{t('successMessage')}</p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="grid gap-5 sm:grid-cols-2"
+            >
+              {renderChoice('entityType', 'entityType')}
+              {renderChoice('salutation', 'salutation')}
 
-              <Input
-                {...register('address')}
-                placeholder={t('address')}
-                className={inputClassName}
-              />
-
-              <div className="flex gap-2.5">
-                <div className="w-[109px] shrink-0">
-                  <Input
-                    {...register('postalCode')}
-                    placeholder={t('postalCode')}
-                    className={inputClassName}
-                  />
-                </div>
-                <div className="flex-1">
-                  <Input
-                    {...register('city')}
-                    placeholder={t('city')}
-                    className={inputClassName}
-                  />
-                </div>
-              </div>
-
-              <Input
-                type="email"
-                {...register('email', { required: true })}
-                placeholder={t('email')}
-                className={inputClassName}
-              />
-              {errors.email && <p className="text-red-500 text-sm -mt-3">{t('required')}</p>}
-
-              <div className="flex gap-2.5">
-                <div className="w-[97px] shrink-0">
-                  <Controller
-                    name="phonePrefix"
-                    control={control}
-                    render={({ field }) => (
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger className={inputClassName}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent position="popper">
-                          <SelectItem value="+41">+41</SelectItem>
-                          <SelectItem value="+49">+49</SelectItem>
-                          <SelectItem value="+43">+43</SelectItem>
-                          <SelectItem value="+33">+33</SelectItem>
-                          <SelectItem value="+39">+39</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                </div>
-                <div className="flex-1">
-                  <Input
-                    type="tel"
-                    {...register('phone')}
-                    placeholder={t('phone')}
-                    className={inputClassName}
-                  />
-                </div>
-              </div>
-
-              <Textarea
-                {...register('comment')}
-                placeholder={t('comment')}
-                className="min-h-[120px] bg-white border-[#E5E5E5] rounded-[5px] backdrop-blur-[65px] text-sm font-medium tracking-[-0.02em] placeholder:text-foreground/70 resize-none py-2.5"
-              />
-
-              <div className="flex items-center justify-between">
-                <span className="text-foreground text-sm font-normal tracking-[-0.02em]">
-                  {t('languageLabel')}
-                </span>
-                <div className="w-[97px]">
-                  <Controller
-                    name="language"
-                    control={control}
-                    render={({ field }) => (
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger className={inputClassName}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent position="popper">
-                          <SelectItem value="german">{t('languageGerman')}</SelectItem>
-                          <SelectItem value="english">{t('languageEnglish')}</SelectItem>
-                          <SelectItem value="french">{t('languageFrench')}</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                </div>
-              </div>
-
-              <Controller
-                name="consentPrivacy"
-                control={control}
-                rules={{ validate: v => v === true || t('consentError') }}
-                render={({ field }) => (
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-start gap-2">
-                      <button
-                        type="button"
-                        role="checkbox"
-                        aria-checked={field.value}
-                        onClick={() => field.onChange(!field.value)}
-                        className={cn(
-                          'w-3.5 h-3.5 mt-0.5 rounded-[3px] border shrink-0 flex items-center justify-center transition-colors cursor-pointer',
-                          field.value
-                            ? 'border-solar bg-solar'
-                            : 'border-foreground/40 bg-transparent'
-                        )}
+              {FIELDS.map(field => {
+                const { name, autoComplete } = field
+                const isRequired = 'required' in field
+                return (
+                  <div
+                    key={name}
+                    className={cn('wide' in field && 'sm:col-span-2')}
+                  >
+                    <label htmlFor={`${id}-${name}`} className="text-base">
+                      {t(name)}
+                      {!isRequired && ` (${t('optional')})`}
+                    </label>
+                    <Input
+                      id={`${id}-${name}`}
+                      type={'type' in field ? field.type : 'text'}
+                      inputMode={
+                        'inputMode' in field ? field.inputMode : undefined
+                      }
+                      autoComplete={autoComplete}
+                      {...register(name, {
+                        ...(isRequired && {
+                          validate: value =>
+                            !!value?.trim() || tErr('required'),
+                        }),
+                        ...(name === 'email' && {
+                          pattern: {
+                            value: /^\s*\S+@\S+\.\S+\s*$/,
+                            message: tErr('email'),
+                          },
+                        }),
+                        setValueAs: (value?: string) => value?.trim() ?? '',
+                      })}
+                      aria-invalid={!!errors[name]}
+                      aria-describedby={
+                        errors[name] ? `${id}-${name}-error` : undefined
+                      }
+                      className={cn(
+                        FIELD_LOOK,
+                        errors[name] && 'border-red-600'
+                      )}
+                    />
+                    {errors[name] && (
+                      <p
+                        id={`${id}-${name}-error`}
+                        role="alert"
+                        className="mt-1.5 text-base text-red-600"
                       >
-                        {field.value && (
-                          <Check className="w-2.5 h-2.5 text-[#062E25]" strokeWidth={3} />
-                        )}
-                      </button>
-                      <span className="text-foreground/75 text-sm font-normal tracking-[-0.02em]">
-                        {t.rich('consent', {
-                          link: chunks => (
-                            <Link
-                              href="/privacy-policy"
-                              className="underline hover:text-foreground"
-                            >
-                              {chunks}
-                            </Link>
-                          ),
-                        })}
-                      </span>
-                    </div>
-                    {errors.consentPrivacy && (
-                      <p className="text-red-500 text-sm">
-                        {errors.consentPrivacy.message}
+                        {errors[name].message}
                       </p>
                     )}
                   </div>
+                )
+              })}
+
+              <div className="sm:col-span-2">
+                <label htmlFor={`${id}-comment`} className="text-base">
+                  {t('comment')} ({t('optional')})
+                </label>
+                <Textarea
+                  id={`${id}-comment`}
+                  {...register('comment')}
+                  className={cn(FIELD_LOOK, 'h-auto min-h-32 py-3')}
+                />
+              </div>
+
+              {renderChoice('language', 'languageLabel')}
+
+              <div className="sm:col-span-2">
+                <div className="flex items-start gap-3">
+                  <Controller
+                    name="consentPrivacy"
+                    control={control}
+                    rules={{ required: t('consentError') }}
+                    render={({ field }) => (
+                      <Checkbox
+                        id={`${id}-consent`}
+                        ref={field.ref}
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        aria-invalid={!!errors.consentPrivacy}
+                        className="mt-0.5 size-5 border-foreground/40 bg-white dark:bg-white shadow-none focus-visible:border-foreground focus-visible:ring-0"
+                      />
+                    )}
+                  />
+                  <label htmlFor={`${id}-consent`} className="text-base">
+                    {t.rich('consent', {
+                      link: chunks => (
+                        <Link
+                          href="/privacy-policy"
+                          target="_blank"
+                          className="underline underline-offset-2"
+                          onClick={event => event.stopPropagation()}
+                        >
+                          {chunks}
+                        </Link>
+                      ),
+                    })}
+                  </label>
+                </div>
+                {errors.consentPrivacy && (
+                  <p role="alert" className="mt-1.5 text-base text-red-600">
+                    {errors.consentPrivacy.message}
+                  </p>
                 )}
-              />
+              </div>
 
               {status === 'error' && (
-                <p className="text-red-600 text-sm font-medium">{t('errorMessage')}</p>
+                <p
+                  role="alert"
+                  className="text-base text-red-600 sm:col-span-2"
+                >
+                  {t('errorMessage')}
+                </p>
               )}
 
-              <div className="flex justify-center">
-                <ArrowButton
-                  type="submit"
-                  variant="tertiary"
-                  disabled={status === 'loading'}
-                >
-                  {t('submit')}
-                </ArrowButton>
-              </div>
+              <ArrowButton
+                type="submit"
+                variant="primary"
+                disabled={status === 'loading'}
+                className="mt-2 w-fit sm:col-span-2"
+              >
+                {t('submit')}
+              </ArrowButton>
             </form>
-          </div>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </section>
   )
 }
 

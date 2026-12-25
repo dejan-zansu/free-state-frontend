@@ -1,10 +1,13 @@
-import CheckSolarPotentialCTA from '@/components/CheckSolarPotentialCTA'
-import PageHero from '@/components/PageHero'
-import TopicsGrid from '@/components/TopicsGrid'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
+import TopicSection from '@/components/page/TopicSection'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -22,22 +25,56 @@ export async function generateMetadata({
 }
 
 const CommercialChargingStationsPage = async () => {
-  const t = await getTranslations('chargingStations')
+  const t = await getTranslations('commercialChargingStations')
+  const tKit = await getTranslations('pageKit')
+
   return (
-    <div>
-      <PageHero
-        backgroundImage="/images/solar-carport-hero.png"
+    <>
+      <LightHero
         title={t('hero.title')}
-        isCommercial
-        className="bg-[#4F4970]"
+        description={t('hero.description')}
+        image="/images/photography/wallbox-charging-cable-concrete-wall-1171.webp"
+        imageClassName="object-[50%_30%]"
+      >
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection title={t('types.title')}>
+        <DataTable
+          headers={t.raw('types.headers') as string[]}
+          rows={t.raw('types.rows') as { label: string; cells: string[] }[]}
+          note={t('types.note')}
+        />
+      </PageSection>
+      <TopicSection
+        namespace="commercialChargingStations.topics"
+        topics={[
+          {
+            key: 'company',
+            href: '/commercial/charging-stations/company',
+            icon: 'office',
+          },
+          {
+            key: 'building',
+            href: '/commercial/charging-stations/apartment-building',
+            icon: 'apartment',
+          },
+          {
+            key: 'fast',
+            href: '/commercial/charging-stations/fast-charging-stations',
+            icon: 'wallbox',
+          },
+          {
+            key: 'bidirectional',
+            href: '/commercial/charging-stations/bidirectional-charging-station',
+            icon: 'car',
+          },
+        ]}
+        tone="sage"
       />
-      <TopicsGrid
-        namespace="chargingStations.commercialTopics"
-        columns={4}
-        maxWidth="1150px"
-      />
-      <CheckSolarPotentialCTA isCommercial />
-    </div>
+      <AdvisorSection namespace="commercialChargingStations" advisor="ivan" />
+    </>
   )
 }
 

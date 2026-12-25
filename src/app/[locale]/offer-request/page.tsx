@@ -1,3 +1,10 @@
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+import type { ComponentProps } from 'react'
+import { generateSEOMetadata } from '@/lib/seo/metadata'
+import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import IconSection from '@/components/page/IconSection'
 import OfferRequestForm from '@/components/offer-request/OfferRequestForm'
 import { Link } from '@/i18n/navigation'
 import {
@@ -5,11 +12,6 @@ import {
   chf,
   getCostFigures,
 } from '@/lib/pricing/public-cost-figures'
-import { generateSEOMetadata } from '@/lib/seo/metadata'
-import type { SiteLocale } from '@/lib/seo/site-config'
-import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
-import type { ComponentProps } from 'react'
 
 const CALCULATOR_HREF = '/calculator' as ComponentProps<typeof Link>['href']
 
@@ -39,21 +41,21 @@ const OfferRequestPage = async () => {
   const ten = buildExamples(figures, [10])[0]
 
   return (
-    <div className="bg-[#EAEDDF]">
-      <section className="rounded-b-[40px] bg-[#062E25] px-4 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-36 md:pb-20">
-        <div className="mx-auto grid w-full max-w-[1120px] gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:items-start lg:gap-14">
-          <div className="text-white lg:pt-4">
-            <h1 className="text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-5xl">
+    <>
+      <section className="relative z-20 rounded-b-[40px] bg-[#F2F4E8] pt-28 pb-14 text-foreground lg:pt-[140px] lg:pb-20">
+        <div className="mx-auto grid max-w-[1440px] gap-x-20 gap-y-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-[106px]">
+          <div className="lg:pt-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-medium text-balance">
               {t('title', {
                 min: chf(figures.minChfPerKwp),
                 max: chf(figures.maxChfPerKwp),
               })}
             </h1>
-            <p className="mt-3 text-base text-white/75 md:mt-4 md:text-lg">
+            <p className="mt-5 text-lg tracking-[-0.02em] text-foreground/80">
               {t('priceLabel')}
             </p>
             {ten && (
-              <p className="mt-4 text-base text-white md:mt-6 md:text-lg">
+              <p className="mt-6 text-lg lg:text-[22px] tracking-[-0.02em]">
                 {t('example', {
                   tenNetMin: chf(ten.netMin),
                   tenNetMax: chf(ten.netMax),
@@ -61,26 +63,36 @@ const OfferRequestPage = async () => {
                 })}
               </p>
             )}
-            <p className="mt-3 text-base text-white/75 md:text-lg">
-              {t('note')}
+            <p className="mt-6 text-lg tracking-[-0.02em] text-foreground/80">
+              {t('calculatorPrompt')}{' '}
+              <Link
+                href={CALCULATOR_HREF}
+                className="font-medium text-foreground underline underline-offset-4"
+              >
+                {t('calculatorLink')}
+              </Link>
             </p>
           </div>
           <OfferRequestForm placement="page" />
         </div>
       </section>
-
-      <section className="px-4 py-10 sm:px-6 md:py-14">
-        <p className="mx-auto w-full max-w-[1120px] text-base text-[#062E25] tracking-tight">
-          {t('calculatorPrompt')}{' '}
-          <Link
-            href={CALCULATOR_HREF}
-            className="font-medium underline underline-offset-2"
-          >
-            {t('calculatorLink')}
-          </Link>
-        </p>
-      </section>
-    </div>
+      <IconSection
+        namespace="offerRequest.page.contents"
+        icons={{
+          plan: 'plan',
+          parts: 'battery',
+          price: 'coins',
+          model: 'contract',
+        }}
+      />
+      <IconSection
+        namespace="offerRequest.page.next"
+        icons={{ call: 'phone', visit: 'roof', offer: 'contract' }}
+        numbered
+        tone="sage"
+      />
+      <AdvisorSection namespace="offerRequest" />
+    </>
   )
 }
 

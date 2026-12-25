@@ -1,16 +1,14 @@
-import PageHero from '@/components/PageHero'
-import HowItWorksSection from '@/components/commercial/how-large-plants-works/HowItWorksSection'
-import SolarPanelWorksSection from '@/components/commercial/how-large-plants-works/SolarPanelWorksSection'
-import InRoofOnRoofSection from '@/components/commercial/how-large-plants-works/InRoofOnRoofSection'
-import StorageSelfConsumptionSection from '@/components/commercial/how-large-plants-works/StorageSelfConsumptionSection'
-import SelfConsumptionControlSection from '@/components/commercial/how-large-plants-works/SelfConsumptionControlSection'
-import InstallationSection from '@/components/commercial/how-large-plants-works/InstallationSection'
-import MonitoringSection from '@/components/commercial/how-large-plants-works/MonitoringSection'
-import QuoteCTASection from '@/components/commercial/how-large-plants-works/QuoteCTASection'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
+import PhotoCards from '@/components/page/PhotoCards'
+import PhotoText from '@/components/page/PhotoText'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -27,26 +25,69 @@ export async function generateMetadata({
   })
 }
 
-const HowLargePlantsWorksPage = async () => {
+const PATH = [
+  { key: 'roof', image: 'commercial-flat-roof-pv-array-portrait-0774' },
+  { key: 'dc', image: 'dc-string-combiner-box-mpp-wiring-0796' },
+  { key: 'inverter', image: 'sofar-string-inverter-dc-cabling-canopy-0780' },
+  { key: 'meter', image: 'pv-production-meter-landis-gyr-eks-0811' },
+]
+
+const HowLargePlantsWorkPage = async () => {
   const t = await getTranslations('howLargePlantsWorks')
+  const tKit = await getTranslations('pageKit')
+
   return (
-    <div>
-      <PageHero
+    <>
+      <LightHero
         title={t('hero.title')}
-        backgroundImage="/images/how-large-plants-works-hero.png"
-        isCommercial
-        className="bg-[#4F4970]"
-      />
-      <HowItWorksSection />
-      <SolarPanelWorksSection />
-      <InRoofOnRoofSection />
-      <StorageSelfConsumptionSection />
-      <SelfConsumptionControlSection />
-      <InstallationSection />
-      <MonitoringSection />
-      <QuoteCTASection />
-    </div>
+        description={t('hero.description')}
+        image="/images/photography/commercial-flat-roof-pv-rows-walkway-landscape-crop-0774.webp"
+      >
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection title={t('path.title')}>
+        <PhotoCards
+          items={PATH.map(({ key, image }) => ({
+            title: t(`path.items.${key}.title`),
+            body: t(`path.items.${key}.body`),
+            image: `/images/photography/${image}.webp`,
+          }))}
+        />
+      </PageSection>
+      <PageSection title={t('difference.title')} tone="sage">
+        <DataTable
+          headers={t.raw('difference.headers') as string[]}
+          rows={
+            t.raw('difference.rows') as { label: string; cells: string[] }[]
+          }
+        />
+      </PageSection>
+      <PhotoText
+        title={t('control.title')}
+        paragraphs={t.raw('control.paragraphs') as string[]}
+        bullets={t.raw('control.bullets') as string[]}
+        image="/images/photography/rooftop-distribution-cabinet-open-canopy-0764.webp"
+      >
+        <LinkButton href="/battery-storage" variant="outline-primary">
+          {t('control.cta')}
+        </LinkButton>
+      </PhotoText>
+      <PhotoText
+        title={t('care.title')}
+        paragraphs={t.raw('care.paragraphs') as string[]}
+        image="/images/photography/sofar-inverter-housing-blue-sky-detail-0797.webp"
+        photoRight
+        tone="sage"
+      >
+        <LinkButton href="/service" variant="outline-primary">
+          {t('care.cta')}
+        </LinkButton>
+      </PhotoText>
+      <AdvisorSection namespace="commercialSolarSystems" advisor="ivan" />
+    </>
   )
 }
 
-export default HowLargePlantsWorksPage
+export default HowLargePlantsWorkPage

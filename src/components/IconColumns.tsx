@@ -1,4 +1,5 @@
 import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
+import { cn } from '@/lib/utils'
 
 export type IconColumn = {
   icon: EnergyIconName
@@ -13,7 +14,12 @@ const IconColumns = ({
   items: IconColumn[]
   as?: 'ul' | 'ol'
 }) => (
-  <List className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 lg:gap-0">
+  <List
+    className={cn(
+      'grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 lg:gap-0',
+      items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+    )}
+  >
     {items.map(item => (
       <li
         key={item.title}

@@ -1,3 +1,4 @@
+import type { TopicCard } from '@/components/page/TopicCards'
 import type { FlowSpec } from '@/lib/ratgeber/flow-layout'
 import type { SceneStepId, SceneZoneId } from '@/lib/ratgeber/scene-zones'
 
@@ -383,8 +384,7 @@ const VZEV: CommunityModel = {
       'vZEV: Solarstrom mit den Nachbargebäuden teilen, ohne eigene Zähler',
     lead: 'Der virtuelle Zusammenschluss zum Eigenverbrauch (vZEV) erweitert den Zusammenschluss zum Eigenverbrauch auf benachbarte Gebäude an derselben Verteilkabine oder Trafostation. Gemessen wird mit den Smart Metern des Netzbetreibers, die Elektroverteilung bleibt unangetastet. Auf dem intern verbrauchten Solarstrom fallen keine Netzkosten an.',
     image: '/ratgeber/photos/vzev.webp',
-    imageAlt:
-      'Drei benachbarte Häuser, auf jedem Dach eine eigene Solaranlage',
+    imageAlt: 'Drei benachbarte Häuser, auf jedem Dach eine eigene Solaranlage',
   },
   audience: [
     {
@@ -1231,39 +1231,88 @@ export const SCENE_ZONE_COPY: SceneZoneCopy[] = [
   },
 ]
 
-export const RATGEBER_INDEX = {
+export const RATGEBER_INDEX: {
+  seo: { title: string; description: string }
+  title: string
+  lead: string
+  groups: { title: string; description: string; cards: TopicCard[] }[]
+  cta: { title: string; description: string; button: string }
+} = {
   seo: {
     title:
       'Ratgeber: Solarstrom, Energiegemeinschaften und Recht | Free State AG',
     description:
-      'Leitfäden von Free State AG zu Solarstrom in der Schweiz. Start mit ZEV, vZEV und LEG: Solarstrom im Gebäude, in der Nachbarschaft und im Quartier teilen.',
+      'Leitfäden von Free State AG zu Solarstrom in der Schweiz. Kosten, Förderung, Amortisation und Ablauf, dazu ZEV, vZEV und LEG mit Rechenbeispiel.',
   },
   title: 'Ratgeber',
-  lead: 'Verständlich erklärt, mit Gesetzesgrundlage und Rechenbeispiel. Wir beginnen mit den drei Modellen, um Solarstrom zu teilen.',
-  cards: [
+  lead: 'Solarstrom verständlich erklärt, mit Zahlen für die Schweiz. Vom ersten Gedanken bis zum Strom, den Sie mit den Nachbarn teilen.',
+  groups: [
     {
-      title: 'ZEV, vZEV und LEG im Überblick',
-      description:
-        'Welches Modell passt zu Ihrem Objekt? Interaktive Übersicht und Vergleichstabelle.',
-      href: 'hub' as const,
+      title: 'Vor dem Kauf',
+      description: 'Die vier Fragen, mit denen die meisten beginnen.',
+      cards: [
+        {
+          title: 'Was kostet eine Solaranlage?',
+          body: 'Preis pro Kilowattpeak, Beispiele nach Grösse und die drei Wege zu zahlen.',
+          href: '/cost',
+          icon: 'coins',
+        },
+        {
+          title: 'Welche Förderung gibt es?',
+          body: 'Einmalvergütung des Bundes ausrechnen und nachlesen, was die Kantone dazugeben.',
+          href: '/foerderung',
+          icon: 'publicBuilding',
+        },
+        {
+          title: 'Wann rechnet sich die Anlage?',
+          body: 'Stellen Sie Grösse, Verbrauch und Tarif selbst ein und sehen Sie die Jahre.',
+          href: '/amortization',
+          icon: 'calendar',
+        },
+        {
+          title: 'Wie läuft die Montage ab?',
+          body: 'Von der Planung über die Meldungen bis zum ersten eigenen Strom.',
+          href: '/how-it-works',
+          icon: 'roof',
+        },
+      ],
     },
     {
-      title: 'ZEV',
+      title: 'Solarstrom mit anderen teilen',
       description:
-        'Solarstrom im eigenen Gebäude an Mieter und Eigentümer verkaufen.',
-      href: 'zev' as const,
-    },
-    {
-      title: 'vZEV',
-      description:
-        'Solarstrom mit den Nachbargebäuden teilen, ohne eigene Zähler.',
-      href: 'vzev' as const,
-    },
-    {
-      title: 'LEG',
-      description:
-        'Solarstrom über das öffentliche Netz im Quartier verkaufen.',
-      href: 'leg' as const,
+        'Drei Modelle für Mehrfamilienhaus, Nachbarschaft und Quartier, mit Gesetzesgrundlage und Rechenbeispiel.',
+      cards: [
+        {
+          title: 'ZEV, vZEV und LEG im Überblick',
+          body: 'Welches Modell passt zu Ihrem Objekt? Mit Vergleichstabelle.',
+          href: '/ratgeber/energiegemeinschaften',
+          icon: 'layers',
+        },
+        {
+          title: 'ZEV',
+          body: 'Solarstrom im eigenen Gebäude an Mieter und Eigentümer verkaufen.',
+          href: '/ratgeber/zev',
+          icon: 'apartment',
+        },
+        {
+          title: 'vZEV',
+          body: 'Solarstrom mit den Nachbargebäuden teilen, ohne eigene Zähler.',
+          href: '/ratgeber/vzev',
+          icon: 'house',
+        },
+        {
+          title: 'LEG',
+          body: 'Solarstrom über das öffentliche Netz im Quartier verkaufen.',
+          href: '/ratgeber/leg',
+          icon: 'grid',
+        },
+      ],
     },
   ],
+  cta: {
+    title: 'Passt ein ZEV, vZEV oder eine LEG zu Ihrem Objekt?',
+    description:
+      'Adresse eingeben, Dach und Verbrauch angeben. Wir prüfen mit dem Netzbetreiber, welches Modell möglich ist, und melden uns mit einem Vorschlag.',
+    button: 'Objekt prüfen lassen',
+  },
 }

@@ -1,13 +1,14 @@
-import PageHero from '@/components/PageHero'
-import ImageShowcaseSection from '@/components/commercial/solar-carport/ImageShowcaseSection'
-import ParkingRoofsSection from '@/components/commercial/solar-carport/ParkingRoofsSection'
-import GeneralContractorSection from '@/components/commercial/solar-carport/GeneralContractorSection'
-import VideoShowcaseSection from '@/components/commercial/solar-carport/VideoShowcaseSection'
-import CustomSolarSection from '@/components/commercial/solar-carport/CustomSolarSection'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import ParkingRoof from '@/components/commercial/ParkingRoof'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -26,21 +27,43 @@ export async function generateMetadata({
 
 const SolarCarportPage = async () => {
   const t = await getTranslations('solarCarport')
+  const tKit = await getTranslations('pageKit')
+
   return (
-    <div>
-      <PageHero
-        title={t('hero.title')}
-        description={t('hero.description')}
-        backgroundImage="/images/solar-carport-hero.png"
-        isCommercial
-        className="bg-[#4F4970]"
+    <>
+      <LightHero title={t('hero.title')} description={t('hero.description')}>
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection title={t('size.title')} description={t('size.description')}>
+        <ParkingRoof />
+      </PageSection>
+      <IconSection
+        namespace="solarCarport.reasons"
+        icons={{ shop: 'shop', office: 'office', full: 'hall' }}
+        tone="sage"
       />
-      <ImageShowcaseSection />
-      <ParkingRoofsSection />
-      <GeneralContractorSection />
-      <VideoShowcaseSection />
-      <CustomSolarSection />
-    </div>
+      <PageSection title={t('plan.title')}>
+        <DataTable
+          headers={t.raw('plan.headers') as string[]}
+          rows={t.raw('plan.rows') as { label: string; cells: string[] }[]}
+          note={t('plan.note')}
+        />
+      </PageSection>
+      <IconSection
+        namespace="solarCarport.steps"
+        icons={{
+          study: 'plan',
+          design: 'contract',
+          build: 'car',
+          run: 'service',
+        }}
+        numbered
+        tone="sage"
+      />
+      <AdvisorSection namespace="solarCarport" advisor="ivan" />
+    </>
   )
 }
 

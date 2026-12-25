@@ -1,23 +1,17 @@
-import PageHero from '@/components/PageHero'
-import HowItWorksSection from '@/components/charging-stations/bidirectional-charging-station/sections/HowItWorksSection'
-import BenefitsComparisonSection from '@/components/charging-stations/bidirectional-charging-station/sections/BenefitsComparisonSection'
-import KeyFactsSection from '@/components/charging-stations/bidirectional-charging-station/sections/KeyFactsSection'
-import CarBatteryCTASection from '@/components/charging-stations/bidirectional-charging-station/sections/CarBatteryCTASection'
-import HomeIndependenceSection from '@/components/charging-stations/bidirectional-charging-station/sections/HomeIndependenceSection'
-import ChargingPaysOffSection from '@/components/charging-stations/bidirectional-charging-station/sections/ChargingPaysOffSection'
-import ChargeLevelSection from '@/components/charging-stations/bidirectional-charging-station/sections/ChargeLevelSection'
-import FundingSection from '@/components/charging-stations/bidirectional-charging-station/sections/FundingSection'
-import PersonalizedOfferSection from '@/components/charging-stations/bidirectional-charging-station/sections/PersonalizedOfferSection'
-import VehicleListSection from '@/components/charging-stations/bidirectional-charging-station/sections/VehicleListSection'
-import ChargingTypesSection from '@/components/charging-stations/bidirectional-charging-station/sections/ChargingTypesSection'
-import StandardsSection from '@/components/charging-stations/bidirectional-charging-station/sections/StandardsSection'
-import NewsletterSection from '@/components/charging-stations/bidirectional-charging-station/sections/NewsletterSection'
-import FAQSection from '@/components/charging-stations/bidirectional-charging-station/sections/FAQSection'
-import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
+import PageSection from '@/components/page/PageSection'
+import PhotoText from '@/components/page/PhotoText'
+import RangeBars from '@/components/page/RangeBars'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -36,30 +30,62 @@ export async function generateMetadata({
 
 const BidirectionalChargingStationPage = async () => {
   const t = await getTranslations('bidirectionalChargingStation')
+  const tKit = await getTranslations('pageKit')
 
   return (
-    <div>
+    <>
       <JsonLdFaqFromNamespace namespace="bidirectionalChargingStation" />
-      <PageHero
-        title={t('hero.title')}
-        description={t('hero.description')}
-        backgroundImage="/images/bidirectional-charging-station.png"
+      <LightHero title={t('hero.title')} description={t('hero.description')}>
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection title={t('size.title')} description={t('size.description')}>
+        <RangeBars
+          items={[
+            {
+              label: t('size.home'),
+              value: '10–20 kWh',
+              from: 10,
+              to: 20,
+            },
+            { label: t('size.car'), value: '50–100 kWh', from: 50, to: 100 },
+          ]}
+        />
+        <p className="mt-10 max-w-[860px] text-base tracking-[-0.02em] text-foreground/80">
+          {t('size.note')}
+        </p>
+      </PageSection>
+      <IconSection
+        namespace="bidirectionalChargingStation.needs"
+        icons={{ car: 'car', station: 'wallbox', control: 'phone' }}
+        tone="sage"
       />
-      <HowItWorksSection />
-      <BenefitsComparisonSection />
-      <KeyFactsSection />
-      <CarBatteryCTASection />
-      <HomeIndependenceSection />
-      <ChargingPaysOffSection />
-      <ChargeLevelSection />
-      <FundingSection />
-      <PersonalizedOfferSection />
-      <VehicleListSection />
-      <ChargingTypesSection />
-      <StandardsSection />
-      <NewsletterSection />
-      <FAQSection />
-    </div>
+      <PageSection title={t('types.title')}>
+        <DataTable
+          headers={t.raw('types.headers') as string[]}
+          rows={t.raw('types.rows') as { label: string; cells: string[] }[]}
+        />
+      </PageSection>
+      <PageSection title={t('vehicles.title')} tone="sage">
+        <DataTable
+          headers={t.raw('vehicles.headers') as string[]}
+          rows={t.raw('vehicles.rows') as { label: string; cells: string[] }[]}
+          note={t('vehicles.note')}
+        />
+      </PageSection>
+      <PhotoText
+        title={t('funding.title')}
+        paragraphs={t.raw('funding.paragraphs') as string[]}
+        icon="coins"
+      >
+        <LinkButton href="/foerderung" variant="outline-primary">
+          {t('funding.cta')}
+        </LinkButton>
+      </PhotoText>
+      <AdvisorSection namespace="bidirectionalChargingStation" />
+      <PageFaq namespace="bidirectionalChargingStation" />
+    </>
   )
 }
 

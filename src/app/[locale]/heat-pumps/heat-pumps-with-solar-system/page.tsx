@@ -1,14 +1,14 @@
-import PageHero from '@/components/PageHero'
-import HowHeatPumpWorksSection from '@/components/heat-pumps/with-solar-system/HowHeatPumpWorksSection'
-import AdvantagesSection from '@/components/heat-pumps/with-solar-system/AdvantagesSection'
-import IdealCombinationSection from '@/components/heat-pumps/with-solar-system/IdealCombinationSection'
-import SolarBenefitsSection from '@/components/heat-pumps/with-solar-system/SolarBenefitsSection'
-import EnergyEfficiencySection from '@/components/heat-pumps/with-solar-system/EnergyEfficiencySection'
-import CostsInstallationSection from '@/components/heat-pumps/with-solar-system/CostsInstallationSection'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
+import PhotoText from '@/components/page/PhotoText'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -27,20 +27,42 @@ export async function generateMetadata({
 
 const HeatPumpsWithSolarSystemPage = async () => {
   const t = await getTranslations('heatPumpsWithSolarSystem')
+  const tKit = await getTranslations('pageKit')
 
   return (
-    <div>
-      <PageHero
-        backgroundImage="/images/heat-pumps/heat-pump-with-solar-system.png"
+    <>
+      <JsonLdFaqFromNamespace namespace="heatPumpsWithSolarSystem" />
+      <LightHero
         title={t('hero.title')}
+        description={t('hero.description')}
+        image="/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp"
+      >
+        <LinkButton href="/calculator">{tKit('calculator')}</LinkButton>
+      </LightHero>
+      <IconSection
+        namespace="heatPumpsWithSolarSystem.facts"
+        icons={{ need: 'meter', share: 'sun', heat: 'heatPump' }}
       />
-      <HowHeatPumpWorksSection />
-      <AdvantagesSection />
-      <IdealCombinationSection />
-      <SolarBenefitsSection />
-      <EnergyEfficiencySection />
-      <CostsInstallationSection />
-    </div>
+      <IconSection
+        namespace="heatPumpsWithSolarSystem.flow"
+        icons={{
+          house: 'house',
+          pump: 'boiler',
+          storage: 'battery',
+          grid: 'grid',
+        }}
+        numbered
+        tone="sage"
+      />
+      <PhotoText
+        title={t('year.title')}
+        paragraphs={t.raw('year.paragraphs') as string[]}
+        bullets={t.raw('year.bullets') as string[]}
+        image="/images/photography/pv-modules-snow-guard-skylight-detail-1149.webp"
+      />
+      <AdvisorSection namespace="heatPumpsWithSolarSystem" />
+      <PageFaq namespace="heatPumpsWithSolarSystem" />
+    </>
   )
 }
 

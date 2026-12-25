@@ -58,8 +58,8 @@ export default function ProductsExplorer({ products, selected }: Props) {
   const localePrefix = locale === 'de' ? '' : `/${locale}`
 
   return (
-    <section className="bg-white">
-      <div className="container mx-auto max-w-[1290px] px-4 py-10 sm:py-14">
+    <section className="bg-[#FDFFF5]">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[106px] py-12 md:py-20">
         {/* Category tabs */}
         <nav aria-label={t('categories')} className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <ul className="flex w-max gap-2">
@@ -78,7 +78,7 @@ export default function ProductsExplorer({ products, selected }: Props) {
                     )}
                   >
                     {categoryLabel(c, locale)}
-                    <span className={cn('rounded-full px-1.5 text-sm tabular-nums sm:text-base', active ? 'bg-white/15' : 'bg-sage')}>
+                    <span className={cn('rounded-full px-1.5 text-base tabular-nums', active ? 'bg-white/15' : 'bg-sage')}>
                       {products.filter((p) => p.category === c).length}
                     </span>
                   </Link>
@@ -88,10 +88,10 @@ export default function ProductsExplorer({ products, selected }: Props) {
           </ul>
         </nav>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)_340px] lg:gap-6 xl:grid-cols-[280px_minmax(0,1fr)_400px] xl:gap-8">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[250px_minmax(0,1fr)_340px] lg:gap-6 xl:grid-cols-[280px_minmax(0,1fr)_400px] xl:gap-8">
           {/* Model list */}
-          <aside aria-label={t('models')}>
-            <h2 className="mb-3 text-base font-semibold uppercase tracking-[0.08em] text-pine/60">{t('models')}</h2>
+          <aside aria-label={t('models')} className="min-w-0">
+            <h2 className="mb-3 text-lg font-medium text-pine">{t('models')}</h2>
             <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
               {inCategory.map((item) => {
                 const active = item.slug === selected.slug
@@ -103,16 +103,16 @@ export default function ProductsExplorer({ products, selected }: Props) {
                       aria-current={active ? 'true' : undefined}
                       className={cn(
                         'flex h-full items-center gap-3 rounded-[18px] border bg-white p-3 text-left transition',
-                        active ? 'border-pine ring-1 ring-pine' : 'border-pine/10 hover:border-pine/40'
+                        active ? 'border-pine bg-sage' : 'border-pine/10 hover:border-pine/40'
                       )}
                     >
                       <ProductThumb item={item} className="h-14 w-14" />
                       <span className="min-w-0">
-                        <span className="block truncate text-sm uppercase tracking-[0.06em] text-pine/55 sm:text-base">
+                        <span className="block truncate text-base text-pine/70">
                           {item.manufacturerName}
                         </span>
                         <span className="block truncate text-base font-medium text-pine">{item.name}</span>
-                        <span className="block text-sm text-pine/60 sm:text-base">
+                        <span className="block text-base text-pine/70">
                           {t('inPackages', { count: item.packageCount })}
                         </span>
                       </span>
@@ -158,13 +158,13 @@ export default function ProductsExplorer({ products, selected }: Props) {
                   <dd className="font-medium text-pine tabular-nums">{spec.weightKg} kg</dd>
                 </div>
               )}
-              {api.modelUrl && <p className="ml-auto text-sm text-pine/50 sm:text-base">{t('modelNote')}</p>}
+              {api.modelUrl && <p className="ml-auto text-base text-pine/70">{t('modelNote')}</p>}
             </dl>
           </div>
 
           {/* Product panel */}
           <aside className="rounded-[24px] border border-pine/10 bg-[#F5F6F0] p-6 sm:p-7">
-            <p className="text-base font-semibold uppercase tracking-[0.08em] text-pine/60">{api.manufacturerName}</p>
+            <p className="text-base text-pine/70">{api.manufacturerName}</p>
             <h2 className="mt-1 text-2xl font-medium leading-tight tracking-tight text-pine sm:text-[28px]">{heading}</h2>
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lime/40 px-3 py-1.5 text-base font-medium text-pine">
               <Check className="h-4 w-4 text-teal-deep" strokeWidth={2.5} aria-hidden />
@@ -189,7 +189,7 @@ export default function ProductsExplorer({ products, selected }: Props) {
               <dl className="mt-5 grid grid-cols-2 gap-2.5">
                 {spec.keyFacts.map((fact) => (
                   <div key={fact.key} className="rounded-[14px] border border-pine/8 bg-white px-3.5 py-3">
-                    <dt className="text-sm leading-snug text-pine/60 sm:text-base">{fact.label}</dt>
+                    <dt className="text-base text-pine/70">{fact.label}</dt>
                     <dd className="mt-1 text-base font-semibold leading-snug text-pine tabular-nums">{fact.value}</dd>
                   </div>
                 ))}
@@ -201,7 +201,7 @@ export default function ProductsExplorer({ products, selected }: Props) {
                 <p className="text-base text-pine/65">{t('includedIn')}</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {api.packages.map((p) => (
-                    <li key={p.code} className="rounded-full border border-pine/12 bg-white px-2.5 py-1 text-sm text-pine sm:text-base">
+                    <li key={p.code} className="rounded-full border border-pine/12 bg-white px-2.5 py-1 text-base text-pine">
                       {p.name}
                     </li>
                   ))}

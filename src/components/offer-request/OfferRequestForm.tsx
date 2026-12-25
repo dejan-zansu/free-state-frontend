@@ -189,7 +189,7 @@ export default function OfferRequestForm({
 
   const inputClass = (field: FieldName) =>
     cn(
-      'mt-1.5 h-12 rounded-xl border-[#062E25]/20 bg-white px-4 text-base md:text-base',
+      'mt-1.5 h-12 rounded-xl border-[#062E25]/20 bg-white dark:bg-white px-4 text-base md:text-base shadow-none',
       errors[field] && 'border-red-600'
     )
 

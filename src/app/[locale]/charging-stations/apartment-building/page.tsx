@@ -1,13 +1,16 @@
-import PageHero from '@/components/PageHero'
-import EvChargingIntroSection from '@/components/charging-stations/apartment-building/sections/EvChargingIntroSection'
-import CalculatorCTASection from '@/components/charging-stations/apartment-building/sections/CalculatorCTASection'
-import FreeStateOffersSection from '@/components/charging-stations/apartment-building/sections/FreeStateOffersSection'
-import FAQSection from '@/components/charging-stations/apartment-building/sections/FAQSection'
-import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
+import PageSection from '@/components/page/PageSection'
+import PhotoText from '@/components/page/PhotoText'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -26,20 +29,43 @@ export async function generateMetadata({
 
 const ApartmentBuildingPage = async () => {
   const t = await getTranslations('chargingStationsApartmentBuilding')
+  const tKit = await getTranslations('pageKit')
 
   return (
-    <div>
+    <>
       <JsonLdFaqFromNamespace namespace="chargingStationsApartmentBuilding" />
-      <PageHero
-        title={t('hero.title')}
-        description={t('hero.description')}
-        backgroundImage="/images/apartment-building.png"
+      <LightHero title={t('hero.title')} description={t('hero.description')}>
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <IconSection
+        namespace="chargingStationsApartmentBuilding.parts"
+        icons={{ base: 'apartment', load: 'grid', billing: 'meter' }}
       />
-      <EvChargingIntroSection />
-      <CalculatorCTASection />
-      <FreeStateOffersSection />
-      <FAQSection />
-    </div>
+      <PageSection title={t('who.title')} tone="sage">
+        <DataTable
+          headers={t.raw('who.headers') as string[]}
+          rows={t.raw('who.rows') as { label: string; cells: string[] }[]}
+          note={t('who.note')}
+        />
+      </PageSection>
+      <PhotoText
+        title={t('solar.title')}
+        paragraphs={t.raw('solar.paragraphs') as string[]}
+        image="/images/photography/meter-cabinet-electricity-meters-open-door-0809.webp"
+        photoRight
+      >
+        <LinkButton
+          href="/ratgeber/energiegemeinschaften"
+          variant="outline-primary"
+        >
+          {t('solar.cta')}
+        </LinkButton>
+      </PhotoText>
+      <AdvisorSection namespace="chargingStationsApartmentBuilding" />
+      <PageFaq namespace="chargingStationsApartmentBuilding" />
+    </>
   )
 }
 

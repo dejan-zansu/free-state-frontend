@@ -8,6 +8,7 @@ import {
   CommercialFacts,
   CommercialFaq,
   CommercialFit,
+  CommercialFocus,
   CommercialHero,
   CommercialIncluded,
   CommercialSegmentGrid,
@@ -32,8 +33,14 @@ const CommercialSolarFreePage = ({
         <CommercialFacts />
       </>
     )}
-    <CommercialSteps />
-    <CommercialCosts />
+    {segment ? (
+      <CommercialFocus segment={segment} />
+    ) : (
+      <>
+        <CommercialSteps />
+        <CommercialCosts />
+      </>
+    )}
     <CommercialIncluded segment={segment} />
     <CommercialFit segment={segment} />
     {segment === 'multiFamily' && <CommercialCommunitiesLink />}

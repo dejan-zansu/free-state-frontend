@@ -10,9 +10,9 @@ interface FAQAccordionItem {
 }
 
 interface FAQAccordionSectionProps {
-  eyebrow: string
+  eyebrow?: string
   title: string
-  description: string
+  description?: string
   items: FAQAccordionItem[]
 }
 
@@ -28,25 +28,29 @@ const FAQAccordionSection = ({
     <section className="py-16 md:py-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[30px]">
         <div className="flex flex-col items-center gap-5 mb-12">
-          <div
-            className="flex items-center justify-center px-4 py-2.5 rounded-full border border-[#062E25]"
-            style={{
-              background: 'rgba(255, 255, 255, 0.2)',
-              backdropFilter: 'blur(65px)',
-            }}
-          >
-            <span className="text-[#062E25] text-base font-light tracking-[-0.02em]">
-              {eyebrow}
-            </span>
-          </div>
+          {eyebrow && (
+            <div
+              className="flex items-center justify-center px-4 py-2.5 rounded-full border border-[#062E25]"
+              style={{
+                background: 'rgba(255, 255, 255, 0.2)',
+                backdropFilter: 'blur(65px)',
+              }}
+            >
+              <span className="text-[#062E25] text-base font-light tracking-[-0.02em]">
+                {eyebrow}
+              </span>
+            </div>
+          )}
 
           <h2 className="text-[#062E25] text-3xl sm:text-4xl md:text-[45px] font-medium text-center">
             {title}
           </h2>
 
-          <p className="text-[#062E25] text-lg md:text-[22px] tracking-[-0.02em]">
-            {description}
-          </p>
+          {description && (
+            <p className="text-[#062E25] text-lg md:text-[22px] tracking-[-0.02em]">
+              {description}
+            </p>
+          )}
         </div>
 
         <div>

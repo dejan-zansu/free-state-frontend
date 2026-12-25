@@ -1,17 +1,16 @@
-import PageHero from '@/components/PageHero'
-import CarportFAQSection from '@/components/solar-system-carport/CarportFAQSection'
-import CarportHowItWorks from '@/components/solar-system-carport/CarportHowItWorks'
-import CarportOverviewSection from '@/components/solar-system-carport/CarportOverviewSection'
-import EvChargingSection from '@/components/solar-system-carport/EvChargingSection'
-import PhotovoltaicsCarportsSection from '@/components/solar-system-carport/PhotovoltaicsCarportsSection'
-import SingleDoubleCarportSection from '@/components/solar-system-carport/SingleDoubleCarportSection'
-import WhySolarCarportSection from '@/components/solar-system-carport/WhySolarCarportSection'
-import EnergySolutionsSection from '@/components/heat-pumps/cost/EnergySolutionsSection'
-import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
-import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
 import type { SiteLocale } from '@/lib/seo/site-config'
+import AdvisorSection from '@/components/page/AdvisorSection'
+import DataTable from '@/components/page/DataTable'
+import IconSection from '@/components/page/IconSection'
+import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
+import PageSection from '@/components/page/PageSection'
+import PhotoText from '@/components/page/PhotoText'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
+import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
   params,
@@ -30,26 +29,52 @@ export async function generateMetadata({
 
 const SolarSystemCarportPage = async () => {
   const t = await getTranslations('solarSystemCarport')
+  const tKit = await getTranslations('pageKit')
 
   return (
-    <div>
+    <>
       <JsonLdFaqFromNamespace namespace="solarSystemCarport" />
-      <div className="bg-[#EAEDDF]">
-        <PageHero
-          backgroundImage="/images/carport-hero-bg.png"
-          title={t('hero.title')}
-          description={t('hero.description')}
+      <LightHero title={t('hero.title')} description={t('hero.description')}>
+        <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
+          {tKit('offer')}
+        </LinkButton>
+      </LightHero>
+      <PageSection title={t('sizes.title')}>
+        <DataTable
+          headers={t.raw('sizes.headers') as string[]}
+          rows={t.raw('sizes.rows') as { label: string; cells: string[] }[]}
+          note={t('sizes.note')}
+          strongLast
         />
-      </div>
-      <CarportOverviewSection />
-      <PhotovoltaicsCarportsSection />
-      <SingleDoubleCarportSection />
-      <WhySolarCarportSection />
-      <EvChargingSection />
-      <CarportHowItWorks />
-      <CarportFAQSection />
-      <EnergySolutionsSection />
-    </div>
+      </PageSection>
+      <IconSection
+        namespace="solarSystemCarport.reasons"
+        icons={{ roof: 'house', full: 'roof', access: 'wallbox' }}
+        tone="sage"
+      />
+      <PhotoText
+        title={t('charging.title')}
+        paragraphs={t.raw('charging.paragraphs') as string[]}
+        bullets={t.raw('charging.bullets') as string[]}
+        image="/images/photography/wallbox-charging-cable-concrete-wall-1171.webp"
+        photoRight
+      >
+        <LinkButton
+          href="/charging-stations/single-family-home"
+          variant="outline-primary"
+        >
+          {t('charging.cta')}
+        </LinkButton>
+      </PhotoText>
+      <IconSection
+        namespace="solarSystemCarport.steps"
+        icons={{ check: 'place', permit: 'contract', build: 'module' }}
+        numbered
+        tone="sage"
+      />
+      <PageFaq namespace="solarSystemCarport" />
+      <AdvisorSection namespace="solarSystemCarport" />
+    </>
   )
 }
 

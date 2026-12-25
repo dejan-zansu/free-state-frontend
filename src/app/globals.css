@@ -390,3 +390,79 @@ body.calc-address-busy .pac-container {
     animation: none !important;
   }
 }
+
+@keyframes flow-line {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+.flow-line {
+  animation: flow-line 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line {
+    animation: none;
+  }
+}
+
+.range-field {
+  height: 28px;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 9999px;
+  background-color: transparent;
+  background-image: linear-gradient(
+    transparent 11px,
+    #036b53 11px,
+    #036b53 17px,
+    transparent 17px
+  );
+  background-repeat: no-repeat;
+}
+
+.range-field::-webkit-slider-runnable-track {
+  height: 28px;
+  background: linear-gradient(
+    transparent 13px,
+    rgb(6 46 37 / 30%) 13px,
+    rgb(6 46 37 / 30%) 15px,
+    transparent 15px
+  );
+}
+
+.range-field::-moz-range-track {
+  height: 2px;
+  background: rgb(6 46 37 / 30%);
+}
+
+.range-field::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #062e25;
+  border-radius: 9999px;
+  background: #fdfff5;
+  transition: background-color 0.2s;
+}
+
+.range-field::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #062e25;
+  border-radius: 9999px;
+  background: #fdfff5;
+  transition: background-color 0.2s;
+}
+
+.range-field:hover::-webkit-slider-thumb,
+.range-field:focus-visible::-webkit-slider-thumb {
+  background: #b7fe1a;
+}
+
+.range-field:hover::-moz-range-thumb,
+.range-field:focus-visible::-moz-range-thumb {
+  background: #b7fe1a;
+}
