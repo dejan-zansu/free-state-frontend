@@ -1,10 +1,8 @@
+import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
 import DataTable from '@/components/page/DataTable'
 import PageFaq from '@/components/page/PageFaq'
 import RoofFaq from '@/components/roof-renovation/RoofFaq'
-import {
-  RoofIconBadge,
-  RoofSection,
-} from '@/components/roof-renovation/RoofSection'
+import { RoofSection } from '@/components/roof-renovation/RoofSection'
 import {
   OfferCosts,
   OfferFacts,
@@ -27,22 +25,7 @@ import {
 } from '@/lib/commercial-solar-free'
 import { roofRenovationVisible } from '@/lib/roof-renovation-gate'
 import { SOLAR_MODEL_ROWS } from '@/lib/solar-models'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Landmark,
-  Leaf,
-  LineChart,
-  Mail,
-  Phone,
-  ReceiptText,
-  Sprout,
-  TrendingUp,
-  Wallet,
-  Warehouse,
-  Zap,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
@@ -58,12 +41,12 @@ const FAQ_KEYS = ['1', '2', '3', '4', '5', '6'] as const
 
 const BENEFIT_ICONS: Record<
   CommercialSegmentKey,
-  readonly [LucideIcon, LucideIcon, LucideIcon]
+  readonly [EnergyIconName, EnergyIconName, EnergyIconName]
 > = {
-  multiFamily: [Zap, ReceiptText, TrendingUp],
-  industry: [Wallet, LineChart, Leaf],
-  farm: [Warehouse, Zap, Sprout],
-  public: [Wallet, LineChart, Landmark],
+  multiFamily: ['sun', 'contract', 'apartment'],
+  industry: ['coins', 'meter', 'module'],
+  farm: ['farm', 'sun', 'coins'],
+  public: ['coins', 'meter', 'publicBuilding'],
 }
 
 interface SegmentProps {
@@ -174,25 +157,21 @@ export const CommercialBenefits = async ({
   return (
     <RoofSection tone="sand" title={t('title')} className="[&_h2]:max-w-none">
       <div className="grid gap-6 lg:grid-cols-3">
-        {BENEFIT_KEYS.map((key, index) => {
-          const Icon = icons[index]
-          return (
-            <article
-              key={key}
-              className="flex flex-col gap-4 rounded-[24px] bg-[#FDFFF5] p-6 md:p-8"
-            >
-              <RoofIconBadge>
-                <Icon />
-              </RoofIconBadge>
-              <h3 className="text-xl font-medium tracking-tight md:text-2xl">
-                {t(`items.${key}.title`)}
-              </h3>
-              <p className="text-base text-[#062E25]/80 md:text-lg">
-                {t(`items.${key}.body`)}
-              </p>
-            </article>
-          )
-        })}
+        {BENEFIT_KEYS.map((key, index) => (
+          <article
+            key={key}
+            data-icon-host
+            className="flex flex-col gap-4 rounded-[24px] bg-[#FDFFF5] p-6 md:p-8"
+          >
+            <EnergyIcon name={icons[index]} size={72} />
+            <h3 className="text-xl font-medium tracking-tight md:text-2xl">
+              {t(`items.${key}.title`)}
+            </h3>
+            <p className="text-base text-[#062E25]/80 md:text-lg">
+              {t(`items.${key}.body`)}
+            </p>
+          </article>
+        ))}
       </div>
     </RoofSection>
   )
