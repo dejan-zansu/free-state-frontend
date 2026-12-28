@@ -2,9 +2,10 @@ import { LearnMoreLink } from '@/components/ui/learn-more-link'
 import { Link } from '@/i18n/navigation'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 
 type TopicCardProps = {
-  icon: string
+  icon: ReactNode
   title: string
   description: string
   linkText: string
@@ -24,18 +25,23 @@ const TopicCard = ({
 }: TopicCardProps) => {
   return (
     <div
+      data-icon-host
       className="relative w-full sm:w-[calc(50%-5px)] lg:w-[calc(33.333%-7px)] h-[370px] rounded-[20px] overflow-hidden max-w-[400px]"
       style={{ border: '1px solid #809792' }}
     >
       <div className="relative z-10 flex items-center justify-center pt-[30px]">
-        <Image
-          src={icon}
-          alt=""
-          width={142}
-          height={142}
-          className={iconClassName}
-          unoptimized
-        />
+        {typeof icon === 'string' ? (
+          <Image
+            src={icon}
+            alt=""
+            width={142}
+            height={142}
+            className={iconClassName}
+            unoptimized
+          />
+        ) : (
+          icon
+        )}
       </div>
 
       <div

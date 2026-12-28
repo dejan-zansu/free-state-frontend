@@ -7,8 +7,10 @@ import DataTable from '@/components/page/DataTable'
 import EnergyDay from '@/components/page/EnergyDay'
 import IconSection from '@/components/page/IconSection'
 import LightHero from '@/components/page/LightHero'
+import PageFaq from '@/components/page/PageFaq'
 import PageSection from '@/components/page/PageSection'
 import PhotoText from '@/components/page/PhotoText'
+import { JsonLdFaqFromNamespace } from '@/components/seo/JsonLdFaqFromNamespace'
 import { LinkButton } from '@/components/ui/link-button'
 
 export async function generateMetadata({
@@ -34,6 +36,7 @@ const HowItWorksPage = async () => {
 
   return (
     <>
+      <JsonLdFaqFromNamespace namespace="howItWorks" />
       <LightHero title={t('hero.title')} description={t('hero.description')} />
       <PageSection title={t('day.title')} description={t('day.description')}>
         <EnergyDay />
@@ -54,8 +57,11 @@ const HowItWorksPage = async () => {
           rows={rows('size.rows')}
           note={t('size.note')}
         />
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap gap-3">
           <LinkButton href="/calculator">{tKit('calculator')}</LinkButton>
+          <LinkButton href="/cost" variant="outline-primary">
+            {t('size.cost')}
+          </LinkButton>
         </div>
       </PageSection>
       <PhotoText
@@ -87,6 +93,7 @@ const HowItWorksPage = async () => {
         tone="sage"
       />
       <AdvisorSection namespace="solarSystems" />
+      <PageFaq namespace="howItWorks" />
     </>
   )
 }

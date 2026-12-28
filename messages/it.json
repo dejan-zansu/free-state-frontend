@@ -2776,7 +2776,7 @@
       "description": "Come un frigorifero, ma al contrario. Assorbe calore dall'esterno, lo porta a una temperatura più alta e lo cede al tuo riscaldamento."
     },
     "cycle": {
-      "title": "Il ciclo in quattro passaggi",
+      "title": "Struttura e ciclo in quattro passi",
       "description": "Seleziona un passaggio.",
       "outside": "Fuori",
       "inside": "In casa",
@@ -2808,7 +2808,7 @@
         },
         "ground": {
           "title": "Sonda geotermica",
-          "body": "Il terreno mantiene una temperatura simile tutto l'anno, quindi consuma meno elettricità. La trivellazione costa di più e richiede un'autorizzazione cantonale."
+          "body": "Una pompa di calore geotermica usa il terreno, che ha una temperatura simile tutto l'anno. Per questo consuma meno elettricità. La perforazione costa di più e richiede un'autorizzazione cantonale."
         },
         "water": {
           "title": "Acqua di falda",
@@ -3292,7 +3292,7 @@
   "chargingStations": {
     "hero": {
       "title": "Stazioni di ricarica per la tua auto elettrica",
-      "description": "Ricaricare dove l'auto sta comunque, meglio con l'energia del tuo tetto. Progettiamo, installiamo e notifichiamo la stazione."
+      "description": "Soluzioni di ricarica per case, stabili e aziende, meglio se con l'energia del proprio tetto. Progettiamo, installiamo e notifichiamo la stazione."
     },
     "guide": {
       "eyebrow": "Guida",
@@ -4457,8 +4457,8 @@
   },
   "solarCalculator": {
     "hero": {
-      "title": "calcola\ngratis",
-      "description": "Scopri in 4 passaggi la resa energetica del tuo tetto, il tempo di ammortamento e gli incentivi disponibili.",
+      "title": "Calcolatore solare per il tuo tetto",
+      "description": "Inserisci il tuo indirizzo e guarda il tuo tetto con i moduli solari. Poi calcoliamo quanto risparmi all'anno.",
       "cta": "Avvia il calcolatore solare"
     },
     "howItWorks": {
@@ -4541,27 +4541,31 @@
       }
     },
     "faq": {
-      "title": "FAQ sul calcolatore solare",
+      "title": "Domande sul calcolatore solare",
       "items": {
         "howItWorks": {
           "question": "Come funziona il calcolatore solare?",
-          "answer": "Analizza posizione, orientamento del tetto, superficie e pendenza e ti fornisce una valutazione realistica della produzione elettrica, dell'autoconsumo e dell'ammortamento."
+          "answer": "Il nostro calcolatore fotovoltaico cerca il tuo edificio nel catasto solare della Confederazione e dispone i moduli sulle superfici adatte. Così vedi il potenziale solare del tuo tetto. Confronta la resa con il tuo consumo e la tariffa del tuo comune."
         },
         "isFree": {
           "question": "Il calcolatore solare è gratuito?",
-          "answer": "Sì, il nostro calcolatore solare è completamente gratuito. Vedi il risultato senza lasciare i tuoi dati di contatto. Per l'offerta indicativa non vincolante inserisci poi nome, email e numero di telefono."
+          "answer": "Sì. Vedi potenza, energia e risparmio all'anno senza dare i tuoi dati di contatto. Per prezzo, ammortamento e PDF ci servono nome, e-mail e numero di telefono."
         },
         "howQuickly": {
-          "question": "Quanto rapidamente riceverò un preventivo?",
-          "answer": "Riceverai la tua offerta indicativa personalizzata entro pochi minuti dal completamento del processo in 4 passaggi del calcolatore solare."
+          "question": "Quando ricevo un'offerta?",
+          "answer": "Il risultato si apre subito dopo l'ultimo passo. L'offerta vincolante la prepariamo dopo un sopralluogo."
         },
         "funding": {
-          "question": "Quali opzioni di finanziamento vengono considerate?",
-          "answer": "Il nostro calcolatore tiene conto di tutti gli incentivi federali e cantonali rilevanti, compresa la rimunerazione unica per gli impianti solari e altri programmi di finanziamento cantonali."
+          "question": "Quali incentivi sono inclusi?",
+          "answer": "La rimunerazione unica della Confederazione. La deduzione fiscale e i contributi di cantone o comune non sono inclusi, perché cambiano da un luogo all'altro."
         },
         "roofSuitable": {
           "question": "Il mio tetto è adatto?",
-          "answer": "La maggior parte dei tetti in Svizzera è adatta per gli impianti solari. Il nostro calcolatore analizza il tuo specifico orientamento, pendenza e superficie del tetto per determinare la configurazione ottimale per il tuo edificio."
+          "answer": "Il catasto solare valuta ogni falda da scarsa a eccellente. Il calcolatore segna per te le superfici dal livello buono in su. Spesso ci sono anche i tetti a est e a ovest."
+        },
+        "newBuilding": {
+          "question": "La mia casa è nuova. Il calcolatore la trova?",
+          "answer": "Se la tua casa manca nei dati dei tetti, stimiamo la superficie dal registro federale degli edifici. La superficie esatta la controlliamo durante il sopralluogo."
         }
       }
     },
@@ -4672,6 +4676,78 @@
         "description": "",
         "items": []
       }
+    },
+    "steps": {
+      "title": "Quattro passi fino al risultato",
+      "description": "Ci vogliono circa due minuti.",
+      "items": {
+        "address": {
+          "title": "Indirizzo",
+          "body": "Bastano via, numero e località. Cerchiamo il tuo edificio nei dati federali dei tetti."
+        },
+        "roof": {
+          "title": "Falde del tetto",
+          "body": "Le superfici adatte sono già segnate. Puoi aggiungerne o toglierne."
+        },
+        "usage": {
+          "title": "Consumo",
+          "body": "Ci dici se ci sono una pompa di calore, un'auto elettrica o un boiler. Puoi anche inserire tu il consumo annuo."
+        },
+        "result": {
+          "title": "Risultato",
+          "body": "Vedi subito potenza, energia e risparmio all'anno. Con i tuoi dati di contatto ottieni anche prezzo, ammortamento e PDF."
+        }
+      }
+    },
+    "sources": {
+      "title": "I dati dietro il risultato",
+      "headers": [
+        "Dato",
+        "Fonte",
+        "Che cosa ne calcoliamo"
+      ],
+      "rows": [
+        {
+          "label": "Superficie, inclinazione, orientamento",
+          "cells": [
+            "Tettosolare.ch, Ufficio federale dell'energia",
+            "Numero di moduli ed energia all'anno"
+          ]
+        },
+        {
+          "label": "Prezzo dell'elettricità",
+          "cells": [
+            "Tariffa del tuo comune, ElCom",
+            "Valore dell'energia che consumi tu"
+          ]
+        },
+        {
+          "label": "Consumo",
+          "cells": [
+            "I tuoi dati o una stima",
+            "Dimensione adatta dell'impianto e autoconsumo"
+          ]
+        },
+        {
+          "label": "Incentivo",
+          "cells": [
+            "Rimunerazione unica della Confederazione, Pronovo",
+            "Prezzo dopo l'incentivo"
+          ]
+        },
+        {
+          "label": "Prezzo",
+          "cells": [
+            "I nostri pacchetti attuali",
+            "Costi e ammortamento"
+          ]
+        }
+      ],
+      "note": "Nessun calcolatore vede ombre, stato delle tegole o spazio per gli apparecchi. Lo controlliamo sul posto prima di darti un'offerta vincolante."
+    },
+    "advisor": {
+      "title": "Domande sul tuo risultato?",
+      "description": "Peter Aragai guarda i numeri con te e ti dice che cosa resta da controllare sul tuo tetto."
     }
   },
   "energyStorage": {
@@ -5201,6 +5277,10 @@
           {
             "question": "Posso dedurre i costi dalle imposte?",
             "answer": "La sostituzione di un riscaldamento esistente vale come spese di manutenzione dell'immobile ed è deducibile in quasi tutti i cantoni, se necessario ripartita su più anni. In una costruzione nuova di regola la deduzione non vale. Per le abitazioni occupate dal proprietario questa deduzione viene meno dal 1° gennaio 2029."
+          },
+          {
+            "question": "Quanto costa in media una pompa di calore geotermica?",
+            "answer": "Installare una pompa di calore geotermica costa da CHF 55'000 a 80'000, perforazione inclusa. Gli incentivi cantonali non sono ancora dedotti."
           }
         ]
       }
@@ -11770,7 +11850,8 @@
     "advisor": {
       "title": "Cosa vale al tuo indirizzo?",
       "description": "Peter controlla per te cosa aggiungono Cantone, Comune e gestore di rete, e in quale ordine presentare le domande."
-    }
+    },
+    "metaTitle": "Incentivi per il fotovoltaico in Svizzera 2026"
   },
   "claimCalculation": {
     "verifying": "Apertura del tuo calcolo",
@@ -13643,7 +13724,7 @@
   "howItWorks": {
     "hero": {
       "title": "Come funziona un impianto solare",
-      "description": "Dalla luce sul tetto alla corrente nella presa, e quanto dovrebbe essere grande il tuo impianto."
+      "description": "Il fotovoltaico trasforma la luce del sole in corrente per le tue prese. Qui vedi come funziona e quanto dovrebbe essere grande il tuo impianto."
     },
     "day": {
       "title": "Una giornata con la tua energia",
@@ -13713,7 +13794,8 @@
           ]
         }
       ],
-      "note": "La tabella mostra la taglia minima sensata. Ponteggio, progettazione e allacciamento servono comunque, quindi di solito conviene usare tutto il tetto."
+      "note": "La tabella mostra la taglia minima sensata. Ponteggio, progettazione e allacciamento servono comunque, quindi di solito conviene usare tutto il tetto.",
+      "cost": "Quanto costa un impianto solare"
     },
     "mounting": {
       "title": "Sul tetto o integrato?",
@@ -13773,6 +13855,31 @@
         "start": {
           "title": "Messa in servizio",
           "body": "Un organo di controllo indipendente collauda l'impianto. Poi produci la tua energia."
+        }
+      }
+    },
+    "faq": {
+      "title": "Domande frequenti sul fotovoltaico",
+      "items": {
+        "difference": {
+          "question": "Qual è la differenza tra fotovoltaico e solare termico?",
+          "answer": "Un impianto fotovoltaico, in breve impianto FV, produce elettricità. Il solare termico produce acqua calda. Chi oggi parla di impianto solare intende di solito il fotovoltaico."
+        },
+        "yield": {
+          "question": "Quanta energia solare produce un impianto fotovoltaico in Svizzera?",
+          "answer": "Sull'Altopiano circa 900 a 1'100 kWh per kilowatt di picco all'anno. Un impianto da 10 kWp fornisce quindi circa 10'000 kWh. Una famiglia senza auto elettrica ne consuma circa 4'500."
+        },
+        "cost": {
+          "question": "Quanto costa un impianto solare per una casa unifamiliare?",
+          "answer": "Chiavi in mano con accumulatore CHF 2'300 a 2'800 per kWp, IVA esclusa. Con SolarFree non investi nulla e paghi solo l'energia solare che consumi."
+        },
+        "winter": {
+          "question": "Posso produrre la mia energia anche in inverno?",
+          "answer": "Sì. Le celle solari lavorano anche con il cielo coperto, ma in inverno molto meno che in estate. Il resto lo fornisce la rete, il tuo allacciamento rimane."
+        },
+        "apartment": {
+          "question": "Funziona anche in una casa plurifamiliare?",
+          "answer": "Sì. In un raggruppamento ai fini del consumo proprio (RCP) tutti gli appartamenti usano l'energia del tetto comune, anche gli inquilini."
         }
       }
     }
@@ -14168,7 +14275,7 @@
   "chargingStationsSingleFamilyHome": {
     "hero": {
       "title": "Stazione di ricarica per casa unifamiliare",
-      "description": "Colleghi la sera, riparti carico la mattina. Con un impianto solare l'auto si carica di giorno con la tua energia."
+      "description": "Con una stazione di ricarica a casa colleghi la sera e parti la mattina con la batteria piena. Con un impianto solare l'auto si ricarica di giorno con la tua energia."
     },
     "speed": {
       "title": "Presa, 11 o 22 kW?",
@@ -14225,7 +14332,7 @@
           "body": "La stazione va notificata al gestore di rete. Ci pensiamo noi."
         },
         "install": {
-          "title": "Montare e configurare",
+          "title": "Installare e configurare",
           "body": "I nostri elettricisti la collegano, impostano la ricarica solare e ti mostrano l'app."
         }
       }
@@ -14251,7 +14358,7 @@
   "chargingStationsApartmentBuilding": {
     "hero": {
       "title": "Stazioni di ricarica nella casa plurifamiliare",
-      "description": "Predisporre bene una volta, poi aggiungere una wallbox alla volta quando qualcuno compra un'auto elettrica."
+      "description": "Soluzioni di ricarica per case plurifamiliari e amministrazioni. Predisponi bene una volta, poi nel tuo immobile si aggiunge una wallbox dopo l'altra, ogni volta che qualcuno compra un'auto elettrica."
     },
     "parts": {
       "title": "Tre cose giuste fin dall'inizio",
@@ -14442,7 +14549,7 @@
           ]
         }
       ],
-      "note": "Stato dicembre 2026, selezione secondo i costruttori. Conta che auto e stazione siano approvate insieme. Lo verifichiamo prima che tu ordini qualcosa."
+      "note": "Stato dicembre 2026, selezione secondo i costruttori. Conta che auto e stazione siano approvate insieme. Lo verifichiamo prima che tu ordini qualcosa. La norma ISO 15118-20 regola la comunicazione tra auto e stazione."
     },
     "funding": {
       "title": "I cantoni contribuiscono",
@@ -15383,6 +15490,175 @@
     "advisor": {
       "title": "La tua flotta è adatta?",
       "description": "Bastano l'elenco dei veicoli e la curva di carico dell'ultimo anno. Ivan Miric calcola quanto possono contribuire le auto."
+    }
+  },
+  "roofFinder": {
+    "label": "Indirizzo dell'edificio",
+    "placeholder": "Via, numero, località",
+    "submit": "Mostra il tetto",
+    "note": "Gratis e senza registrazione. I dati del tetto provengono dall'Ufficio federale dell'energia.",
+    "searching": "Cerchiamo il tetto a questo indirizzo.",
+    "credit": "Foto aerea: swisstopo",
+    "moduleFit": "Su questo tetto trovano posto",
+    "modules": "circa {count} moduli",
+    "kwh": "circa {value} kWh",
+    "facts": {
+      "area": "Superficie adatta",
+      "yield": "Energia all'anno"
+    },
+    "next": {
+      "home": "Calcola il risparmio",
+      "business": "Continua il calcolo"
+    },
+    "toMap": "Scegli l'edificio sulla mappa",
+    "messages": {
+      "noAddress": "Non troviamo questo indirizzo. Controlla via, numero e località.",
+      "noRoof": "Il catasto solare non ha un tetto a questo indirizzo. Sulla mappa puoi scegliere tu l'edificio.",
+      "error": "I dati del tetto non sono disponibili in questo momento. Riprova o apri la mappa."
+    }
+  },
+  "businessPage": {
+    "hero": {
+      "title": "Energia solare per la tua azienda",
+      "description": "Inserisci l'indirizzo del tuo edificio e guarda quanti moduli stanno sul tetto. Con SolarFree non investi nulla e paghi l'energia solare circa il 30 % in meno di quella di rete."
+    },
+    "buildings": {
+      "title": "Che edificio hai?",
+      "items": {
+        "industry": {
+          "title": "Artigianato e industria",
+          "body": "Capannoni e uffici che consumano di giorno."
+        },
+        "farm": {
+          "title": "Agricoltura",
+          "body": "Fienili e stalle con tetti grandi."
+        },
+        "multiFamily": {
+          "title": "Casa plurifamiliare",
+          "body": "Energia solare per tutti gli appartamenti, conteggio incluso."
+        },
+        "public": {
+          "title": "Edifici pubblici",
+          "body": "Scuole, ospedali ed edifici comunali."
+        }
+      }
+    },
+    "models": {
+      "title": "Tre strade per il tuo impianto",
+      "description": "La differenza sta in chi paga e di chi è l'impianto.",
+      "headers": [
+        "Modello",
+        "Investi",
+        "Il tuo vantaggio",
+        "Adatto a"
+      ],
+      "rows": [
+        {
+          "label": "SolarFree",
+          "cells": [
+            "CHF 0",
+            "Energia solare circa il 30 % sotto la tariffa di rete",
+            "Aziende che consumano di giorno"
+          ]
+        },
+        {
+          "label": "Affitto del tetto",
+          "cells": [
+            "CHF 0",
+            "Un pagamento annuale per il tetto",
+            "Capannoni con grande tetto e poco consumo"
+          ]
+        },
+        {
+          "label": "Acquisto",
+          "cells": [
+            "Il prezzo dell'impianto",
+            "Tutta la resa e l'incentivo",
+            "Aziende che vogliono investire capitale"
+          ]
+        }
+      ],
+      "compare": "Vedi tutte le differenze",
+      "free": "SolarFree per aziende"
+    },
+    "steps": {
+      "title": "Dal tetto alla tua energia",
+      "items": {
+        "check": {
+          "title": "Controllo del tetto",
+          "body": "Inserisci l'indirizzo o chiami. Verifichiamo superficie, statica e consumo."
+        },
+        "offer": {
+          "title": "Offerta",
+          "body": "Vedi dimensione, resa e costi, su richiesta per tutte e tre le strade una accanto all'altra."
+        },
+        "build": {
+          "title": "Costruzione",
+          "body": "Forniamo, montiamo e colleghiamo. La tua attività prosegue."
+        },
+        "run": {
+          "title": "Esercizio",
+          "body": "Con SolarFree ci occupiamo noi di manutenzione e assicurazione. Per gli impianti acquistati offriamo pacchetti di servizio."
+        }
+      }
+    },
+    "more": {
+      "title": "Che cosa costruiamo ancora per le aziende",
+      "items": {
+        "charging": {
+          "title": "Stazioni di ricarica",
+          "body": "Per personale, flotta e clienti."
+        },
+        "battery": {
+          "title": "Accumulatori",
+          "body": "Ridurre i picchi e superare le interruzioni."
+        },
+        "carport": {
+          "title": "Carport solare",
+          "body": "Il parcheggio aziendale come centrale, con calcolatore."
+        },
+        "heatPump": {
+          "title": "Pompe di calore",
+          "body": "Riscaldare con l'energia del proprio tetto."
+        },
+        "roof": {
+          "title": "Risanamento del tetto",
+          "body": "Tetto e impianto solare in un solo incarico, con le nostre squadre."
+        },
+        "service": {
+          "title": "Servizio e manutenzione",
+          "body": "Anche per impianti costruiti da un altro installatore."
+        }
+      }
+    },
+    "faq": {
+      "title": "Domande frequenti delle aziende",
+      "items": {
+        "size": {
+          "question": "Quanto deve essere grande il tetto?",
+          "answer": "Per SolarFree di solito vanno bene tetti da 200 m². Ci sta un impianto fotovoltaico di circa 40 kWp. Puoi anche acquistare un impianto più piccolo."
+        },
+        "tenant": {
+          "question": "Siamo in affitto nel capannone. È possibile lo stesso?",
+          "answer": "Sì, se il proprietario è d'accordo. Indicaci il proprietario o l'amministrazione e chiariamo la cosa direttamente con loro."
+        },
+        "weekend": {
+          "question": "Che cosa succede all'energia quando l'azienda è chiusa?",
+          "answer": "Va in rete e viene rimunerata. Con un accumulatore o con stazioni di ricarica per la flotta ne usi di più tu."
+        },
+        "subsidy": {
+          "question": "Quale incentivo c'è per l'acquisto?",
+          "answer": "Fino a 30 kW la Confederazione paga CHF 360 per kW, e CHF 300 per ogni kW in più fino a 100 kW. Gli impianti più grandi ricevono la grande rimunerazione unica (GREIV), definita per progetto."
+        },
+        "operations": {
+          "question": "L'attività prosegue durante il montaggio?",
+          "answer": "Sì. Lavoriamo sul tetto. La data per il collegamento al quadro principale la concordiamo con te."
+        }
+      }
+    },
+    "advisor": {
+      "title": "Che cosa rende il tetto della tua azienda?",
+      "description": "Ivan Miric guarda tetto e consumo con te e ti dice quale strada va bene per la tua azienda."
     }
   }
 }

@@ -2776,7 +2776,7 @@
       "description": "Comme un réfrigérateur, mais à l'envers. Elle capte la chaleur à l'extérieur, l'élève à une température plus haute et la transmet à votre chauffage."
     },
     "cycle": {
-      "title": "Le circuit en quatre étapes",
+      "title": "Structure et cycle en quatre étapes",
       "description": "Choisissez une étape.",
       "outside": "Dehors",
       "inside": "Dans la maison",
@@ -2808,7 +2808,7 @@
         },
         "ground": {
           "title": "Sonde géothermique",
-          "body": "Le sol garde une température semblable toute l'année, elle consomme donc le moins d'électricité. Le forage coûte plus cher et exige une autorisation cantonale."
+          "body": "Une pompe à chaleur géothermique utilise le sol, dont la température varie peu dans l'année. C'est pourquoi elle consomme le moins de courant. Le forage coûte plus cher et exige une autorisation cantonale."
         },
         "water": {
           "title": "Nappe phréatique",
@@ -3292,7 +3292,7 @@
   "chargingStations": {
     "hero": {
       "title": "Bornes de recharge pour votre voiture électrique",
-      "description": "Recharger là où la voiture est garée, de préférence avec le courant de votre toit. Nous planifions, installons et annonçons la borne."
+      "description": "Des solutions de recharge pour maisons, immeubles et entreprises, de préférence avec le courant de votre toit. Nous planifions, installons et annonçons la borne."
     },
     "guide": {
       "eyebrow": "Guide",
@@ -4457,8 +4457,8 @@
   },
   "solarCalculator": {
     "hero": {
-      "title": "calculez\ngratuitement",
-      "description": "Découvrez en 4 étapes la production énergétique de votre toit, le temps de retour et les subventions disponibles.",
+      "title": "Calculateur solaire pour votre toit",
+      "description": "Saisissez votre adresse et voyez votre toit avec des modules solaires. Nous calculons ensuite ce que vous économisez par an.",
       "cta": "Démarrer le calculateur solaire"
     },
     "howItWorks": {
@@ -4541,27 +4541,31 @@
       }
     },
     "faq": {
-      "title": "FAQ sur le calculateur solaire",
+      "title": "Questions sur le calculateur solaire",
       "items": {
         "howItWorks": {
           "question": "Comment fonctionne le calculateur solaire ?",
-          "answer": "Il analyse l'emplacement, l'orientation, la surface et la pente du toit, et fournit une évaluation réaliste de la production d'électricité, de l'autoconsommation et de l'amortissement."
+          "answer": "Notre calculateur photovoltaïque cherche votre bâtiment dans le cadastre solaire de la Confédération et pose des modules sur les surfaces adaptées. Vous voyez ainsi le potentiel solaire de votre toit. Il compare le rendement avec votre consommation et le tarif de votre commune."
         },
         "isFree": {
           "question": "Le calculateur solaire est-il gratuit ?",
-          "answer": "Oui, notre calculateur est entièrement gratuit. Vous voyez votre résultat sans laisser vos coordonnées. Pour l'offre indicative non contraignante, vous indiquez ensuite votre nom, votre e-mail et votre numéro de téléphone."
+          "answer": "Oui. Vous voyez la puissance, le courant et l'économie par an sans donner vos coordonnées. Pour le prix, l'amortissement et le PDF, il nous faut votre nom, votre e-mail et votre numéro de téléphone."
         },
         "howQuickly": {
-          "question": "Sous combien de temps vais-je recevoir un devis ?",
-          "answer": "Vous recevrez votre offre indicative personnalisée en quelques minutes après avoir complété les 4 étapes du calculateur."
+          "question": "Quand est-ce que je reçois une offre ?",
+          "answer": "Le résultat s'ouvre juste après la dernière étape. Nous établissons l'offre ferme après une visite."
         },
         "funding": {
-          "question": "Quelles options de financement sont prises en compte ?",
-          "answer": "Notre calculateur prend en compte toutes les subventions fédérales et cantonales pertinentes, y compris la rétribution unique pour les installations solaires et les programmes cantonaux additionnels."
+          "question": "Quelles subventions sont comprises ?",
+          "answer": "La rétribution unique de la Confédération. La déduction fiscale et les contributions du canton ou de la commune ne sont pas comprises, car elles varient d'un lieu à l'autre."
         },
         "roofSuitable": {
-          "question": "Mon toit est-il adapté ?",
-          "answer": "La plupart des toits en Suisse conviennent aux installations solaires. Notre calculateur analyse l'orientation, la pente et la surface de votre toit pour déterminer la configuration optimale."
+          "question": "Mon toit convient-il ?",
+          "answer": "Le cadastre solaire évalue chaque pan de toit de faible à excellent. Le calculateur marque pour vous les surfaces à partir du niveau bon. Les toits à l'est et à l'ouest en font souvent partie."
+        },
+        "newBuilding": {
+          "question": "Ma maison est neuve. Le calculateur la trouve-t-il ?",
+          "answer": "Si votre maison manque dans les données des toits, nous estimons la surface à partir du registre fédéral des bâtiments. Nous vérifions la surface exacte lors de la visite."
         }
       }
     },
@@ -4672,6 +4676,78 @@
         "description": "",
         "items": []
       }
+    },
+    "steps": {
+      "title": "Quatre étapes jusqu'au résultat",
+      "description": "Cela prend environ deux minutes.",
+      "items": {
+        "address": {
+          "title": "Adresse",
+          "body": "La rue, le numéro et la localité suffisent. Nous cherchons votre bâtiment dans les données fédérales des toits."
+        },
+        "roof": {
+          "title": "Pans de toit",
+          "body": "Les surfaces adaptées sont déjà marquées. Vous en ajoutez ou en retirez."
+        },
+        "usage": {
+          "title": "Consommation",
+          "body": "Vous indiquez si une pompe à chaleur, une voiture électrique ou un boiler en font partie. Vous pouvez aussi saisir votre consommation annuelle."
+        },
+        "result": {
+          "title": "Résultat",
+          "body": "Vous voyez tout de suite la puissance, le courant et l'économie par an. Avec vos coordonnées, vous obtenez aussi le prix, l'amortissement et le PDF."
+        }
+      }
+    },
+    "sources": {
+      "title": "Les données derrière le résultat",
+      "headers": [
+        "Donnée",
+        "Source",
+        "Ce que nous en calculons"
+      ],
+      "rows": [
+        {
+          "label": "Surface, inclinaison, orientation",
+          "cells": [
+            "Toitsolaire.ch, Office fédéral de l'énergie",
+            "Nombre de modules et courant par an"
+          ]
+        },
+        {
+          "label": "Prix de l'électricité",
+          "cells": [
+            "Tarif de votre commune, ElCom",
+            "Valeur du courant que vous consommez vous-même"
+          ]
+        },
+        {
+          "label": "Consommation",
+          "cells": [
+            "Vos indications ou une estimation",
+            "Taille adaptée de l'installation et autoconsommation"
+          ]
+        },
+        {
+          "label": "Subvention",
+          "cells": [
+            "Rétribution unique de la Confédération, Pronovo",
+            "Prix après déduction de la subvention"
+          ]
+        },
+        {
+          "label": "Prix",
+          "cells": [
+            "Nos forfaits actuels",
+            "Coûts et amortissement"
+          ]
+        }
+      ],
+      "note": "Aucun calculateur ne voit l'ombre, l'état des tuiles ou la place pour les appareils. Nous le vérifions sur place avant de vous remettre une offre ferme."
+    },
+    "advisor": {
+      "title": "Des questions sur votre résultat ?",
+      "description": "Peter Aragai passe les chiffres en revue avec vous et vous dit ce qu'il reste à vérifier sur votre toit."
     }
   },
   "energyStorage": {
@@ -5201,6 +5277,10 @@
           {
             "question": "Puis-je déduire les coûts des impôts ?",
             "answer": "Le remplacement d'un chauffage existant est considéré comme des frais d'entretien de l'immeuble et est déductible dans presque tous les cantons, au besoin réparti sur plusieurs années. Pour une construction neuve, la déduction ne s'applique en règle générale pas. Pour les logements occupés par leur propriétaire, cette déduction disparaît dès le 1er janvier 2029."
+          },
+          {
+            "question": "Combien coûte en moyenne une pompe à chaleur géothermique ?",
+            "answer": "Installer une pompe à chaleur géothermique coûte CHF 55'000 à 80'000, forage compris. Les subventions cantonales ne sont pas encore déduites."
           }
         ]
       }
@@ -11770,7 +11850,8 @@
     "advisor": {
       "title": "Qu'est-ce qui s'applique à votre adresse ?",
       "description": "Peter vérifie pour vous ce que le canton, la commune et le gestionnaire de réseau ajoutent, et dans quel ordre déposer les demandes."
-    }
+    },
+    "metaTitle": "Subventions photovoltaïques en Suisse 2026"
   },
   "claimCalculation": {
     "verifying": "Ouverture de votre calcul",
@@ -13643,7 +13724,7 @@
   "howItWorks": {
     "hero": {
       "title": "Comment fonctionne une installation solaire",
-      "description": "Du soleil sur le toit au courant dans votre prise, et la taille idéale de votre installation."
+      "description": "Le photovoltaïque transforme la lumière du soleil en courant pour vos prises. Voyez comment cela fonctionne et quelle taille votre installation devrait avoir."
     },
     "day": {
       "title": "Une journée avec votre propre courant",
@@ -13713,7 +13794,8 @@
           ]
         }
       ],
-      "note": "Le tableau montre la plus petite taille judicieuse. Échafaudage, planification et raccordement sont nécessaires dans tous les cas, il vaut donc souvent la peine d'utiliser tout le toit."
+      "note": "Le tableau montre la plus petite taille judicieuse. Échafaudage, planification et raccordement sont nécessaires dans tous les cas, il vaut donc souvent la peine d'utiliser tout le toit.",
+      "cost": "Ce que coûte une installation solaire"
     },
     "mounting": {
       "title": "Sur le toit ou intégré ?",
@@ -13773,6 +13855,31 @@
         "start": {
           "title": "Mise en service",
           "body": "Un organe de contrôle indépendant réceptionne l'installation. Ensuite, vous produisez votre courant."
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes sur le photovoltaïque",
+      "items": {
+        "difference": {
+          "question": "Quelle est la différence entre le photovoltaïque et le solaire thermique ?",
+          "answer": "Une installation photovoltaïque, ou installation PV, produit de l'électricité. Le solaire thermique produit de l'eau chaude. Aujourd'hui, une installation solaire est le plus souvent photovoltaïque."
+        },
+        "yield": {
+          "question": "Combien de courant solaire une installation photovoltaïque produit-elle en Suisse ?",
+          "answer": "Sur le Plateau, env. 900 à 1'100 kWh par kilowatt-crête et par an. Une installation de 10 kWp fournit donc env. 10'000 kWh. Une famille sans voiture électrique a besoin d'env. 4'500 kWh."
+        },
+        "cost": {
+          "question": "Combien coûte une installation solaire pour une maison individuelle ?",
+          "answer": "Clé en main avec batterie, CHF 2'300 à 2'800 par kWp, hors TVA. Avec SolarFree, vous n'investissez rien et ne payez que le courant solaire que vous consommez."
+        },
+        "winter": {
+          "question": "Puis-je aussi produire mon propre courant en hiver ?",
+          "answer": "Oui. Les cellules solaires fonctionnent aussi par ciel couvert, mais bien moins en hiver qu'en été. Le réseau fournit le reste, votre raccordement est maintenu."
+        },
+        "apartment": {
+          "question": "Est-ce possible aussi dans un immeuble ?",
+          "answer": "Oui. Dans un regroupement pour la consommation propre (RCP), tous les logements utilisent le courant du toit commun, locataires compris."
         }
       }
     }
@@ -14168,7 +14275,7 @@
   "chargingStationsSingleFamilyHome": {
     "hero": {
       "title": "Borne pour maison individuelle",
-      "description": "Brancher le soir, partir plein le matin. Avec une installation solaire, la voiture se charge en journée avec votre courant."
+      "description": "Avec une borne de recharge à domicile, vous branchez le soir et partez le matin avec une batterie pleine. Avec une installation solaire, la voiture se charge en journée avec votre propre courant."
     },
     "speed": {
       "title": "Prise, 11 ou 22 kW ?",
@@ -14225,7 +14332,7 @@
           "body": "La borne doit être annoncée au gestionnaire de réseau. Nous le faisons."
         },
         "install": {
-          "title": "Monter et configurer",
+          "title": "Installer et configurer",
           "body": "Nos électriciens la raccordent, règlent la charge solaire et vous montrent l'app."
         }
       }
@@ -14251,7 +14358,7 @@
   "chargingStationsApartmentBuilding": {
     "hero": {
       "title": "Bornes de recharge en immeuble",
-      "description": "Équiper une fois correctement, puis ajouter une wallbox après l'autre, dès que quelqu'un achète une voiture électrique."
+      "description": "Des solutions de recharge pour immeubles et gérances. Équipez une fois correctement, puis ajoutez borne après borne dans votre immeuble dès que quelqu'un achète une voiture électrique."
     },
     "parts": {
       "title": "Trois points à régler dès le départ",
@@ -14442,7 +14549,7 @@
           ]
         }
       ],
-      "note": "État décembre 2026, sélection selon les constructeurs. L'essentiel est que voiture et borne soient agréées ensemble. Nous le vérifions avant toute commande."
+      "note": "État décembre 2026, sélection selon les constructeurs. L'essentiel est que voiture et borne soient agréées ensemble. Nous le vérifions avant toute commande. La norme ISO 15118-20 règle la communication entre la voiture et la borne."
     },
     "funding": {
       "title": "Des cantons participent",
@@ -15383,6 +15490,175 @@
     "advisor": {
       "title": "Votre flotte convient-elle ?",
       "description": "Une liste des véhicules et la courbe de charge de l'an dernier suffisent. Ivan Miric calcule ce que les voitures peuvent apporter."
+    }
+  },
+  "roofFinder": {
+    "label": "Adresse du bâtiment",
+    "placeholder": "Rue, numéro, localité",
+    "submit": "Voir le toit",
+    "note": "Gratuit et sans inscription. Les données du toit proviennent de l'Office fédéral de l'énergie.",
+    "searching": "Nous cherchons le toit à cette adresse.",
+    "credit": "Photo aérienne : swisstopo",
+    "moduleFit": "Ce toit peut accueillir",
+    "modules": "env. {count} modules",
+    "kwh": "env. {value} kWh",
+    "facts": {
+      "area": "Surface adaptée",
+      "yield": "Courant par an"
+    },
+    "next": {
+      "home": "Calculer l'économie",
+      "business": "Continuer le calcul"
+    },
+    "toMap": "Choisir le bâtiment sur la carte",
+    "messages": {
+      "noAddress": "Nous ne trouvons pas cette adresse. Vérifiez la rue, le numéro et la localité.",
+      "noRoof": "Le cadastre solaire n'a pas de toit à cette adresse. Vous pouvez choisir le bâtiment vous-même sur la carte.",
+      "error": "Les données du toit ne sont pas disponibles pour l'instant. Réessayez ou ouvrez la carte."
+    }
+  },
+  "businessPage": {
+    "hero": {
+      "title": "Du courant solaire pour votre entreprise",
+      "description": "Saisissez l'adresse de votre bâtiment et voyez combien de modules tiennent sur le toit. Avec SolarFree, vous n'investissez rien et payez le courant solaire env. 30 % moins cher que le courant du réseau."
+    },
+    "buildings": {
+      "title": "Quel bâtiment avez-vous ?",
+      "items": {
+        "industry": {
+          "title": "Artisanat et industrie",
+          "body": "Halles et bureaux qui consomment en journée."
+        },
+        "farm": {
+          "title": "Agriculture",
+          "body": "Granges et étables avec de grands toits."
+        },
+        "multiFamily": {
+          "title": "Immeuble locatif",
+          "body": "Du courant solaire pour tous les logements, décompte compris."
+        },
+        "public": {
+          "title": "Bâtiments publics",
+          "body": "Écoles, hôpitaux et bâtiments communaux."
+        }
+      }
+    },
+    "models": {
+      "title": "Trois voies vers votre installation",
+      "description": "La différence : qui paie et à qui appartient l'installation.",
+      "headers": [
+        "Modèle",
+        "Vous investissez",
+        "Votre avantage",
+        "Convient à"
+      ],
+      "rows": [
+        {
+          "label": "SolarFree",
+          "cells": [
+            "CHF 0",
+            "Courant solaire env. 30 % sous le tarif du réseau",
+            "Entreprises qui consomment en journée"
+          ]
+        },
+        {
+          "label": "Location du toit",
+          "cells": [
+            "CHF 0",
+            "Un paiement annuel pour le toit",
+            "Halles à grand toit et faible consommation"
+          ]
+        },
+        {
+          "label": "Achat",
+          "cells": [
+            "Le prix de l'installation",
+            "Tout le rendement et la subvention",
+            "Entreprises qui veulent investir"
+          ]
+        }
+      ],
+      "compare": "Voir toutes les différences",
+      "free": "SolarFree pour entreprises"
+    },
+    "steps": {
+      "title": "Du toit à votre propre courant",
+      "items": {
+        "check": {
+          "title": "Vérifier le toit",
+          "body": "Vous saisissez l'adresse ou vous appelez. Nous vérifions surface, statique et consommation."
+        },
+        "offer": {
+          "title": "Offre",
+          "body": "Vous voyez la taille, le rendement et les coûts, sur demande pour les trois voies côte à côte."
+        },
+        "build": {
+          "title": "Construction",
+          "body": "Nous fournissons, montons et raccordons. Votre activité continue."
+        },
+        "run": {
+          "title": "Exploitation",
+          "body": "Avec SolarFree, l'entretien et l'assurance sont à notre charge. Pour une installation achetée, nous proposons des forfaits de service."
+        }
+      }
+    },
+    "more": {
+      "title": "Ce que nous construisons aussi pour les entreprises",
+      "items": {
+        "charging": {
+          "title": "Bornes de recharge",
+          "body": "Pour le personnel, la flotte et la clientèle."
+        },
+        "battery": {
+          "title": "Batteries",
+          "body": "Réduire les pointes et passer les pannes."
+        },
+        "carport": {
+          "title": "Carport solaire",
+          "body": "Le parking d'entreprise comme centrale, avec calculateur."
+        },
+        "heatPump": {
+          "title": "Pompes à chaleur",
+          "body": "Chauffer avec le courant de votre propre toit."
+        },
+        "roof": {
+          "title": "Rénovation de toit",
+          "body": "Toit et installation solaire en un seul mandat, avec nos propres équipes."
+        },
+        "service": {
+          "title": "Service et entretien",
+          "body": "Aussi pour les installations construites par un autre installateur."
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes des entreprises",
+      "items": {
+        "size": {
+          "question": "Quelle taille le toit doit-il avoir ?",
+          "answer": "Pour SolarFree, les toits dès 200 m² conviennent en général. Ils peuvent accueillir une installation photovoltaïque d'env. 40 kWp. Vous pouvez aussi acheter une installation plus petite."
+        },
+        "tenant": {
+          "question": "Nous louons la halle. Est-ce possible quand même ?",
+          "answer": "Oui, si le propriétaire est d'accord. Indiquez-nous le propriétaire ou la gérance, et nous réglons cela directement avec eux."
+        },
+        "weekend": {
+          "question": "Que devient le courant quand l'entreprise est fermée ?",
+          "answer": "Il part dans le réseau et il est rétribué. Avec une batterie ou des bornes pour la flotte, vous en utilisez davantage vous-même."
+        },
+        "subsidy": {
+          "question": "Quelle subvention existe à l'achat ?",
+          "answer": "Jusqu'à 30 kW, la Confédération verse CHF 360 par kW, puis CHF 300 pour chaque kW supplémentaire jusqu'à 100 kW. Les installations plus grandes reçoivent la grande rétribution unique (GREIV), fixée par projet."
+        },
+        "operations": {
+          "question": "L'activité continue-t-elle pendant le montage ?",
+          "answer": "Oui. Nous travaillons sur le toit. Nous fixons avec vous la date du raccordement au tableau principal."
+        }
+      }
+    },
+    "advisor": {
+      "title": "Que peut apporter le toit de votre entreprise ?",
+      "description": "Ivan Miric regarde le toit et la consommation avec vous et vous dit quelle voie convient à votre entreprise."
     }
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Building2, Hammer, SunMedium } from 'lucide-react'
+import EnergyIcon from '@/components/icons/EnergyIcon'
 
 import { JsonLd } from '@/components/seo/JsonLd'
 import { generateSEOMetadata } from '@/lib/seo/metadata'
@@ -35,17 +35,17 @@ export async function generateMetadata({
 
 const STEPS = [
   {
-    icon: SunMedium,
+    icon: 'roof',
     title: 'Dach prüfen',
     text: 'Wir lesen Dachfläche und Solarertrag aus sonnendach.ch und prüfen das Anlagenregister des Bundes.',
   },
   {
-    icon: Building2,
+    icon: 'contract',
     title: 'Richtofferte',
     text: 'Sie erhalten eine Richtofferte für Ihre Liegenschaft, auf Wunsch mit einem Termin vor Ort.',
   },
   {
-    icon: Hammer,
+    icon: 'service',
     title: 'Bau und Betrieb',
     text: 'Free State AG plant, finanziert, baut und betreibt die Anlage. Sie investieren nichts.',
   },
@@ -95,10 +95,14 @@ export default async function DachVermietenPage({
             So funktioniert es
           </h2>
           <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {STEPS.map(({ icon: Icon, title, text }, index) => (
-              <li key={title} className="space-y-2 rounded-2xl bg-white p-6">
+            {STEPS.map(({ icon, title, text }, index) => (
+              <li
+                key={title}
+                data-icon-host
+                className="space-y-2 rounded-2xl bg-white p-6"
+              >
                 <div className="flex items-center gap-3">
-                  <Icon className="h-6 w-6 text-amber-500" />
+                  <EnergyIcon name={icon} size={48} />
                   <span className="text-base font-semibold text-[#062E25]/60">
                     Schritt {index + 1}
                   </span>

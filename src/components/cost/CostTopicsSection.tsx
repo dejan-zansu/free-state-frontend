@@ -1,10 +1,11 @@
+import EnergyIcon from '@/components/icons/EnergyIcon'
 import { TopicCard } from '@/components/ui/topic-card'
 import { getTranslations } from 'next-intl/server'
 
 const cards = [
-  { key: 'subsidies', href: '/foerderung' },
-  { key: 'amortization', href: '/amortization' },
-  { key: 'storage', href: '/energy-storage' },
+  { key: 'subsidies', href: '/foerderung', icon: 'coins' },
+  { key: 'amortization', href: '/amortization', icon: 'calendar' },
+  { key: 'storage', href: '/energy-storage', icon: 'battery' },
 ] as const
 
 const CostTopicsSection = async () => {
@@ -21,7 +22,7 @@ const CostTopicsSection = async () => {
             {cards.map(card => (
               <TopicCard
                 key={card.key}
-                icon="/images/cost-card-icon.svg"
+                icon={<EnergyIcon name={card.icon} size={136} />}
                 title={t(`topics.cards.${card.key}.title`)}
                 description={t(`topics.cards.${card.key}.description`)}
                 linkText={t('topics.learnMore')}

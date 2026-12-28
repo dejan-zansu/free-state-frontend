@@ -370,6 +370,117 @@ const ICONS = {
       />
     </>
   ),
+  drop: (
+    <>
+      <path
+        d="M12.9 24.5c-.3 1-.4 2-.4 3a11.5 11.5 0 0 0 23 0c0-1-.1-2-.4-3z"
+        stroke="none"
+        className="ei-pop fill-lime"
+      />
+      <path d="M24 6c6.5 8 11.5 14.5 11.5 21.5a11.5 11.5 0 0 1-23 0C12.5 20.5 17.5 14 24 6z" />
+    </>
+  ),
+  scan: (
+    <>
+      <circle
+        cx="21"
+        cy="21"
+        r="7.5"
+        stroke="none"
+        className="ei-pop fill-lime"
+      />
+      <circle cx="21" cy="21" r="14" />
+      <path d="M31.2 31.2 42 42" pathLength={1} className="ei-draw" />
+    </>
+  ),
+  key: (
+    <>
+      <circle cx="15.5" cy="32.5" r="9.5" />
+      <circle
+        cx="15.5"
+        cy="32.5"
+        r="4"
+        stroke="none"
+        className="ei-pop fill-lime"
+      />
+      <path d="M22.3 25.7 40.5 7.5" pathLength={1} className="ei-draw" />
+      <path d="m34.5 13.5 6 6M28.5 19.500l4 4" />
+    </>
+  ),
+  helmet: (
+    <>
+      <path d="M5.5 32.500h37v5h-37z" className="ei-pop fill-lime" />
+      <path d="M9 32.500a15 15 0 0 1 10.5-14.300M39 32.500a15 15 0 0 0-10.5-14.3" />
+      <path d="M19.5 25V13a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v12" />
+    </>
+  ),
+  scaffold: (
+    <>
+      <path
+        d="M6 17h36v4H6zM6 30h36v4H6z"
+        stroke="none"
+        className="ei-pop fill-lime"
+      />
+      <path d="M10 42V7M38 42V7M24 42V7M6 17h36v4H6zM6 30h36v4H6z" />
+      <path
+        d="m10 30 14-9M24 30l14-9"
+        pathLength={1}
+        className="ei-draw"
+        style={wait(150)}
+      />
+    </>
+  ),
+  rain: (
+    <>
+      <circle
+        cx="33"
+        cy="13.5"
+        r="6.5"
+        stroke="none"
+        className="ei-light fill-lime"
+      />
+      <path d="M14.5 29.500a8.5 8.5 0 0 1-.4-17 11.5 11.5 0 0 1 21.7 3 7.1 7.1 0 0 1-1.3 14z" />
+      {[
+        ['M16 35v5', 0],
+        ['M24 35v7', 120],
+        ['M32 35v5', 240],
+      ].map(([d, ms]) => (
+        <path
+          key={d}
+          d={d as string}
+          pathLength={1}
+          className="ei-draw"
+          style={wait(ms as number)}
+        />
+      ))}
+    </>
+  ),
+  tiles: (
+    <>
+      <path d="M6 10h36M6 10v8a6 6 0 0 0 12 0v-8M18 18a6 6 0 0 0 12 0v-8M30 18a6 6 0 0 0 12 0v-8" />
+      <path d="M12 24v5a6 6 0 0 0 12 0v-5" />
+      <path d="M27 27v7a6 6 0 0 0 12 0v-7z" className="ei-settle fill-lime" />
+    </>
+  ),
+  thermometer: (
+    <>
+      <circle
+        cx="20"
+        cy="34.5"
+        r="5"
+        stroke="none"
+        className="ei-pop fill-lime"
+      />
+      <path d="M15.5 27.300V10.500a4.5 4.5 0 0 1 9 0v16.800a8.5 8.5 0 1 1-9 0z" />
+      <path
+        d="M20 34.500V17"
+        pathLength={1}
+        className="ei-draw"
+        style={wait(150)}
+      />
+      <path d="M31 12h6M31 18h4M31 24h6" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>
 
 export type EnergyIconName = keyof typeof ICONS

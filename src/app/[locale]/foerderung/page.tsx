@@ -23,7 +23,7 @@ export async function generateMetadata({
   const canonical = `${siteConfig.url}${localePrefix}/foerderung`
   const t = await getTranslations({ locale, namespace: 'foerderung' })
   return {
-    title: `${t('hubTitle')} | Free State AG`,
+    title: `${t('metaTitle')} | Free State AG`,
     description: t('metaDescription'),
     alternates: { canonical },
   }

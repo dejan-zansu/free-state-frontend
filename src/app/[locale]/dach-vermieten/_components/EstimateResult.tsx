@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Banknote, Sun, Users, Zap } from 'lucide-react'
+import EnergyIcon from '@/components/icons/EnergyIcon'
 
 import { type RoofRentEstimate, formatSwissNumber } from './roof-rent-api'
 
@@ -67,14 +67,14 @@ function OkResult({ estimate }: { estimate: Ok }) {
         <div className="space-y-4">
           {estimate.roofAreaM2 != null && (
             <Tile
-              icon={<Sun className="h-5 w-5 text-amber-500" />}
+              icon={<EnergyIcon name="roof" />}
               value={`${formatSwissNumber(estimate.roofAreaM2)} m²`}
               label="gut geeignete Dachfläche gemäss sonnendach.ch"
             />
           )}
           {estimate.kwhYear != null ? (
             <Tile
-              icon={<Zap className="h-5 w-5 text-amber-500" />}
+              icon={<EnergyIcon name="sun" />}
               value={`${formatSwissNumber(estimate.kwhYear)} kWh`}
               label="Solarstrom pro Jahr gemäss sonnendach.ch"
             />
@@ -86,7 +86,7 @@ function OkResult({ estimate }: { estimate: Ok }) {
           )}
           {estimate.yearlyRentChf != null && (
             <Tile
-              icon={<Banknote className="h-5 w-5 text-amber-500" />}
+              icon={<EnergyIcon name="coins" />}
               value={`CHF ${formatSwissNumber(estimate.yearlyRentChf)}`}
               label="Dachmiete pro Jahr, Richtwert"
             />
@@ -111,7 +111,7 @@ function OkResult({ estimate }: { estimate: Ok }) {
 
       {estimate.tenantSavingChf != null && (
         <div className="flex gap-4 rounded-2xl bg-white p-5">
-          <Users className="mt-1 h-5 w-5 shrink-0 text-amber-500" />
+          <EnergyIcon name="team" />
           <p className="text-base">
             Statt der Dachmiete kann der Solarstrom auch an die Mietflächen
             gehen. Die Mieterschaft spart damit zusammen rund CHF{' '}

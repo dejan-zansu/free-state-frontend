@@ -48,26 +48,6 @@ export const RoofSection = ({
   </section>
 )
 
-export const RoofIconBadge = ({
-  children,
-  tone = 'light',
-}: {
-  children: ReactNode
-  tone?: 'light' | 'dark'
-}) => (
-  <span
-    aria-hidden
-    className={cn(
-      'flex size-12 shrink-0 items-center justify-center rounded-full border [&_svg]:size-6',
-      tone === 'dark'
-        ? 'border-solar/60 text-solar'
-        : 'border-[#6FB300]/50 bg-[#FBFFEF] text-[#062E25]'
-    )}
-  >
-    {children}
-  </span>
-)
-
 const DARK_PANEL_BELOW_CLASS: Record<'light' | 'sand', string> = {
   light: 'bg-[linear-gradient(180deg,transparent_50%,#FDFFF5_50%)]',
   sand: 'bg-[linear-gradient(180deg,transparent_50%,#EAEDDF_50%)]',

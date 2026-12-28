@@ -1,37 +1,20 @@
+import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
 import PageHero from '@/components/PageHero'
 import { LinkButton } from '@/components/ui/link-button'
 import {
   COMPANY_MAIN_PHONE_DISPLAY,
   COMPANY_MAIN_PHONE_TEL_HREF,
 } from '@/lib/company-contact'
-import {
-  CircleCheck,
-  CloudRain,
-  Construction,
-  Droplets,
-  FileCheck2,
-  FileSignature,
-  Grid3x3,
-  HardHat,
-  Landmark,
-  Layers,
-  Maximize2,
-  MoveUpRight,
-  ScanSearch,
-  ShieldCheck,
-  ThermometerSun,
-  Wrench,
-} from 'lucide-react'
+import { CircleCheck } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
-import type { ReactNode } from 'react'
 
 import RoofCostChart from './RoofCostChart'
 import RoofEstimator from './RoofEstimator'
 import RoofLayers from './RoofLayers'
 import RoofRenovationForm, { type RoofPvInterest } from './RoofRenovationForm'
 import { formatChf } from './roof-renovation-api'
-import { RoofDarkPanel, RoofIconBadge, RoofSection } from './RoofSection'
+import { RoofDarkPanel, RoofSection } from './RoofSection'
 
 const SUBSIDY_ROWS = [
   { canton: 'ZH', rate: 40, addOn: 20 },
@@ -41,12 +24,12 @@ const SUBSIDY_ROWS = [
   { canton: 'AG', rate: 40, addOn: null },
 ] as const
 
-const DUE_SIGNS: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'leak', icon: <Droplets /> },
-  { key: 'tiles', icon: <Grid3x3 /> },
-  { key: 'sealing', icon: <CloudRain /> },
-  { key: 'flashing', icon: <Wrench /> },
-  { key: 'climate', icon: <ThermometerSun /> },
+const DUE_SIGNS: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'leak', icon: 'drop' },
+  { key: 'tiles', icon: 'tiles' },
+  { key: 'sealing', icon: 'rain' },
+  { key: 'flashing', icon: 'service' },
+  { key: 'climate', icon: 'thermometer' },
 ]
 
 const LIFE_BARS = [
@@ -60,11 +43,11 @@ const SERVICE_PHASES = [
   { key: 'after', items: ['handover', 'repair'] },
 ] as const
 
-const COST_DRIVERS: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'fixed', icon: <Construction /> },
-  { key: 'size', icon: <Maximize2 /> },
-  { key: 'buildup', icon: <Layers /> },
-  { key: 'access', icon: <MoveUpRight /> },
+const COST_DRIVERS: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'fixed', icon: 'scaffold' },
+  { key: 'size', icon: 'plan' },
+  { key: 'buildup', icon: 'layers' },
+  { key: 'access', icon: 'apartment' },
 ]
 
 const PRICE_STAGES = [
@@ -76,7 +59,8 @@ const PRICE_STAGES = [
 const FINANCING_AUDIENCES = [
   {
     key: 'owners',
-    image: '/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp',
+    image:
+      '/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp',
   },
   {
     key: 'condominium',
@@ -88,9 +72,9 @@ const FINANCING_AUDIENCES = [
   },
 ] as const
 
-const FINANCING_NOTES: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'offer', icon: <FileCheck2 /> },
-  { key: 'subsidies', icon: <Landmark /> },
+const FINANCING_NOTES: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'offer', icon: 'contract' },
+  { key: 'subsidies', icon: 'publicBuilding' },
 ]
 
 const PROCESS_STEPS = [
@@ -102,11 +86,11 @@ const PROCESS_STEPS = [
   'execution',
 ] as const
 
-const CONTRACT_ITEMS: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'contract', icon: <FileSignature /> },
-  { key: 'safety', icon: <HardHat /> },
-  { key: 'warranty', icon: <ShieldCheck /> },
-  { key: 'asbestos', icon: <ScanSearch /> },
+const CONTRACT_ITEMS: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'contract', icon: 'contract' },
+  { key: 'safety', icon: 'helmet' },
+  { key: 'warranty', icon: 'warranty' },
+  { key: 'asbestos', icon: 'scan' },
 ]
 
 const HERO_POINTS = ['offer', 'fixedPrice', 'onePartner'] as const
@@ -228,8 +212,12 @@ export const RoofDueSection = async () => {
           </p>
           <ul className="mt-10 flex flex-col gap-5">
             {DUE_SIGNS.map(sign => (
-              <li key={sign.key} className="flex items-center gap-4">
-                <RoofIconBadge>{sign.icon}</RoofIconBadge>
+              <li
+                key={sign.key}
+                data-icon-host
+                className="flex items-center gap-5"
+              >
+                <EnergyIcon name={sign.icon} size={56} />
                 <span className="text-base md:text-lg">
                   {t(`signs.${sign.key}`)}
                 </span>
@@ -327,9 +315,10 @@ export const RoofCostSection = async () => {
         {COST_DRIVERS.map(driver => (
           <div
             key={driver.key}
-            className="flex items-start gap-4 lg:flex-col lg:gap-3"
+            data-icon-host
+            className="flex items-start gap-5 lg:flex-col lg:gap-3"
           >
-            <RoofIconBadge>{driver.icon}</RoofIconBadge>
+            <EnergyIcon name={driver.icon} size={56} />
             <div>
               <h4 className="text-lg font-medium tracking-tight">
                 {t(`drivers.${driver.key}.title`)}
@@ -506,8 +495,8 @@ export const RoofFinancingSection = async () => {
       </div>
       <div className="mt-12 grid gap-8 border-t border-[#062E25]/15 pt-8 md:grid-cols-2">
         {FINANCING_NOTES.map(note => (
-          <div key={note.key} className="flex items-start gap-4">
-            <RoofIconBadge>{note.icon}</RoofIconBadge>
+          <div key={note.key} data-icon-host className="flex items-start gap-5">
+            <EnergyIcon name={note.icon} size={56} />
             <div>
               <h3 className="text-lg font-medium tracking-tight">
                 {t(`blocks.${note.key}.title`)}
@@ -579,9 +568,10 @@ export const RoofContractSection = async () => {
         {CONTRACT_ITEMS.map(item => (
           <div
             key={item.key}
-            className="flex items-start gap-4 lg:flex-col lg:gap-3"
+            data-icon-host
+            className="flex items-start gap-5 lg:flex-col lg:gap-3"
           >
-            <RoofIconBadge>{item.icon}</RoofIconBadge>
+            <EnergyIcon name={item.icon} size={56} />
             <div>
               <h3 className="text-lg font-medium tracking-tight">
                 {t(`items.${item.key}.title`)}

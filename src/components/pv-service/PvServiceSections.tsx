@@ -1,7 +1,7 @@
+import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
 import PageHero from '@/components/PageHero'
 import {
   RoofDarkPanel,
-  RoofIconBadge,
   RoofSection,
 } from '@/components/roof-renovation/RoofSection'
 import { formatChf } from '@/components/roof-renovation/roof-renovation-api'
@@ -13,19 +13,9 @@ import {
 } from '@/lib/company-contact'
 import { roofRenovationVisible } from '@/lib/roof-renovation-gate'
 import { cn } from '@/lib/utils'
-import {
-  ArrowLeftRight,
-  CircleCheck,
-  Droplets,
-  KeyRound,
-  Minus,
-  Router,
-  ScanSearch,
-  ShieldCheck,
-} from 'lucide-react'
+import { CircleCheck, Minus } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
-import type { ReactNode } from 'react'
 
 import PvServiceEstimator from './PvServiceEstimator'
 import PvServiceForm from './PvServiceForm'
@@ -95,10 +85,10 @@ const PACKAGE_ROWS: readonly {
   },
 ]
 
-const ACCESS_ROUTES: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'portal', icon: <KeyRound /> },
-  { key: 'transfer', icon: <ArrowLeftRight /> },
-  { key: 'logger', icon: <Router /> },
+const ACCESS_ROUTES: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'portal', icon: 'key' },
+  { key: 'transfer', icon: 'inverter' },
+  { key: 'logger', icon: 'meter' },
 ]
 
 const PORTAL_BRANDS: readonly (typeof PV_SERVICE_INVERTER_BRANDS)[number][] = [
@@ -110,10 +100,10 @@ const PORTAL_BRANDS: readonly (typeof PV_SERVICE_INVERTER_BRANDS)[number][] = [
 
 const PROCESS_STEPS = ['check', 'survey', 'contract', 'operation'] as const
 
-const CARE_ITEMS: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'cleaning', icon: <Droplets /> },
-  { key: 'thermography', icon: <ScanSearch /> },
-  { key: 'sina', icon: <ShieldCheck /> },
+const CARE_ITEMS: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'cleaning', icon: 'drop' },
+  { key: 'thermography', icon: 'scan' },
+  { key: 'sina', icon: 'warranty' },
 ]
 
 const REQUEST_STEPS = ['call', 'check', 'offer'] as const
@@ -372,8 +362,12 @@ export const PvServiceOtherInstallersSection = async () => {
           </p>
           <ul className="mt-10 flex flex-col gap-6">
             {ACCESS_ROUTES.map(route => (
-              <li key={route.key} className="flex items-start gap-4">
-                <RoofIconBadge>{route.icon}</RoofIconBadge>
+              <li
+                key={route.key}
+                data-icon-host
+                className="flex items-start gap-5"
+              >
+                <EnergyIcon name={route.icon} size={56} />
                 <div>
                   <h3 className="text-lg font-medium tracking-tight md:text-xl">
                     {t(`routes.${route.key}.title`)}
@@ -461,8 +455,12 @@ export const PvServiceCareSection = async () => {
           </p>
           <ul className="mt-10 flex flex-col gap-8">
             {CARE_ITEMS.map(item => (
-              <li key={item.key} className="flex items-start gap-4">
-                <RoofIconBadge tone="dark">{item.icon}</RoofIconBadge>
+              <li
+                key={item.key}
+                data-icon-host
+                className="flex items-start gap-5"
+              >
+                <EnergyIcon name={item.icon} size={56} />
                 <div>
                   <h3 className="text-xl font-medium tracking-tight">
                     {t(`items.${item.key}.title`)}

@@ -2776,7 +2776,7 @@
       "description": "Wie ein Kühlschrank, nur umgekehrt. Sie nimmt Wärme von draussen auf, hebt sie auf eine höhere Temperatur und gibt sie an Ihre Heizung ab."
     },
     "cycle": {
-      "title": "Der Kreislauf in vier Schritten",
+      "title": "Aufbau und Kreislauf in vier Schritten",
       "description": "Tippen Sie auf einen Schritt.",
       "outside": "Draussen",
       "inside": "Im Haus",
@@ -2808,7 +2808,7 @@
         },
         "ground": {
           "title": "Erdsonde",
-          "body": "Im Boden ist es das ganze Jahr ähnlich warm, darum braucht sie am wenigsten Strom. Die Bohrung kostet mehr und braucht eine kantonale Bewilligung."
+          "body": "Eine Erdwärmepumpe nutzt den Boden, der das ganze Jahr ähnlich warm ist. Darum braucht sie am wenigsten Strom. Die Bohrung kostet mehr und braucht eine kantonale Bewilligung."
         },
         "water": {
           "title": "Grundwasser",
@@ -3066,7 +3066,7 @@
   "chargingStations": {
     "hero": {
       "title": "Ladestationen für Ihr Elektroauto",
-      "description": "Laden, wo das Auto ohnehin steht, am liebsten mit Strom vom eigenen Dach. Wir planen, installieren und melden die Station an."
+      "description": "Ladelösungen für Einfamilienhaus, Mehrfamilienhaus und Betrieb, am liebsten mit Strom vom eigenen Dach. Wir planen, installieren und melden die Station an."
     },
     "guide": {
       "eyebrow": "Ratgeber",
@@ -3489,8 +3489,8 @@
   },
   "solarCalculator": {
     "hero": {
-      "title": "kostenlos\nberechnen",
-      "description": "Entdecken Sie in 4 Schritten die Energieleistung Ihres Daches, die Amortisationszeit und verfügbare Förderungen.",
+      "title": "Solarrechner für Ihr Dach",
+      "description": "Geben Sie Ihre Adresse ein und sehen Sie Ihr Dach mit Solarmodulen. Danach rechnen wir aus, was Sie pro Jahr sparen.",
       "cta": "Solarrechner starten"
     },
     "howItWorks": {
@@ -3573,27 +3573,31 @@
       }
     },
     "faq": {
-      "title": "FAQ zum Solarrechner",
+      "title": "Fragen zum Solarrechner",
       "items": {
         "howItWorks": {
           "question": "Wie funktioniert der Solarrechner?",
-          "answer": "Er analysiert Standort, Dachausrichtung, Fläche und Neigung und gibt Ihnen eine realistische Einschätzung der Stromproduktion, des Eigenverbrauchs und der Amortisation."
+          "answer": "Unser Photovoltaik-Rechner sucht Ihr Gebäude im Solarkataster des Bundes und legt Module auf die geeigneten Flächen. So sehen Sie das Solarpotenzial Ihres Dachs. Den Ertrag vergleicht er mit Ihrem Verbrauch und dem Stromtarif Ihrer Gemeinde."
         },
         "isFree": {
           "question": "Ist der Solarrechner kostenlos?",
-          "answer": "Ja, unser Solarrechner ist völlig kostenlos. Ihr Ergebnis sehen Sie ohne Kontaktangaben. Für das unverbindliche Richtangebot geben Sie danach Name, E-Mail und Telefonnummer an."
+          "answer": "Ja. Leistung, Strom und Ersparnis pro Jahr sehen Sie ohne Kontaktangaben. Für Preis, Amortisation und PDF brauchen wir Name, E-Mail und Telefonnummer."
         },
         "howQuickly": {
           "question": "Wie schnell erhalte ich ein Angebot?",
-          "answer": "Sie erhalten Ihr persönliches Richtangebot innerhalb weniger Minuten nach Abschluss des 4-Schritte-Prozesses im Solarrechner."
+          "answer": "Die Auswertung öffnet sich direkt nach dem letzten Schritt. Die verbindliche Offerte erstellen wir nach einer Besichtigung."
         },
         "funding": {
-          "question": "Welche Förderoptionen werden berücksichtigt?",
-          "answer": "Unser Rechner berücksichtigt alle relevanten Bundes- und Kantonssubventionen, einschliesslich der Einmalvergütung für Solaranlagen und zusätzlicher kantonaler Förderprogramme."
+          "question": "Welche Förderung ist eingerechnet?",
+          "answer": "Die Einmalvergütung des Bundes. Steuerabzug und Beiträge von Kanton oder Gemeinde sind nicht eingerechnet, weil sie von Ort zu Ort verschieden sind."
         },
         "roofSuitable": {
           "question": "Ist mein Dach geeignet?",
-          "answer": "Die meisten Dächer in der Schweiz sind für Solaranlagen geeignet. Unser Rechner analysiert Ihre spezifische Dachausrichtung, Neigung und Fläche, um das optimale Setup für Ihr Gebäude zu bestimmen."
+          "answer": "Das Solarkataster bewertet jede Dachfläche von gering bis hervorragend. Der Rechner markiert die Flächen ab der Stufe gut für Sie vor. Auch Dächer nach Osten und Westen gehören oft dazu."
+        },
+        "newBuilding": {
+          "question": "Mein Haus ist neu. Findet der Rechner es?",
+          "answer": "Fehlt Ihr Haus in den Dachdaten, schätzen wir die Fläche aus dem Gebäuderegister des Bundes. Die genaue Fläche prüfen wir bei der Besichtigung."
         }
       }
     },
@@ -3704,6 +3708,78 @@
         "description": "",
         "items": []
       }
+    },
+    "steps": {
+      "title": "In vier Schritten zum Ergebnis",
+      "description": "Das dauert etwa zwei Minuten.",
+      "items": {
+        "address": {
+          "title": "Adresse",
+          "body": "Strasse, Hausnummer und Ort genügen. Wir suchen Ihr Gebäude in den Dachdaten des Bundes."
+        },
+        "roof": {
+          "title": "Dachflächen",
+          "body": "Die geeigneten Flächen sind schon markiert. Sie nehmen Flächen dazu oder weg."
+        },
+        "usage": {
+          "title": "Verbrauch",
+          "body": "Sie sagen uns, ob Wärmepumpe, E-Auto oder Boiler dazugehören. Ihren Jahresverbrauch können Sie auch selbst eintragen."
+        },
+        "result": {
+          "title": "Auswertung",
+          "body": "Leistung, Strom und Ersparnis pro Jahr sehen Sie sofort. Mit Ihren Kontaktangaben kommen Preis, Amortisation und PDF dazu."
+        }
+      }
+    },
+    "sources": {
+      "title": "Womit wir rechnen",
+      "headers": [
+        "Angabe",
+        "Quelle",
+        "Was wir daraus rechnen"
+      ],
+      "rows": [
+        {
+          "label": "Fläche, Neigung, Ausrichtung",
+          "cells": [
+            "Sonnendach.ch, Bundesamt für Energie",
+            "Anzahl Module und Strom pro Jahr"
+          ]
+        },
+        {
+          "label": "Strompreis",
+          "cells": [
+            "Tarif Ihrer Gemeinde, ElCom",
+            "Wert des Stroms, den Sie selbst verbrauchen"
+          ]
+        },
+        {
+          "label": "Verbrauch",
+          "cells": [
+            "Ihre Angaben oder eine Schätzung",
+            "Passende Grösse der Anlage und Eigenverbrauch"
+          ]
+        },
+        {
+          "label": "Förderung",
+          "cells": [
+            "Einmalvergütung des Bundes, Pronovo",
+            "Preis nach Abzug der Förderung"
+          ]
+        },
+        {
+          "label": "Preis",
+          "cells": [
+            "Unsere aktuellen Pakete",
+            "Kosten und Amortisation"
+          ]
+        }
+      ],
+      "note": "Schatten, Zustand der Ziegel und Platz für die Geräte sieht kein Rechner. Das prüfen wir vor Ort, bevor Sie eine verbindliche Offerte erhalten."
+    },
+    "advisor": {
+      "title": "Fragen zu Ihrem Ergebnis?",
+      "description": "Peter Aragai geht die Zahlen mit Ihnen durch und sagt Ihnen, was an Ihrem Dach noch zu prüfen ist."
     }
   },
   "energyStorage": {
@@ -4233,6 +4309,10 @@
           {
             "question": "Kann ich die Kosten von den Steuern abziehen?",
             "answer": "Der Ersatz einer bestehenden Heizung gilt als Liegenschaftsunterhalt und ist in fast allen Kantonen abziehbar, bei Bedarf über mehrere Jahre verteilt. Bei einem Neubau gilt der Abzug in der Regel nicht. Bei selbst bewohntem Wohneigentum entfällt dieser Abzug ab dem 01.01.2029."
+          },
+          {
+            "question": "Was kostet eine Erdwärmepumpe im Durchschnitt?",
+            "answer": "Eine Erdwärmepumpe zu installieren kostet mit Bohrung CHF 55'000 bis 80'000. Kantonale Subventionen sind darin noch nicht abgezogen."
           }
         ]
       }
@@ -11210,7 +11290,7 @@
     "name": {
       "title": "Was der Name bedeutet",
       "paragraphs": [
-        "Free State steht für Unabhängigkeit. Ein Haus, das seinen Strom selbst erzeugt, hängt weniger an Tarifen, die andere festlegen.",
+        "Free State, oft auch FreeState geschrieben, steht für Unabhängigkeit. Ein Haus, das seinen Strom selbst erzeugt, hängt weniger an Tarifen, die andere festlegen.",
         "In der Deutschschweiz liegen noch viele Dächer brach, auf Wohnhäusern, Höfen, Schulen und Hallen. Jedes davon kann ein kleines Kraftwerk werden."
       ],
       "cta": "Mein Dach berechnen"
@@ -11579,7 +11659,8 @@
     "advisor": {
       "title": "Was gilt an Ihrer Adresse?",
       "description": "Peter prüft für Sie, was Kanton, Gemeinde und Netzbetreiber dazugeben, und in welcher Reihenfolge die Gesuche gestellt werden."
-    }
+    },
+    "metaTitle": "Photovoltaik Förderung Schweiz 2026"
   },
   "claimCalculation": {
     "verifying": "Berechnung wird geöffnet",
@@ -13643,7 +13724,7 @@
   "howItWorks": {
     "hero": {
       "title": "So funktioniert eine Solaranlage",
-      "description": "Vom Sonnenlicht auf dem Dach bis zum Strom in Ihrer Steckdose, und wie gross Ihre Anlage sein sollte."
+      "description": "Photovoltaik macht aus Sonnenlicht Strom für Ihre Steckdose. Hier sehen Sie, wie das geht und wie gross Ihre Anlage sein sollte."
     },
     "day": {
       "title": "Ein Tag mit eigenem Strom",
@@ -13654,7 +13735,7 @@
       "items": {
         "modules": {
           "title": "Solarmodule",
-          "body": "Zellen aus Silizium machen aus Licht Gleichstrom. Je nach Hersteller gilt die Leistungsgarantie 25 oder 30 Jahre."
+          "body": "Solarzellen aus Silizium machen aus Licht Gleichstrom. Je nach Hersteller gilt die Leistungsgarantie 25 oder 30 Jahre."
         },
         "inverter": {
           "title": "Wechselrichter",
@@ -13713,7 +13794,8 @@
           ]
         }
       ],
-      "note": "Die Tabelle zeigt die kleinste sinnvolle Grösse. Weil Gerüst, Planung und Anschluss bei jeder Anlage anfallen, lohnt es sich meist, das ganze Dach zu nutzen."
+      "note": "Die Tabelle zeigt die kleinste sinnvolle Grösse. Weil Gerüst, Planung und Anschluss bei jeder Anlage anfallen, lohnt es sich meist, das ganze Dach zu nutzen.",
+      "cost": "Was eine Solaranlage kostet"
     },
     "mounting": {
       "title": "Auf dem Dach oder im Dach?",
@@ -13773,6 +13855,31 @@
         "start": {
           "title": "Inbetriebnahme",
           "body": "Ein unabhängiges Kontrollorgan nimmt die Anlage ab. Danach produzieren Sie eigenen Strom."
+        }
+      }
+    },
+    "faq": {
+      "title": "Häufige Fragen zur Photovoltaik",
+      "items": {
+        "difference": {
+          "question": "Was ist der Unterschied zwischen Photovoltaik und Solarthermie?",
+          "answer": "Eine Photovoltaikanlage, kurz PV-Anlage, erzeugt Strom. Solarthermie erzeugt warmes Wasser. Wer heute von einer Solaranlage spricht, meint meist Photovoltaik."
+        },
+        "yield": {
+          "question": "Wie viel Solarstrom erzeugt eine Photovoltaikanlage in der Schweiz?",
+          "answer": "Im Mittelland sind es rund 900 bis 1'100 kWh pro Kilowattpeak und Jahr. Eine Anlage mit 10 kWp liefert also etwa 10'000 kWh. Eine Familie ohne Elektroauto braucht rund 4'500 kWh."
+        },
+        "cost": {
+          "question": "Was kostet eine Solaranlage für das Einfamilienhaus?",
+          "answer": "Schlüsselfertig mit Speicher sind es CHF 2'300 bis 2'800 pro kWp, exkl. MwSt. Mit SolarFree investieren Sie nichts und zahlen nur den Solarstrom, den Sie verbrauchen."
+        },
+        "winter": {
+          "question": "Kann ich auch im Winter Strom selbst erzeugen?",
+          "answer": "Ja. Solarzellen arbeiten auch bei bedecktem Himmel, im Winter aber deutlich schwächer als im Sommer. Den Rest liefert das Netz, Ihr Anschluss bleibt bestehen."
+        },
+        "apartment": {
+          "question": "Geht das auch im Mehrfamilienhaus?",
+          "answer": "Ja. In einem Zusammenschluss zum Eigenverbrauch (ZEV) nutzen alle Wohnungen den Strom vom gemeinsamen Dach, auch Mieterinnen und Mieter."
         }
       }
     }
@@ -14168,7 +14275,7 @@
   "chargingStationsSingleFamilyHome": {
     "hero": {
       "title": "Ladestation für das Einfamilienhaus",
-      "description": "Am Abend einstecken, am Morgen voll losfahren. Mit einer Solaranlage lädt das Auto tagsüber mit eigenem Strom."
+      "description": "Mit einer Ladestation zuhause stecken Sie am Abend ein und fahren am Morgen voll los. Mit einer Solaranlage lädt das Auto tagsüber mit eigenem Strom."
     },
     "speed": {
       "title": "Steckdose, 11 oder 22 kW?",
@@ -14225,7 +14332,7 @@
           "body": "Die Station muss beim Netzbetreiber gemeldet werden. Das machen wir."
         },
         "install": {
-          "title": "Montieren und einrichten",
+          "title": "Installieren und einrichten",
           "body": "Unsere Elektriker schliessen sie an, stellen das Solarladen ein und zeigen Ihnen die App."
         }
       }
@@ -14251,7 +14358,7 @@
   "chargingStationsApartmentBuilding": {
     "hero": {
       "title": "Ladestationen im Mehrfamilienhaus",
-      "description": "Einmal richtig erschliessen, dann kommt Wallbox um Wallbox dazu, wann immer jemand ein Elektroauto kauft."
+      "description": "Ladelösungen für Mehrfamilienhäuser und ihre Verwaltungen. Einmal richtig erschliessen, dann kommt in Ihrer Immobilie Wallbox um Wallbox dazu, wann immer jemand ein Elektroauto kauft."
     },
     "parts": {
       "title": "Drei Dinge, die von Anfang an stimmen müssen",
@@ -14442,7 +14549,7 @@
           ]
         }
       ],
-      "note": "Stand Dezember 2026, Auswahl nach Angaben der Hersteller. Entscheidend ist, dass Auto und Station gemeinsam freigegeben sind. Das prüfen wir, bevor Sie etwas bestellen."
+      "note": "Stand Dezember 2026, Auswahl nach Angaben der Hersteller. Entscheidend ist, dass Auto und Station gemeinsam freigegeben sind. Das prüfen wir, bevor Sie etwas bestellen. Die Verständigung zwischen Auto und Station regelt die Norm ISO 15118-20."
     },
     "funding": {
       "title": "Kantone zahlen mit",
@@ -15383,6 +15490,175 @@
     "advisor": {
       "title": "Passt Ihre Flotte dazu?",
       "description": "Eine Liste der Fahrzeuge und der Lastgang des letzten Jahres genügen. Ivan Miric rechnet aus, was die Autos beitragen können."
+    }
+  },
+  "roofFinder": {
+    "label": "Adresse des Gebäudes",
+    "placeholder": "Strasse, Nummer, Ort",
+    "submit": "Dach zeigen",
+    "note": "Kostenlos und ohne Anmeldung. Die Dachdaten stammen vom Bundesamt für Energie.",
+    "searching": "Wir suchen das Dach an dieser Adresse.",
+    "credit": "Luftbild: swisstopo",
+    "moduleFit": "Auf diesem Dach haben Platz",
+    "modules": "ca. {count} Module",
+    "kwh": "ca. {value} kWh",
+    "facts": {
+      "area": "Geeignete Fläche",
+      "yield": "Strom pro Jahr"
+    },
+    "next": {
+      "home": "Ersparnis berechnen",
+      "business": "Weiter rechnen"
+    },
+    "toMap": "Gebäude auf der Karte wählen",
+    "messages": {
+      "noAddress": "Diese Adresse finden wir nicht. Bitte prüfen Sie Strasse, Hausnummer und Ort.",
+      "noRoof": "Zu dieser Adresse gibt es im Solarkataster kein Dach. Auf der Karte können Sie das Gebäude selbst wählen.",
+      "error": "Die Dachdaten sind gerade nicht erreichbar. Bitte versuchen Sie es noch einmal oder öffnen Sie die Karte."
+    }
+  },
+  "businessPage": {
+    "hero": {
+      "title": "Solarstrom für Ihren Betrieb",
+      "description": "Geben Sie die Adresse Ihres Gebäudes ein und sehen Sie, wie viele Module auf das Dach passen. Mit SolarFree investieren Sie nichts und zahlen für den Solarstrom ca. 30 % weniger als für Netzstrom."
+    },
+    "buildings": {
+      "title": "Was für ein Gebäude haben Sie?",
+      "items": {
+        "industry": {
+          "title": "Gewerbe und Industrie",
+          "body": "Hallen und Büros, die tagsüber Strom brauchen."
+        },
+        "farm": {
+          "title": "Landwirtschaft",
+          "body": "Scheunen und Ställe mit grossen Dächern."
+        },
+        "multiFamily": {
+          "title": "Mehrfamilienhaus",
+          "body": "Solarstrom für alle Wohnungen, mit Abrechnung."
+        },
+        "public": {
+          "title": "Öffentliche Gebäude",
+          "body": "Schulen, Spitäler und Gemeindehäuser."
+        }
+      }
+    },
+    "models": {
+      "title": "Drei Wege zur eigenen Anlage",
+      "description": "Der Unterschied liegt darin, wer bezahlt und wem die Anlage gehört.",
+      "headers": [
+        "Modell",
+        "Sie investieren",
+        "Ihr Vorteil",
+        "Passt zu"
+      ],
+      "rows": [
+        {
+          "label": "SolarFree",
+          "cells": [
+            "CHF 0",
+            "Solarstrom ca. 30 % unter dem Netztarif",
+            "Betrieben, die tagsüber Strom brauchen"
+          ]
+        },
+        {
+          "label": "Dachpacht",
+          "cells": [
+            "CHF 0",
+            "Eine jährliche Zahlung für das Dach",
+            "Hallen mit grossem Dach und kleinem Verbrauch"
+          ]
+        },
+        {
+          "label": "Kauf",
+          "cells": [
+            "Den Preis der Anlage",
+            "Der ganze Ertrag und die Förderung",
+            "Betrieben, die Kapital anlegen wollen"
+          ]
+        }
+      ],
+      "compare": "Alle Unterschiede ansehen",
+      "free": "SolarFree für Unternehmen"
+    },
+    "steps": {
+      "title": "Vom Dach zum eigenen Strom",
+      "items": {
+        "check": {
+          "title": "Dach prüfen",
+          "body": "Sie geben die Adresse ein oder rufen an. Wir prüfen Fläche, Statik und Verbrauch."
+        },
+        "offer": {
+          "title": "Offerte",
+          "body": "Sie sehen Grösse, Ertrag und Kosten, auf Wunsch für alle drei Wege nebeneinander."
+        },
+        "build": {
+          "title": "Bau",
+          "body": "Wir beschaffen, montieren und schliessen an. Ihr Betrieb läuft weiter."
+        },
+        "run": {
+          "title": "Betrieb",
+          "body": "Bei SolarFree übernehmen wir Wartung und Versicherung. Gekaufte Anlagen betreuen wir auf Wunsch mit einem Servicepaket."
+        }
+      }
+    },
+    "more": {
+      "title": "Was wir für Betriebe sonst noch bauen",
+      "items": {
+        "charging": {
+          "title": "Ladestationen",
+          "body": "Für Mitarbeitende, Flotte und Kundschaft."
+        },
+        "battery": {
+          "title": "Batteriespeicher",
+          "body": "Lastspitzen senken und Ausfälle überbrücken."
+        },
+        "carport": {
+          "title": "Solarcarport",
+          "body": "Der Firmenparkplatz als Kraftwerk, mit Rechner."
+        },
+        "heatPump": {
+          "title": "Wärmepumpen",
+          "body": "Heizen mit Strom vom eigenen Dach."
+        },
+        "roof": {
+          "title": "Dachsanierung",
+          "body": "Dach und Solaranlage in einem Auftrag, mit eigenen Teams."
+        },
+        "service": {
+          "title": "Service und Wartung",
+          "body": "Auch für Anlagen, die ein anderer Installateur gebaut hat."
+        }
+      }
+    },
+    "faq": {
+      "title": "Häufige Fragen von Betrieben",
+      "items": {
+        "size": {
+          "question": "Wie gross muss das Dach sein?",
+          "answer": "Für SolarFree eignen sich in der Regel Dächer ab 200 m². Darauf hat eine Photovoltaikanlage mit rund 40 kWp Platz. Kaufen können Sie auch eine kleinere Anlage."
+        },
+        "tenant": {
+          "question": "Wir mieten die Halle. Geht es trotzdem?",
+          "answer": "Ja, wenn die Eigentümerschaft zustimmt. Nennen Sie uns die Eigentümerin oder die Verwaltung, dann klären wir das direkt mit ihr."
+        },
+        "weekend": {
+          "question": "Was passiert mit dem Strom, wenn der Betrieb ruht?",
+          "answer": "Er fliesst ins Netz und wird vergütet. Mit einem Speicher oder mit Ladestationen für die Flotte nutzen Sie mehr davon selbst."
+        },
+        "subsidy": {
+          "question": "Welche Förderung gibt es beim Kauf?",
+          "answer": "Bis 30 kW zahlt der Bund CHF 360 pro kW, für jedes weitere kW bis 100 kW CHF 300. Grössere Anlagen erhalten die grosse Einmalvergütung (GREIV), die pro Projekt festgelegt wird."
+        },
+        "operations": {
+          "question": "Läuft der Betrieb während der Montage weiter?",
+          "answer": "Ja. Wir arbeiten auf dem Dach. Den Termin für den Anschluss am Hauptverteiler stimmen wir mit Ihnen ab."
+        }
+      }
+    },
+    "advisor": {
+      "title": "Was bringt Ihr Firmendach?",
+      "description": "Ivan Miric schaut sich Dach und Verbrauch mit Ihnen an und sagt Ihnen, welcher Weg zu Ihrem Betrieb passt."
     }
   }
 }

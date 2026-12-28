@@ -60,6 +60,8 @@ const Header = () => {
     '/products',
     '/portfolio',
     '/offer-request',
+    '/solar-calculator',
+    '/dach-vermieten',
   ]
 
   const isBlogPost = /^\/blog\/[^/]+/.test(pathname ?? '')
@@ -67,6 +69,7 @@ const Header = () => {
   const isReferenceDetail = /^\/portfolio\/[^/]+/.test(pathname ?? '')
 
   const shouldUseDarkHeader =
+    pathname === '/commercial' ||
     isReferenceDetail ||
     (!isBlogPost &&
       pagesWithDarkHeader.some(path => pathname?.startsWith(path)))

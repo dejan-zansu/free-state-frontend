@@ -2776,7 +2776,7 @@
       "description": "Like a refrigerator, but the other way round. It takes in heat from outside, raises it to a higher temperature and passes it to your heating."
     },
     "cycle": {
-      "title": "The cycle in four steps",
+      "title": "Structure and cycle in four steps",
       "description": "Select a step.",
       "outside": "Outside",
       "inside": "In the house",
@@ -2808,7 +2808,7 @@
         },
         "ground": {
           "title": "Ground source",
-          "body": "The ground stays at a similar temperature all year, so it uses the least electricity. Drilling costs more and needs a cantonal permit."
+          "body": "A ground source heat pump uses the soil, which stays at a similar temperature all year. That is why it needs the least electricity. Drilling costs more and requires a cantonal permit."
         },
         "water": {
           "title": "Groundwater",
@@ -3292,7 +3292,7 @@
   "chargingStations": {
     "hero": {
       "title": "Charging stations for your electric car",
-      "description": "Charge where the car is parked anyway, ideally with power from your own roof. We plan, install and register the station."
+      "description": "Charging solutions for homes, apartment buildings and businesses, ideally with power from your own roof. We plan, install and register the station."
     },
     "guide": {
       "eyebrow": "Guide",
@@ -4457,8 +4457,8 @@
   },
   "solarCalculator": {
     "hero": {
-      "title": "calculate\nfor free",
-      "description": "Discover in 4 steps your roof's energy output, payback time, and available subsidies.",
+      "title": "Solar calculator for your roof",
+      "description": "Enter your address and see your roof with solar modules. Then we work out what you save per year.",
       "cta": "Start the solar calculator"
     },
     "howItWorks": {
@@ -4541,27 +4541,31 @@
       }
     },
     "faq": {
-      "title": "FAQ about the solar calculator",
+      "title": "Questions about the solar calculator",
       "items": {
         "howItWorks": {
           "question": "How does the solar calculator work?",
-          "answer": "It analyzes location, roof orientation, area and slope and gives you a realistic assessment of electricity production, self-consumption and amortization."
+          "answer": "Our photovoltaic calculator looks up your building in the federal solar register and places modules on the suitable areas. That shows you the solar potential of your roof. It compares the yield with your consumption and the electricity tariff of your municipality."
         },
         "isFree": {
           "question": "Is the solar calculator free?",
-          "answer": "Yes, our solar calculator is completely free to use. You see your result without leaving contact details. For the non-binding indicative offer you then enter your name, email and phone number."
+          "answer": "Yes. You see power, yield and savings per year without giving contact details. For price, payback and the PDF we need your name, email and phone number."
         },
         "howQuickly": {
-          "question": "How quickly will I receive a quote?",
-          "answer": "You will receive your personalized indicative offer within minutes of completing the 4-step process in the solar calculator."
+          "question": "How quickly will I receive an offer?",
+          "answer": "The result opens right after the last step. We prepare the binding offer after a site visit."
         },
         "funding": {
-          "question": "Which funding options are considered?",
-          "answer": "Our calculator takes into account all relevant federal and cantonal subsidies, including the one-time payment for solar systems and additional cantonal funding programs."
+          "question": "Which subsidies are included?",
+          "answer": "The federal one-time payment. Tax deductions and contributions from canton or municipality are not included, because they differ from place to place."
         },
         "roofSuitable": {
           "question": "Is my roof suitable?",
-          "answer": "Most roofs in Switzerland are suitable for solar systems. Our calculator analyzes your specific roof orientation, slope, and area to determine the optimal setup for your building."
+          "answer": "The solar register rates every roof area from low to excellent. The calculator marks the areas rated good or better for you. Roofs facing east and west are often among them."
+        },
+        "newBuilding": {
+          "question": "My house is new. Will the calculator find it?",
+          "answer": "If your house is missing from the roof data, we estimate the area from the federal building register. We check the exact area during the site visit."
         }
       }
     },
@@ -4672,6 +4676,78 @@
         "description": "",
         "items": []
       }
+    },
+    "steps": {
+      "title": "Four steps to your result",
+      "description": "It takes about two minutes.",
+      "items": {
+        "address": {
+          "title": "Address",
+          "body": "Street, house number and town are enough. We look up your building in the federal roof data."
+        },
+        "roof": {
+          "title": "Roof areas",
+          "body": "The suitable areas are already marked. You add or remove areas."
+        },
+        "usage": {
+          "title": "Consumption",
+          "body": "You tell us whether a heat pump, an electric car or a boiler is part of it. You can also enter your yearly consumption yourself."
+        },
+        "result": {
+          "title": "Result",
+          "body": "You see power, yield and savings per year at once. With your contact details you also get price, payback and the PDF."
+        }
+      }
+    },
+    "sources": {
+      "title": "The data behind the result",
+      "headers": [
+        "Input",
+        "Source",
+        "What we calculate from it"
+      ],
+      "rows": [
+        {
+          "label": "Area, tilt, orientation",
+          "cells": [
+            "Sonnendach.ch, Swiss Federal Office of Energy",
+            "Number of modules and power per year"
+          ]
+        },
+        {
+          "label": "Electricity price",
+          "cells": [
+            "Tariff of your municipality, ElCom",
+            "Value of the power you use yourself"
+          ]
+        },
+        {
+          "label": "Consumption",
+          "cells": [
+            "Your details or an estimate",
+            "Right size of the system and own use"
+          ]
+        },
+        {
+          "label": "Subsidy",
+          "cells": [
+            "Federal one-time payment, Pronovo",
+            "Price after the subsidy"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "Our current packages",
+            "Cost and payback"
+          ]
+        }
+      ],
+      "note": "No calculator sees shade, the condition of the tiles or the space for the devices. We check that on site before you receive a binding offer."
+    },
+    "advisor": {
+      "title": "Questions about your result?",
+      "description": "Peter Aragai goes through the numbers with you and tells you what still needs checking on your roof."
     }
   },
   "energyStorage": {
@@ -5201,6 +5277,10 @@
           {
             "question": "Can I deduct the costs from my taxes?",
             "answer": "Replacing an existing heating system counts as property maintenance and is deductible in almost all cantons, spread over several years if needed. For a new build, the deduction usually does not apply. For owner-occupied homes, this deduction ends on 1 January 2029."
+          },
+          {
+            "question": "What does a ground source heat pump cost on average?",
+            "answer": "Installing a ground source heat pump costs CHF 55'000 to 80'000 including drilling. Cantonal subsidies are not yet deducted."
           }
         ]
       }
@@ -11401,7 +11481,7 @@
     "name": {
       "title": "What the name means",
       "paragraphs": [
-        "Free State stands for independence. A house that produces its own electricity depends less on tariffs that others set.",
+        "Free State, often written FreeState, stands for independence. A house that produces its own electricity depends less on tariffs that others set.",
         "In German-speaking Switzerland many roofs are still unused, on homes, farms, schools and halls. Each of them can become a small power plant."
       ],
       "cta": "Calculate my roof"
@@ -11770,7 +11850,8 @@
     "advisor": {
       "title": "What applies at your address?",
       "description": "Peter checks for you what the canton, the municipality and the grid operator add, and in which order the applications are filed."
-    }
+    },
+    "metaTitle": "Photovoltaic Subsidies in Switzerland 2026"
   },
   "claimCalculation": {
     "verifying": "Opening your calculation",
@@ -13643,7 +13724,7 @@
   "howItWorks": {
     "hero": {
       "title": "How a solar system works",
-      "description": "From sunlight on the roof to power in your socket, and how large your system should be."
+      "description": "Photovoltaics turns sunlight into power for your sockets. Here you see how it works and how large your system should be."
     },
     "day": {
       "title": "A day with your own power",
@@ -13713,7 +13794,8 @@
           ]
         }
       ],
-      "note": "The table shows the smallest sensible size. Scaffolding, planning and connection are needed for every system, so it usually pays to use the whole roof."
+      "note": "The table shows the smallest sensible size. Scaffolding, planning and connection are needed for every system, so it usually pays to use the whole roof.",
+      "cost": "What a solar system costs"
     },
     "mounting": {
       "title": "On the roof or in the roof?",
@@ -13773,6 +13855,31 @@
         "start": {
           "title": "Commissioning",
           "body": "An independent inspector approves the system. After that you produce your own power."
+        }
+      }
+    },
+    "faq": {
+      "title": "Common questions about photovoltaics",
+      "items": {
+        "difference": {
+          "question": "What is the difference between photovoltaics and solar thermal?",
+          "answer": "A photovoltaic system, or PV system, generates electricity. Solar thermal produces hot water. When people talk about a solar system today, they usually mean photovoltaics."
+        },
+        "yield": {
+          "question": "How much solar power does a photovoltaic system generate in Switzerland?",
+          "answer": "On the Central Plateau it is around 900 to 1,100 kWh per kilowatt peak and year. A 10 kWp system therefore delivers about 10,000 kWh. A family without an electric car needs around 4,500 kWh."
+        },
+        "cost": {
+          "question": "What does a solar system for a single-family home cost?",
+          "answer": "Turnkey with battery it is CHF 2'300 to 2'800 per kWp, excl. VAT. With SolarFree you invest nothing and only pay for the solar power you use."
+        },
+        "winter": {
+          "question": "Can I generate my own electricity in winter too?",
+          "answer": "Yes. Solar cells also work under a cloudy sky, but much less in winter than in summer. The grid supplies the rest, and your connection stays in place."
+        },
+        "apartment": {
+          "question": "Does it also work in an apartment building?",
+          "answer": "Yes. In a self-consumption community (ZEV) all flats use the power from the shared roof, tenants included."
         }
       }
     }
@@ -14168,7 +14275,7 @@
   "chargingStationsSingleFamilyHome": {
     "hero": {
       "title": "Charging station for a single-family home",
-      "description": "Plug in at night, leave with a full battery in the morning. With a solar system the car charges on your own power during the day."
+      "description": "With a charging station at home you plug in at night and leave with a full battery in the morning. With a solar system the car charges on your own power during the day."
     },
     "speed": {
       "title": "Socket, 11 or 22 kW?",
@@ -14251,7 +14358,7 @@
   "chargingStationsApartmentBuilding": {
     "hero": {
       "title": "Charging stations in apartment buildings",
-      "description": "Install the base properly once, then add wallbox after wallbox whenever someone buys an electric car."
+      "description": "Charging solutions for apartment buildings and their managers. Lay the groundwork once, then add wallbox after wallbox in your property whenever someone buys an electric car."
     },
     "parts": {
       "title": "Three things to get right from the start",
@@ -14442,7 +14549,7 @@
           ]
         }
       ],
-      "note": "As of December 2026, a selection based on manufacturer information. What counts is that car and station are approved together. We check this before you order anything."
+      "note": "As of December 2026, a selection based on manufacturer information. What counts is that car and station are approved together. We check this before you order anything. The standard ISO 15118-20 defines how car and station communicate."
     },
     "funding": {
       "title": "Cantons contribute",
@@ -15383,6 +15490,175 @@
     "advisor": {
       "title": "Is your fleet suitable?",
       "description": "A list of vehicles and last year's load profile are enough. Ivan Miric works out what the cars can contribute."
+    }
+  },
+  "roofFinder": {
+    "label": "Address of the building",
+    "placeholder": "Street, number, town",
+    "submit": "Show roof",
+    "note": "Free and without registration. The roof data comes from the Swiss Federal Office of Energy.",
+    "searching": "We are looking for the roof at this address.",
+    "credit": "Aerial photo: swisstopo",
+    "moduleFit": "This roof has room for",
+    "modules": "about {count} modules",
+    "kwh": "about {value} kWh",
+    "facts": {
+      "area": "Suitable area",
+      "yield": "Power per year"
+    },
+    "next": {
+      "home": "Calculate savings",
+      "business": "Continue"
+    },
+    "toMap": "Choose the building on the map",
+    "messages": {
+      "noAddress": "We cannot find this address. Please check street, house number and town.",
+      "noRoof": "The solar register has no roof for this address. You can choose the building yourself on the map.",
+      "error": "The roof data is not available right now. Please try again or open the map."
+    }
+  },
+  "businessPage": {
+    "hero": {
+      "title": "Solar power for your business",
+      "description": "Enter the address of your building and see how many modules fit on the roof. With SolarFree you invest nothing and pay about 30% less for solar power than for grid power."
+    },
+    "buildings": {
+      "title": "What kind of building do you have?",
+      "items": {
+        "industry": {
+          "title": "Business and industry",
+          "body": "Halls and offices that need power during the day."
+        },
+        "farm": {
+          "title": "Agriculture",
+          "body": "Barns and stables with large roofs."
+        },
+        "multiFamily": {
+          "title": "Apartment building",
+          "body": "Solar power for every flat, billing included."
+        },
+        "public": {
+          "title": "Public buildings",
+          "body": "Schools, hospitals and municipal buildings."
+        }
+      }
+    },
+    "models": {
+      "title": "Three ways to your own system",
+      "description": "The difference is who pays and who owns the system.",
+      "headers": [
+        "Model",
+        "You invest",
+        "Your benefit",
+        "Suits"
+      ],
+      "rows": [
+        {
+          "label": "SolarFree",
+          "cells": [
+            "CHF 0",
+            "Solar power about 30% below the grid tariff",
+            "Businesses that need power during the day"
+          ]
+        },
+        {
+          "label": "Roof lease",
+          "cells": [
+            "CHF 0",
+            "A yearly payment for the roof",
+            "Halls with a large roof and low consumption"
+          ]
+        },
+        {
+          "label": "Purchase",
+          "cells": [
+            "The price of the system",
+            "The whole yield and the subsidy",
+            "Businesses that want to invest capital"
+          ]
+        }
+      ],
+      "compare": "See all differences",
+      "free": "SolarFree for businesses"
+    },
+    "steps": {
+      "title": "From the roof to your own power",
+      "items": {
+        "check": {
+          "title": "Check the roof",
+          "body": "You enter the address or call us. We check area, statics and consumption."
+        },
+        "offer": {
+          "title": "Offer",
+          "body": "You see size, yield and cost, for all three ways side by side if you wish."
+        },
+        "build": {
+          "title": "Construction",
+          "body": "We procure, install and connect. Your operations continue."
+        },
+        "run": {
+          "title": "Operation",
+          "body": "With SolarFree we take care of maintenance and insurance. For systems you buy, we offer service packages."
+        }
+      }
+    },
+    "more": {
+      "title": "What else we build for businesses",
+      "items": {
+        "charging": {
+          "title": "Charging stations",
+          "body": "For staff, fleet and customers."
+        },
+        "battery": {
+          "title": "Battery storage",
+          "body": "Cut peak loads and bridge power cuts."
+        },
+        "carport": {
+          "title": "Solar carport",
+          "body": "The company car park as a power plant, with calculator."
+        },
+        "heatPump": {
+          "title": "Heat pumps",
+          "body": "Heating with power from your own roof."
+        },
+        "roof": {
+          "title": "Roof renovation",
+          "body": "Roof and solar system in one contract, with our own teams."
+        },
+        "service": {
+          "title": "Service and maintenance",
+          "body": "Also for systems that another installer built."
+        }
+      }
+    },
+    "faq": {
+      "title": "Common questions from businesses",
+      "items": {
+        "size": {
+          "question": "How large does the roof have to be?",
+          "answer": "For SolarFree, roofs from 200 m² are usually suitable. They have room for a photovoltaic system of around 40 kWp. You can also buy a smaller system."
+        },
+        "tenant": {
+          "question": "We rent the hall. Is it still possible?",
+          "answer": "Yes, if the owner agrees. Tell us who the owner or the property manager is, and we will clarify it with them directly."
+        },
+        "weekend": {
+          "question": "What happens to the power when the business is closed?",
+          "answer": "It flows into the grid and is paid for. With a battery or charging stations for the fleet you use more of it yourself."
+        },
+        "subsidy": {
+          "question": "Which subsidy is there when we buy?",
+          "answer": "Up to 30 kW the federal government pays CHF 360 per kW, and CHF 300 for every further kW up to 100 kW. Larger systems receive the large one-time payment (GREIV), which is set per project."
+        },
+        "operations": {
+          "question": "Do our operations continue during installation?",
+          "answer": "Yes. We work on the roof. We agree the date for the connection to the main distribution board with you."
+        }
+      }
+    },
+    "advisor": {
+      "title": "What can your company roof do?",
+      "description": "Ivan Miric looks at roof and consumption with you and tells you which way suits your business."
     }
   }
 }

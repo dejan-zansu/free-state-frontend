@@ -1,19 +1,18 @@
+import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
 import { LearnMoreLink } from '@/components/ui/learn-more-link'
 import { LinkButton } from '@/components/ui/link-button'
-import { Grid2x2, Recycle, ScanSearch } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
-import type { ReactNode } from 'react'
 
 import RoofCostChart from './RoofCostChart'
 import { RoofOfferLayers } from './RoofLayers'
 import { RoofEstimatorHero } from './RoofRenovationSections'
-import { RoofDarkPanel, RoofIconBadge, RoofSection } from './RoofSection'
+import { RoofDarkPanel, RoofSection } from './RoofSection'
 
-const WHY_ITEMS: readonly { key: string; icon: ReactNode }[] = [
-  { key: 'scaffold', icon: <Grid2x2 /> },
-  { key: 'dismantling', icon: <Recycle /> },
-  { key: 'asbestos', icon: <ScanSearch /> },
+const WHY_ITEMS: readonly { key: string; icon: EnergyIconName }[] = [
+  { key: 'scaffold', icon: 'scaffold' },
+  { key: 'dismantling', icon: 'roof' },
+  { key: 'asbestos', icon: 'scan' },
 ]
 const CANTON_ITEMS = ['SH', 'LU', 'BE', 'SG'] as const
 const OFFER_KEYS = ['roof', 'insulation', 'solar'] as const
@@ -25,7 +24,8 @@ const SOLAR_MODELS = [
   {
     key: 'solarFree',
     href: '/solar-free',
-    image: '/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp',
+    image:
+      '/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp',
   },
   {
     key: 'solarDirect',
@@ -131,8 +131,12 @@ export const RoofSolarWhySection = async () => {
           </p>
           <ul className="mt-10 flex flex-col gap-6">
             {WHY_ITEMS.map(item => (
-              <li key={item.key} className="flex items-start gap-4">
-                <RoofIconBadge>{item.icon}</RoofIconBadge>
+              <li
+                key={item.key}
+                data-icon-host
+                className="flex items-start gap-5"
+              >
+                <EnergyIcon name={item.icon} size={56} />
                 <div>
                   <h3 className="text-lg font-medium tracking-tight">
                     {t(`items.${item.key}.title`)}
