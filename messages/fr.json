@@ -124,7 +124,7 @@
     },
     "careers": {
       "title": "Carrière : emplois dans le solaire | Free State AG",
-      "description": "Travailler dans le solaire chez Free State AG. Nous montons, planifions et conseillons en Suisse alémanique et nous réjouissons de votre candidature spontanée."
+      "description": "Travailler dans le solaire chez Free State AG. Nous montons, planifions et conseillons en Suisse alémanique. Nous recrutons et nous réjouissons de votre candidature."
     },
     "faq": {
       "title": "FAQ solaire : questions fréquentes sur le photovoltaïque",
@@ -11556,14 +11556,14 @@
           "consentRequired": "Veuillez accepter pour continuer"
         }
       },
-      "success": "Merci, votre abonnement est confirmé. Nous vous contacterons lorsqu'un poste s'ouvrira.",
+      "success": "Merci, votre abonnement est confirmé. Nous vous contacterons dès qu'un poste correspondra à votre profil.",
       "error": "Une erreur s'est produite. Veuillez réessayer."
     },
     "hero": {
       "title": "Travailler chez Free State AG",
-      "description": "Nous planifions, construisons et suivons des installations solaires en Suisse alémanique. Aucun poste n'est publié en ce moment. Nous lisons volontiers votre candidature spontanée.",
+      "description": "Nous planifions, construisons et suivons des installations solaires en Suisse alémanique. Nous recrutons et nous réjouissons de recevoir votre candidature.",
       "cta": "Envoyer ma candidature par e-mail",
-      "subject": "Candidature spontanée"
+      "subject": "Candidature"
     },
     "areas": {
       "title": "Sur quoi nous travaillons",

@@ -124,7 +124,7 @@
     },
     "careers": {
       "title": "Carriera: lavori nel solare | Free State AG",
-      "description": "Lavora nel settore solare con Free State AG. Montiamo, progettiamo e consigliamo nella Svizzera tedesca e leggiamo volentieri la tua candidatura spontanea."
+      "description": "Lavora nel settore solare con Free State AG. Montiamo, progettiamo e consigliamo nella Svizzera tedesca. Cerchiamo nuovi colleghi e leggiamo volentieri la tua candidatura."
     },
     "faq": {
       "title": "FAQ solare: domande frequenti sul fotovoltaico",
@@ -11556,14 +11556,14 @@
           "consentRequired": "Accetta per continuare"
         }
       },
-      "success": "Grazie, la tua iscrizione è confermata. Ti contatteremo quando si apriranno posizioni.",
+      "success": "Grazie, la tua iscrizione è confermata. Ti contatteremo appena un posto sarà adatto al tuo profilo.",
       "error": "Qualcosa è andato storto. Si prega di riprovare."
     },
     "hero": {
       "title": "Lavorare da Free State AG",
-      "description": "Progettiamo, costruiamo e seguiamo impianti solari nella Svizzera tedesca. Al momento non ci sono posti pubblicati. Leggiamo comunque volentieri la tua candidatura spontanea.",
+      "description": "Progettiamo, costruiamo e seguiamo impianti solari nella Svizzera tedesca. Cerchiamo nuovi colleghi e leggiamo volentieri la tua candidatura.",
       "cta": "Invia la candidatura per e-mail",
-      "subject": "Candidatura spontanea"
+      "subject": "Candidatura"
     },
     "areas": {
       "title": "A cosa lavoriamo",

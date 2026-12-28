@@ -124,7 +124,7 @@
     },
     "careers": {
       "title": "Careers: Solar Industry Jobs | Free State AG",
-      "description": "Work in the solar industry at Free State AG. We install, plan and advise in German-speaking Switzerland and look forward to your open application."
+      "description": "Work in the solar industry at Free State AG. We install, plan and advise in German-speaking Switzerland. We are hiring and look forward to your application."
     },
     "faq": {
       "title": "Solar FAQ: Common Questions About Photovoltaics",
@@ -11556,14 +11556,14 @@
           "consentRequired": "Please accept to continue"
         }
       },
-      "success": "Thanks, you're subscribed. We'll be in touch when roles open.",
+      "success": "Thanks, you're subscribed. We'll be in touch when a position fits your profile.",
       "error": "Something went wrong. Please try again."
     },
     "hero": {
       "title": "Working at Free State AG",
-      "description": "We plan, build and look after solar systems in German-speaking Switzerland. No position is advertised at the moment. We are still happy to read your open application.",
+      "description": "We plan, build and look after solar systems in German-speaking Switzerland. We are hiring and would like to hear from you.",
       "cta": "Send application by email",
-      "subject": "Open application"
+      "subject": "Application"
     },
     "areas": {
       "title": "What we work on",

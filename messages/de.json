@@ -124,7 +124,7 @@
     },
     "careers": {
       "title": "Karriere: Jobs in der Solarbranche | Free State AG",
-      "description": "Arbeiten in der Solarbranche bei Free State AG. Wir montieren, planen und beraten in der Deutschschweiz und freuen uns auf Ihre Initiativbewerbung."
+      "description": "Arbeiten in der Solarbranche bei Free State AG. Wir montieren, planen und beraten in der Deutschschweiz, suchen Verstärkung und freuen uns auf Ihre Bewerbung."
     },
     "faq": {
       "title": "Solaranlage FAQ: Häufige Fragen zu Photovoltaik",
@@ -11365,14 +11365,14 @@
           "consentRequired": "Bitte stimmen Sie zu, um fortzufahren"
         }
       },
-      "success": "Vielen Dank für Ihre Anmeldung. Wir melden uns, sobald Stellen offen sind.",
+      "success": "Vielen Dank für Ihre Anmeldung. Wir melden uns, sobald eine Stelle zu Ihrem Profil passt.",
       "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
     },
     "hero": {
       "title": "Arbeiten bei Free State AG",
-      "description": "Wir planen, bauen und betreuen Solaranlagen in der Deutschschweiz. Aktuell ist keine Stelle ausgeschrieben. Ihre Initiativbewerbung lesen wir trotzdem gern.",
+      "description": "Wir planen, bauen und betreuen Solaranlagen in der Deutschschweiz. Dafür suchen wir Verstärkung und freuen uns auf Ihre Bewerbung.",
       "cta": "Bewerbung per E-Mail senden",
-      "subject": "Initiativbewerbung"
+      "subject": "Bewerbung"
     },
     "areas": {
       "title": "Woran wir arbeiten",
