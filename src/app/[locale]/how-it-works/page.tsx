@@ -86,7 +86,7 @@ const HowItWorksPage = async () => {
         icons={{
           plan: 'plan',
           permits: 'contract',
-          build: 'roof',
+          build: 'helmet',
           start: 'sun',
         }}
         numbered

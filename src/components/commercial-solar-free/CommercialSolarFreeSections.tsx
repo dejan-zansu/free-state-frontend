@@ -30,8 +30,7 @@ import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
 const STEPS_IMAGE = '/images/pv-service/technicians-module-on-roof.webp'
-const CONTACT_IMAGE =
-  '/images/solar-free/multi-family-contact-person-63995f.webp'
+const CONTACT_IMAGE = '/images/team-peter-700a37.png'
 
 const POINT_KEYS = ['1', '2', '3'] as const
 const STEP_KEYS = ['1', '2', '3', '4'] as const
@@ -130,12 +129,17 @@ export const CommercialFacts = async ({ segment }: SegmentProps) => {
       : {
           image: config.factsImage,
           alt: t(`segments.${segment}.factsImageAlt`),
+          className: 'object-bottom',
         }
   return (
     <OfferFacts
       tone={segment ? 'light' : 'sand'}
       title={t('shared.factsTitle')}
-      intro={tModels('free.taglineBusiness')}
+      intro={tModels(
+        segment === 'multiFamily' || segment === 'public'
+          ? 'free.tagline'
+          : 'free.taglineBusiness'
+      )}
       rows={SOLAR_MODEL_ROWS.map(row => ({
         label: tModels(`rows.${row}`),
         value: tModels(`free.values.${row}`),

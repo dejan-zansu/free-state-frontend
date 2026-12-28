@@ -140,7 +140,7 @@ export default function ProductsExplorer({ products, selected }: Props) {
                 {api.imageUrl ? (
                   <Image src={api.imageUrl} alt={heading} fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-contain p-10" />
                 ) : null}
-                <p className="absolute inset-x-0 bottom-4 text-center text-base text-pine/60">{t('noModel')}</p>
+                <p className="absolute inset-x-0 bottom-4 text-center text-base text-pine/75">{t('noModel')}</p>
               </div>
             )}
             <dl className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 px-1 text-base text-pine/65">

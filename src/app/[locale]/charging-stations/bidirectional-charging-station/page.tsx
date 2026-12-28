@@ -58,7 +58,7 @@ const BidirectionalChargingStationPage = async () => {
       </PageSection>
       <IconSection
         namespace="bidirectionalChargingStation.needs"
-        icons={{ car: 'car', station: 'wallbox', control: 'phone' }}
+        icons={{ car: 'car', station: 'wallbox', control: 'inverter' }}
         tone="sage"
       />
       <PageSection title={t('types.title')}>

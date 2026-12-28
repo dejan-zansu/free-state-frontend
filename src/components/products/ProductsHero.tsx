@@ -14,7 +14,7 @@ export default async function ProductsHero({ productCount }: { productCount: num
           className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full"
           style={{ backgroundColor: 'rgba(183, 254, 26, 0.55)', filter: 'blur(140px)' }}
         />
-        <nav aria-label={t('breadcrumb')} className="mb-6 text-sm uppercase tracking-[0.08em] text-pine/60 sm:text-base">
+        <nav aria-label={t('breadcrumb')} className="mb-6 text-sm uppercase tracking-[0.08em] text-pine/75 sm:text-base">
           freestate.ch / {t('breadcrumb')}
         </nav>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">

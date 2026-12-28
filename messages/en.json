@@ -1455,7 +1455,7 @@
           }
         },
         "included": [
-          "Solar system from 100 to 1000 kWp on roof or facade",
+          "Solar system up to 1'000 kWp on roof or facade",
           "Inverter and energy management with real-time data",
           "Planning and turnkey installation",
           "Operation, maintenance and insurance",
@@ -1518,7 +1518,7 @@
             },
             "size": {
               "question": "How large does the roof have to be?",
-              "answer": "Here we plan systems from 100 to 1,000 kWp. That takes around 500 m² of free area or more. If your roof is smaller, ask us anyway."
+              "answer": "Roofs from 200 m² are usually suitable. 500 m² has room for around 100 kWp, and the largest systems we plan are 1'000 kWp. If your roof is smaller, ask us anyway."
             },
             "tenant": {
               "question": "We rent the hall. Is it still possible?",
@@ -1565,7 +1565,7 @@
           "you have a large hall, barn or stable roof area",
           "you want to reduce your electricity costs without investing"
         ],
-        "factsImageAlt": "Aerial view of a solar system on a farm",
+        "factsImageAlt": "Barn roof with solar modules in front of fields",
         "focus": {
           "title": "When the farm needs power",
           "description": "Many jobs can be moved into the sunny hours.",
@@ -2376,7 +2376,7 @@
         {
           "title": "Subsidies, feed-in payment and taxes",
           "paragraphs": [
-            "The federal government supports solar systems with a one-off subsidy (Einmalvergütung), which is paid out through Pronovo. Depending on the location, there are also contributions from the canton and the municipality. For existing buildings, the investment can be deducted from taxes as property maintenance in almost all cantons.",
+            "The federal government supports solar systems with a one-off subsidy (Einmalvergütung), which is paid out through Pronovo. Depending on the location, there are also contributions from the canton and the municipality. For existing buildings, the investment can be deducted from taxes as property maintenance in almost all cantons. For the direct federal tax, the deduction applies until the end of 2028.",
             "You receive a feed-in payment from the grid operator for the electricity you feed into the grid. Since 2026, a minimum feed-in payment of 6 Rappen per kilowatt hour has applied to systems of up to 30 kW. Because grid electricity costs several times as much, self-consumption is the most important lever for profitability."
           ],
           "links": [
@@ -2483,7 +2483,7 @@
           },
           {
             "question": "Can I get a solar system without any capital of my own?",
-            "answer": "Yes. With SolarFree you get the system without any investment of your own, and with SolarAbo you pay for it in fixed monthly instalments. Both models allow you to buy it later."
+            "answer": "Yes. With SolarFree you get the system without any investment of your own and can buy it later. With SolarAbo it belongs to you from day one, and you pay for it in fixed monthly instalments with no down payment."
           },
           {
             "question": "How long does a solar system last?",
@@ -4629,7 +4629,7 @@
             "Some calculators are there mainly to collect addresses. A few patterns give them away."
           ],
           "bullets": [
-            "The result only appears once you have entered your name, phone number and email address.",
+            "Even the system size and the yield only appear once you have entered your name, phone number and email address.",
             "Only a single figure is shown, without the assumptions behind it.",
             "Payback periods of just a few years, without consumption and tariff ever being asked for.",
             "No statement of whether subsidies, the tax deduction and VAT are included.",
@@ -4771,7 +4771,7 @@
         {
           "title": "What battery storage does",
           "paragraphs": [
-            "Without a battery, a household typically uses 30 to 35 per cent of its own solar power itself, and the rest flows into the grid. With a suitably sized battery, this share rises to around 70 per cent. Power from the roof then also covers the evening, the night and the early morning.",
+            "Without a battery, a household typically uses around 30 per cent of its own solar power itself, and the rest flows into the grid. With a suitably sized battery, this share rises to 55 to 70 per cent. Power from the roof then also covers the evening, the night and the early morning.",
             "Every kilowatt hour from the battery replaces electricity from the grid. At the same time, you lose the payment you would have received for feeding it in. The benefit of the battery is the difference between the two."
           ]
         },
@@ -5264,7 +5264,7 @@
           },
           {
             "question": "Is the more expensive borehole worth it?",
-            "answer": "After subsidies, it costs around CHF 14'000 more in our example and saves around CHF 540 of electricity a year. Over twenty years, around three quarters of the extra cost comes back. The borehole lasts longer than the heat pump itself, though, so the next unit needs no new drilling. Whether drilling is allowed at your location also comes into the decision in the end."
+            "answer": "After subsidies, it costs around CHF 14'000 more in our example and saves around CHF 530 of electricity a year. Over twenty years, around three quarters of the extra cost comes back. The borehole lasts longer than the heat pump itself, though, so the next unit needs no new drilling. Whether drilling is allowed at your location also comes into the decision in the end."
           },
           {
             "question": "How much subsidy do I get?",
@@ -11202,7 +11202,7 @@
           },
           "permissionToOperate": {
             "question": "What is the grid connection application?",
-            "answer": "Before commissioning, we submit the grid connection application for your system to the grid operator and register it with Pronovo for the one-off remuneration. After completion, the electrician reports the system to the grid operator, who approves commissioning. Processing usually takes a few weeks."
+            "answer": "Before installation, we submit the grid connection application for your system to the grid operator. After completion, the electrician reports the system there and the grid operator approves commissioning. We then apply to Pronovo for the one-off remuneration. Processing usually takes a few weeks."
           }
         }
       },
@@ -11264,7 +11264,7 @@
           },
           "taxCredits": {
             "question": "Are there tax benefits for going solar?",
-            "answer": "Yes. In most cantons, the investment in a solar system is deductible from taxable income. In addition, you receive the one-off remuneration from Pronovo. Contact our solar advisors for details on your canton."
+            "answer": "Yes. In most cantons, the investment in a solar system is deductible from taxable income. For the direct federal tax, the deduction applies until the end of 2028. In addition, you receive the one-off remuneration from Pronovo. Contact our solar advisors for details on your canton."
           }
         }
       },
@@ -11322,7 +11322,7 @@
           },
           "placement": {
             "question": "Where will my battery be placed?",
-            "answer": "Batteries are typically wall-mounted in garages, utility rooms or on exterior walls."
+            "answer": "Usually in the basement, the utility room or the garage, close to the fuse box. The room should be dry and free of frost."
           },
           "batteryMaintenance": {
             "question": "Do I need to do any setup or maintenance on my battery?",
@@ -11448,7 +11448,7 @@
         },
         "first": {
           "year": "2010",
-          "title": "The first solar projects",
+          "title": "Solar power becomes the focus",
           "body": "Modules get cheaper, and since 2009 the federal government has paid for solar power fed into the grid. The office works more and more with photovoltaics."
         },
         "storage": {
@@ -11751,7 +11751,8 @@
           "title": "Tax deduction",
           "paragraphs": [
             "The investment in a solar system on an existing building can be deducted from taxable income as property maintenance in almost all cantons. For new buildings, the deduction does not usually apply.",
-            "The cantons treat the one-off federal subsidy (Einmalvergütung) differently. In most, it counts as taxable income, and the whole investment is deductible. In some, it is instead subtracted from the deductible costs. On balance, the effect is similar, and it depends on your marginal tax rate."
+            "The cantons treat the one-off federal subsidy (Einmalvergütung) differently. In most, it counts as taxable income, and the whole investment is deductible. In some, it is instead subtracted from the deductible costs. On balance, the effect is similar, and it depends on your marginal tax rate.",
+            "If you build the system by the end of 2028, you can still deduct the costs from both federal and cantonal taxes. From 1 January 2029, the deduction no longer applies to the direct federal tax. The cantons may keep it for a limited time."
           ],
           "links": [
             {
@@ -11810,7 +11811,7 @@
           },
           {
             "question": "How much is the one-off federal subsidy (Einmalvergütung)?",
-            "answer": "It is based on the output of the system and is adjusted regularly. You will find the current rates and examples for typical system sizes on our cost page."
+            "answer": "For roof-mounted systems with self-consumption, it is CHF 360 per kW up to 30 kW and CHF 300 for each further kW up to 100 kW (as of 2026). A 10 kWp system therefore receives CHF 3'600. You will find more examples on our cost page."
           },
           {
             "question": "When do I have to submit the subsidy application?",
@@ -11822,7 +11823,7 @@
           },
           {
             "question": "Do I have to pay tax on the subsidy?",
-            "answer": "In most cantons, yes. There, the one-off federal subsidy (Einmalvergütung) counts as income. Some cantons subtract it from the deductible costs instead. In both cases, for existing buildings you can claim the investment as property maintenance in almost all cantons."
+            "answer": "In most cantons, yes. There, the one-off federal subsidy (Einmalvergütung) counts as income. Some cantons subtract it from the deductible costs instead. In both cases, for existing buildings you can claim the investment as property maintenance in almost all cantons. For the direct federal tax, the deduction applies until the end of 2028."
           },
           {
             "question": "Who takes care of the applications?",
@@ -13919,7 +13920,7 @@
         },
         "tax": {
           "title": "Deduct from tax",
-          "body": "For existing buildings, almost all cantons treat the investment as property maintenance."
+          "body": "For existing buildings, almost all cantons treat the investment as property maintenance. For the direct federal tax, the deduction applies until the end of 2028."
         }
       }
     },
@@ -14074,7 +14075,7 @@
         },
         "tax": {
           "question": "Can I deduct the costs from tax?",
-          "answer": "In most cantons yes, as property maintenance for existing buildings."
+          "answer": "In most cantons yes, as property maintenance for existing buildings. For the direct federal tax, the deduction applies until the end of 2028."
         }
       }
     },

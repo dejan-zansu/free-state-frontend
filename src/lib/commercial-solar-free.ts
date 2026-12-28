@@ -26,14 +26,15 @@ export const COMMERCIAL_SEGMENTS = {
   },
   industry: {
     href: '/commercial/solar-free/industry-commercial',
-    image: '/images/photography/commercial-flat-roof-pv-array-halls-landscape-crop-0771.webp',
+    image:
+      '/images/photography/commercial-flat-roof-pv-array-halls-landscape-crop-0771.webp',
     video: `${VIDEO_BASE}/FreeState%20-%20Industrial.mp4`,
   },
   farm: {
     href: '/commercial/solar-free/farmhouses',
     image: '/images/photography/barn-pv-roof-trees-landscape-crop-0599.webp',
     video: null,
-    factsImage: '/images/solar-free/farmhouses-how-pv-1-248feb.webp',
+    factsImage: '/images/photography/barn-pv-roof-farmland-hillside-0599.webp',
   },
   public: {
     href: '/commercial/solar-free/public-buildings',

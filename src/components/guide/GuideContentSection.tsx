@@ -45,7 +45,12 @@ const GuideContentSection = async ({
 
   return (
     <>
-      <section className="bg-[#FDFFF5] px-4 sm:px-6 py-16 md:py-24">
+      <section
+        className={cn(
+          'bg-[#FDFFF5] px-4 sm:px-6 py-16 md:py-24',
+          isSplit && 'lg:px-[106px]'
+        )}
+      >
         <div
           className={
             isSplit ? 'max-w-[1228px] mx-auto' : 'max-w-[860px] mx-auto'

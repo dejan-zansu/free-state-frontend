@@ -77,7 +77,7 @@ const HeatPumpsProductsPage = async () => {
       ))}
       <IconSection
         namespace="heatPumpsProducts.choose"
-        icons={{ output: 'house', flow: 'boiler', scop: 'meter' }}
+        icons={{ output: 'heatPump', flow: 'thermometer', scop: 'meter' }}
       />
       <AdvisorSection namespace="heatPumpsProducts" />
     </>

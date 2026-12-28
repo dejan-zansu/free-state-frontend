@@ -57,8 +57,8 @@ const OfferRequestPage = async () => {
             {ten && (
               <p className="mt-6 text-lg lg:text-[22px] tracking-[-0.02em]">
                 {t('example', {
-                  tenNetMin: chf(ten.netMin),
-                  tenNetMax: chf(ten.netMax),
+                  tenNetMin: chf(Math.round(ten.netMin / 100) * 100),
+                  tenNetMax: chf(Math.round(ten.netMax / 100) * 100),
                   tenSubsidy: chf(ten.subsidy),
                 })}
               </p>

@@ -4,7 +4,6 @@ import FeaturedProject from '@/components/about-us/FeaturedProject'
 import FounderSection from '@/components/about-us/FounderSection'
 import LocationsCTA from '@/components/about-us/LocationsCTA'
 import SolutionsSection from '@/components/about-us/SolutionsSection'
-import ContactMap from '@/components/ContactMap'
 import PageHero from '@/components/PageHero'
 import { LinkButton } from '@/components/ui/link-button'
 import { useTranslations } from 'next-intl'
@@ -56,7 +55,6 @@ const AboutUsPage = () => {
       <FeaturedProject />
       <SolutionsSection />
       <LocationsCTA />
-      <ContactMap />
     </div>
   )
 }

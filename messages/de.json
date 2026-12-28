@@ -1455,7 +1455,7 @@
           }
         },
         "included": [
-          "Solaranlage von 100 bis 1000 kWp auf Dach oder Fassade",
+          "Solaranlage bis 1'000 kWp auf Dach oder Fassade",
           "Wechselrichter und Energiemanagement mit Echtzeit-Daten",
           "Planung und schlüsselfertige Montage",
           "Betrieb, Wartung und Versicherung",
@@ -1518,7 +1518,7 @@
             },
             "size": {
               "question": "Wie gross muss das Dach sein?",
-              "answer": "Hier planen wir Anlagen von 100 bis 1'000 kWp. Dafür braucht es rund 500 m² freie Fläche oder mehr. Ist Ihr Dach kleiner, fragen Sie uns trotzdem."
+              "answer": "In der Regel eignen sich Dächer ab 200 m². Auf 500 m² haben rund 100 kWp Platz, die grössten Anlagen planen wir mit 1'000 kWp. Ist Ihr Dach kleiner, fragen Sie uns trotzdem."
             },
             "tenant": {
               "question": "Wir sind in der Halle eingemietet. Geht das auch?",
@@ -1565,7 +1565,7 @@
           "Sie eine grosse Hallen-, Scheunen- oder Stalldachfläche haben",
           "Sie Ihre Stromkosten senken wollen, ohne zu investieren"
         ],
-        "factsImageAlt": "Solaranlage bei einem Landwirtschaftsbetrieb aus der Luft",
+        "factsImageAlt": "Scheunendach mit Solarmodulen vor Feldern",
         "focus": {
           "title": "Wann der Hof Strom braucht",
           "description": "Viele Arbeiten lassen sich in die Sonnenstunden legen.",
@@ -2376,7 +2376,7 @@
         {
           "title": "Förderung, Vergütung und Steuern",
           "paragraphs": [
-            "Der Bund fördert Solaranlagen mit der Einmalvergütung, die über Pronovo ausbezahlt wird. Dazu kommen je nach Standort Beiträge von Kanton und Gemeinde. Die Investition lässt sich bei bestehenden Gebäuden in fast allen Kantonen als Liegenschaftsunterhalt von den Steuern abziehen.",
+            "Der Bund fördert Solaranlagen mit der Einmalvergütung, die über Pronovo ausbezahlt wird. Dazu kommen je nach Standort Beiträge von Kanton und Gemeinde. Die Investition lässt sich bei bestehenden Gebäuden in fast allen Kantonen als Liegenschaftsunterhalt von den Steuern abziehen. Bei der direkten Bundessteuer gilt der Abzug noch bis Ende 2028.",
             "Für Strom, den Sie ins Netz einspeisen, zahlt der Netzbetreiber eine Rückliefervergütung. Seit 2026 gilt für Anlagen bis 30 kW eine Minimalvergütung von 6 Rappen pro Kilowattstunde. Weil der Netzstrom ein Mehrfaches kostet, ist der Eigenverbrauch der wichtigste Hebel für die Wirtschaftlichkeit."
           ],
           "links": [
@@ -2483,7 +2483,7 @@
           },
           {
             "question": "Kann ich eine Solaranlage auch ohne Eigenkapital bekommen?",
-            "answer": "Ja. Mit SolarFree erhalten Sie die Anlage ohne Eigeninvestition, mit SolarAbo bezahlen Sie sie in festen Monatsraten. Beide Modelle lassen einen späteren Kauf zu."
+            "answer": "Ja. Mit SolarFree erhalten Sie die Anlage ohne Eigeninvestition und können sie später kaufen. Mit SolarAbo gehört sie Ihnen vom ersten Tag an, und Sie bezahlen sie ohne Anzahlung in festen Monatsraten."
           },
           {
             "question": "Wie lange hält eine Solaranlage?",
@@ -3661,7 +3661,7 @@
             "Es gibt Rechner, die vor allem Adressen sammeln. Sie erkennen sie an ein paar Mustern."
           ],
           "bullets": [
-            "Das Ergebnis erscheint erst nach Eingabe von Name, Telefonnummer und E-Mail.",
+            "Schon Leistung und Stromertrag erscheinen erst nach Eingabe von Name, Telefonnummer und E-Mail.",
             "Es wird nur eine einzige Zahl gezeigt, ohne die Annahmen dahinter.",
             "Amortisationszeiten von wenigen Jahren, ohne dass Verbrauch und Tarif abgefragt wurden.",
             "Keine Angabe dazu, ob Förderung, Steuerabzug und Mehrwertsteuer enthalten sind.",
@@ -3803,7 +3803,7 @@
         {
           "title": "Was ein Batteriespeicher leistet",
           "paragraphs": [
-            "Ohne Speicher verbraucht ein Haushalt typischerweise 30 bis 35 Prozent des eigenen Solarstroms selbst, der Rest fliesst ins Netz. Mit einem passend dimensionierten Speicher steigt dieser Anteil auf rund 70 Prozent. Der Strom vom Dach deckt dann auch den Abend, die Nacht und den frühen Morgen.",
+            "Ohne Speicher verbraucht ein Haushalt typischerweise rund 30 Prozent des eigenen Solarstroms selbst, der Rest fliesst ins Netz. Mit einem passend dimensionierten Speicher steigt dieser Anteil auf 55 bis 70 Prozent. Der Strom vom Dach deckt dann auch den Abend, die Nacht und den frühen Morgen.",
             "Jede Kilowattstunde aus dem Speicher ersetzt Strom aus dem Netz. Gleichzeitig entfällt die Vergütung, die Sie für die Einspeisung erhalten hätten. Der Vorteil des Speichers ist die Differenz zwischen beidem."
           ]
         },
@@ -4296,7 +4296,7 @@
           },
           {
             "question": "Rechnet sich die teurere Erdsonde?",
-            "answer": "Nach Abzug der Förderung kostet sie in unserem Beispiel rund CHF 14'000 mehr und spart pro Jahr Strom für rund CHF 540. In zwanzig Jahren kommen so rund drei Viertel des Aufpreises zurück. Die Erdsonde hält aber länger als die Wärmepumpe selbst, beim nächsten Gerät fällt die Bohrung also weg. Ob eine Bohrung an Ihrem Standort erlaubt ist, entscheidet am Ende mit."
+            "answer": "Nach Abzug der Förderung kostet sie in unserem Beispiel rund CHF 14'000 mehr und spart pro Jahr Strom für rund CHF 530. In zwanzig Jahren kommen so rund drei Viertel des Aufpreises zurück. Die Erdsonde hält aber länger als die Wärmepumpe selbst, beim nächsten Gerät fällt die Bohrung also weg. Ob eine Bohrung an Ihrem Standort erlaubt ist, entscheidet am Ende mit."
           },
           {
             "question": "Wie viel Förderung bekomme ich?",
@@ -11011,7 +11011,7 @@
           },
           "permissionToOperate": {
             "question": "Was ist das Anschlussgesuch?",
-            "answer": "Vor der Inbetriebnahme reichen wir beim Netzbetreiber das Anschlussgesuch für Ihre Anlage ein und melden sie bei Pronovo für die Einmalvergütung an. Nach der Fertigstellung meldet der Elektroinstallateur die Anlage beim Netzbetreiber, der die Inbetriebnahme freigibt. Die Bearbeitung dauert in der Regel einige Wochen."
+            "answer": "Vor der Montage reichen wir beim Netzbetreiber das Anschlussgesuch für Ihre Anlage ein. Nach der Fertigstellung meldet der Elektroinstallateur sie dort, und der Netzbetreiber gibt die Inbetriebnahme frei. Danach beantragen wir bei Pronovo die Einmalvergütung. Die Bearbeitung dauert in der Regel einige Wochen."
           }
         }
       },
@@ -11073,7 +11073,7 @@
           },
           "taxCredits": {
             "question": "Gibt es Steuervorteile für Solar?",
-            "answer": "Ja. Die Investition in eine Solaranlage ist in den meisten Kantonen vom steuerbaren Einkommen abziehbar. Zusätzlich erhalten Sie die Einmalvergütung von Pronovo. Kontaktieren Sie unsere Solarberater für Details zu Ihrem Kanton."
+            "answer": "Ja. Die Investition in eine Solaranlage ist in den meisten Kantonen vom steuerbaren Einkommen abziehbar. Bei der direkten Bundessteuer gilt der Abzug noch bis Ende 2028. Zusätzlich erhalten Sie die Einmalvergütung von Pronovo. Kontaktieren Sie unsere Solarberater für Details zu Ihrem Kanton."
           }
         }
       },
@@ -11131,7 +11131,7 @@
           },
           "placement": {
             "question": "Wo wird meine Batterie platziert?",
-            "answer": "Batterien werden typischerweise an der Wand in Garagen, Technikräumen oder an Aussenwänden montiert."
+            "answer": "Meist im Keller, im Technikraum oder in der Garage, nahe beim Sicherungskasten. Der Raum sollte trocken und frostfrei sein."
           },
           "batteryMaintenance": {
             "question": "Muss ich meine Batterie warten oder einrichten?",
@@ -11257,7 +11257,7 @@
         },
         "first": {
           "year": "2010",
-          "title": "Die ersten Solarprojekte",
+          "title": "Solarstrom wird zum Schwerpunkt",
           "body": "Module werden günstiger, und seit 2009 vergütet der Bund eingespeisten Solarstrom. Das Büro beschäftigt sich immer stärker mit Photovoltaik."
         },
         "storage": {
@@ -11560,7 +11560,8 @@
           "title": "Steuerabzug",
           "paragraphs": [
             "Die Investition in eine Solaranlage auf einem bestehenden Gebäude lässt sich in fast allen Kantonen als Liegenschaftsunterhalt vom steuerbaren Einkommen abziehen. Bei Neubauten gilt der Abzug in der Regel nicht.",
-            "Die Kantone behandeln die Einmalvergütung unterschiedlich. In den meisten gilt sie als steuerbares Einkommen, und die ganze Investition ist abziehbar. In einigen wird sie stattdessen von den abziehbaren Kosten abgezogen. Unter dem Strich ist der Effekt ähnlich, und er hängt von Ihrem Grenzsteuersatz ab."
+            "Die Kantone behandeln die Einmalvergütung unterschiedlich. In den meisten gilt sie als steuerbares Einkommen, und die ganze Investition ist abziehbar. In einigen wird sie stattdessen von den abziehbaren Kosten abgezogen. Unter dem Strich ist der Effekt ähnlich, und er hängt von Ihrem Grenzsteuersatz ab.",
+            "Wer die Anlage bis Ende 2028 baut, zieht die Kosten noch bei Bund und Kanton ab. Ab dem 01.01.2029 entfällt der Abzug bei der direkten Bundessteuer. Die Kantone dürfen ihn befristet weiterführen."
           ],
           "links": [
             {
@@ -11619,7 +11620,7 @@
           },
           {
             "question": "Wie hoch ist die Einmalvergütung?",
-            "answer": "Sie richtet sich nach der Leistung der Anlage und wird regelmässig angepasst. Die aktuellen Sätze und Beispiele für typische Anlagengrössen finden Sie auf unserer Kostenseite."
+            "answer": "Für angebaute Anlagen mit Eigenverbrauch sind es CHF 360 pro kW bis 30 kW und CHF 300 für jedes weitere kW bis 100 kW (Stand 2026). Eine Anlage mit 10 kWp erhält also CHF 3'600. Weitere Beispiele finden Sie auf unserer Kostenseite."
           },
           {
             "question": "Wann muss ich das Fördergesuch einreichen?",
@@ -11631,7 +11632,7 @@
           },
           {
             "question": "Muss ich die Förderung versteuern?",
-            "answer": "In den meisten Kantonen ja, dort gilt die Einmalvergütung als Einkommen. Einige Kantone ziehen sie stattdessen von den abziehbaren Kosten ab. In beiden Fällen können Sie die Investition bei bestehenden Gebäuden in fast allen Kantonen als Liegenschaftsunterhalt geltend machen."
+            "answer": "In den meisten Kantonen ja, dort gilt die Einmalvergütung als Einkommen. Einige Kantone ziehen sie stattdessen von den abziehbaren Kosten ab. In beiden Fällen können Sie die Investition bei bestehenden Gebäuden in fast allen Kantonen als Liegenschaftsunterhalt geltend machen. Bei der direkten Bundessteuer gilt der Abzug noch bis Ende 2028."
           },
           {
             "question": "Wer kümmert sich um die Gesuche?",
@@ -13919,7 +13920,7 @@
         },
         "tax": {
           "title": "Von den Steuern abziehen",
-          "body": "Bei bestehenden Gebäuden zählt die Investition in fast allen Kantonen als Liegenschaftsunterhalt."
+          "body": "Bei bestehenden Gebäuden zählt die Investition in fast allen Kantonen als Liegenschaftsunterhalt. Bei der direkten Bundessteuer gilt der Abzug noch bis Ende 2028."
         }
       }
     },
@@ -14074,7 +14075,7 @@
         },
         "tax": {
           "question": "Kann ich die Kosten von den Steuern abziehen?",
-          "answer": "In den meisten Kantonen ja, als Liegenschaftsunterhalt bei bestehenden Gebäuden."
+          "answer": "In den meisten Kantonen ja, als Liegenschaftsunterhalt bei bestehenden Gebäuden. Bei der direkten Bundessteuer gilt der Abzug noch bis Ende 2028."
         }
       }
     },
@@ -15218,7 +15219,7 @@
   },
   "apartmentBuilding": {
     "hero": {
-      "title": "Ladeinfrastruktur für Immobilienverwaltungen",
+      "title": "Ladeinfrastruktur für Immobilien­verwaltungen",
       "description": "Eine Liegenschaft oder zwanzig. Wir erfassen Ihre Garagen, schlagen eine Ausbaustufe vor und liefern Kosten, die Sie vorlegen können."
     },
     "stages": {
@@ -15316,7 +15317,7 @@
   },
   "fastChargingStations": {
     "hero": {
-      "title": "Schnellladestationen",
+      "title": "Schnelllade­stationen",
       "description": "In der Zeit eines Einkaufs von leer auf 80 %. Wir planen Standort, Netzanschluss und Betrieb."
     },
     "time": {

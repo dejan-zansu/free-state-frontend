@@ -40,7 +40,7 @@ const HeatPumpsHowItWorksPage = async () => {
       </PageSection>
       <IconSection
         namespace="heatPumpsHowItWorks.types"
-        icons={{ air: 'heatPump', ground: 'layers', water: 'boiler' }}
+        icons={{ air: 'heatPump', ground: 'layers', water: 'drop' }}
         tone="sage"
       />
       <PageSection

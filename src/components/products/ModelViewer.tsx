@@ -247,7 +247,7 @@ export default function ModelViewer({
       )}
 
       {controls && revealed && loaded && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-sm text-pine/55 sm:text-base">
+        <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-sm text-pine/75 sm:text-base">
           {t('hint')}
         </p>
       )}

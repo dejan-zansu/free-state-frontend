@@ -47,7 +47,7 @@ const SolarSystemsPage = async () => {
       <LightHero
         title={t('hero.title')}
         description={t('hero.description')}
-        image="/images/photography/pv-modules-around-roof-dormer-1177.webp"
+        image="/images/photography/tiled-roof-four-black-modules-wooden-gable-0718.webp"
       >
         <LinkButton href="/calculator">{tKit('calculator')}</LinkButton>
         <LinkButton href="/cost" variant="outline-primary">

@@ -70,7 +70,7 @@ const HeatPumpsServicePage = async () => {
       </PageSection>
       <IconSection
         namespace="heatPumpsService.prepare"
-        icons={{ model: 'heatPump', code: 'plan', when: 'calendar' }}
+        icons={{ model: 'heatPump', code: 'scan', when: 'calendar' }}
         tone="sage"
       />
       <AdvisorSection namespace="heatPumpsService" />

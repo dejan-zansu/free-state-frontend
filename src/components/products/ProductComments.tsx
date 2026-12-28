@@ -102,7 +102,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
         <p className="mt-1 text-base text-pine/70">{t('subtitle', { name: productName })}</p>
 
         {isLoading ? (
-          <div className="mt-8 flex items-center gap-2 text-base text-pine/60">
+          <div className="mt-8 flex items-center gap-2 text-base text-pine/75">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             {t('loading')}
           </div>
@@ -121,7 +121,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <p className="text-base font-semibold text-pine">{c.authorName}</p>
-                    <time dateTime={c.createdAt} className="text-base text-pine/55">
+                    <time dateTime={c.createdAt} className="text-base text-pine/75">
                       {dateFormatter.format(new Date(c.createdAt))}
                     </time>
                     {c.rating != null && (
@@ -177,7 +177,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
             </div>
             <div>
               <Label htmlFor="pc-email" className="text-base text-pine">
-                {t('email')} <span className="text-pine/50">({t('optional')})</span>
+                {t('email')} <span className="text-pine/75">({t('optional')})</span>
               </Label>
               <Input
                 id="pc-email"
@@ -189,12 +189,12 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
                 className="mt-1.5 h-11 bg-white text-base md:text-base dark:bg-white"
                 aria-invalid={touched && !emailOk}
               />
-              <p className="mt-1 text-base text-pine/55">{t('emailHint')}</p>
+              <p className="mt-1 text-base text-pine/75">{t('emailHint')}</p>
               {touched && !emailOk && <p className="mt-1 text-base text-energy">{t('emailError')}</p>}
             </div>
             <div>
               <p className="text-base text-pine">
-                {t('rating')} <span className="text-pine/50">({t('optional')})</span>
+                {t('rating')} <span className="text-pine/75">({t('optional')})</span>
               </p>
               <div className="mt-1.5 flex items-center gap-1" role="radiogroup" aria-label={t('rating')}>
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -247,7 +247,7 @@ export default function ProductComments({ equipmentType, equipmentId, productNam
                 t('submit')
               )}
             </button>
-            <p className="text-sm text-pine/55 sm:text-base">{t('moderationNote')}</p>
+            <p className="text-sm text-pine/75 sm:text-base">{t('moderationNote')}</p>
           </div>
         </form>
       </aside>

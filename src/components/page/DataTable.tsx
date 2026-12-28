@@ -50,7 +50,8 @@ const DataTable = ({
                 </span>
                 <span
                   className={cn(
-                    'text-right md:text-left',
+                    'min-w-0 text-right wrap-break-word max-[359px]:hyphens-auto md:text-left',
+                    cell.length <= 16 && 'md:whitespace-nowrap',
                     strongLast && index === row.cells.length - 1 && 'font-bold'
                   )}
                 >

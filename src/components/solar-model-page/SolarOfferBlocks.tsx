@@ -102,7 +102,9 @@ export const OfferFacts = ({
   title: string
   intro: string
   rows: { label: string; value: string }[]
-  media: { video: string; label: string } | { image: string; alt: string }
+  media:
+    | { video: string; label: string }
+    | { image: string; alt: string; className?: string }
   tone?: Tone
 }) => (
   <section className={cn('text-[#062E25]', TONE_CLASS[tone])}>
@@ -144,7 +146,7 @@ export const OfferFacts = ({
             alt={media.alt}
             fill
             sizes="(min-width: 1024px) 580px, 100vw"
-            className="object-cover"
+            className={cn('object-cover', media.className)}
           />
         )}
       </div>

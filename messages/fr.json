@@ -1455,7 +1455,7 @@
           }
         },
         "included": [
-          "Installation solaire de 100 à 1000 kWp sur toit ou façade",
+          "Installation solaire jusqu'à 1'000 kWp sur toit ou façade",
           "Onduleur et gestion de l'énergie avec données en temps réel",
           "Planification et montage clé en main",
           "Exploitation, entretien et assurance",
@@ -1518,7 +1518,7 @@
             },
             "size": {
               "question": "Quelle taille le toit doit-il avoir ?",
-              "answer": "Ici, nous planifions des installations de 100 à 1'000 kWp. Il faut environ 500 m² libres ou plus. Si votre toit est plus petit, demandez-nous quand même."
+              "answer": "En règle générale, les toits à partir de 200 m² conviennent. Sur 500 m², il y a de la place pour env. 100 kWp, et les plus grandes installations que nous planifions atteignent 1'000 kWp. Si votre toit est plus petit, demandez-nous quand même."
             },
             "tenant": {
               "question": "Nous louons la halle. Est-ce possible ?",
@@ -1565,7 +1565,7 @@
           "vous avez une grande surface de toit de halle, de grange ou d'étable",
           "vous voulez réduire vos coûts d'électricité sans investir"
         ],
-        "factsImageAlt": "Vue aérienne d'une installation solaire dans une exploitation agricole",
+        "factsImageAlt": "Toit de grange avec modules solaires devant des champs",
         "focus": {
           "title": "Quand la ferme a besoin de courant",
           "description": "Beaucoup de travaux peuvent se faire aux heures de soleil.",
@@ -2376,7 +2376,7 @@
         {
           "title": "Subventions, rétribution et impôts",
           "paragraphs": [
-            "La Confédération soutient les installations solaires par la rétribution unique, versée par Pronovo. S'y ajoutent, selon le lieu, des contributions du canton et de la commune. Pour les bâtiments existants, l'investissement peut être déduit des impôts dans presque tous les cantons, au titre des frais d'entretien de l'immeuble.",
+            "La Confédération soutient les installations solaires par la rétribution unique, versée par Pronovo. S'y ajoutent, selon le lieu, des contributions du canton et de la commune. Pour les bâtiments existants, l'investissement peut être déduit des impôts dans presque tous les cantons, au titre des frais d'entretien de l'immeuble. Pour l'impôt fédéral direct, la déduction est encore possible jusqu'à fin 2028.",
             "Pour le courant que vous injectez dans le réseau, le gestionnaire de réseau verse une rétribution de reprise. Depuis 2026, une rétribution minimale de 6 centimes par kilowattheure s'applique aux installations jusqu'à 30 kW. Comme le courant du réseau coûte plusieurs fois plus cher, l'autoconsommation est le principal levier de la rentabilité."
           ],
           "links": [
@@ -2483,7 +2483,7 @@
           },
           {
             "question": "Puis-je obtenir une installation solaire sans fonds propres ?",
-            "answer": "Oui. Avec SolarFree, vous recevez l'installation sans investissement propre. Avec SolarAbo, vous la payez en mensualités fixes. Les deux modèles permettent un achat ultérieur."
+            "answer": "Oui. Avec SolarFree, vous recevez l'installation sans investissement propre et pouvez l'acheter plus tard. Avec SolarAbo, elle vous appartient dès le premier jour et vous la payez en mensualités fixes, sans acompte."
           },
           {
             "question": "Quelle est la durée de vie d'une installation solaire ?",
@@ -4629,7 +4629,7 @@
             "Certains calculateurs servent surtout à collecter des adresses. Quelques signes les trahissent."
           ],
           "bullets": [
-            "Le résultat n'apparaît qu'après la saisie du nom, du numéro de téléphone et de l'adresse e-mail.",
+            "Même la puissance et la production n'apparaissent qu'après la saisie du nom, du numéro de téléphone et de l'adresse e-mail.",
             "Un seul chiffre est affiché, sans les hypothèses qui le sous-tendent.",
             "Des durées d'amortissement de quelques années, sans que la consommation et le tarif aient été demandés.",
             "Aucune indication sur le fait que les subventions, la déduction fiscale et la TVA soient comprises ou non.",
@@ -4771,7 +4771,7 @@
         {
           "title": "Ce qu'apporte une batterie de stockage",
           "paragraphs": [
-            "Sans batterie, un ménage consomme en général lui-même 30 à 35 pour cent de son courant solaire, et le reste part dans le réseau. Avec une batterie bien dimensionnée, cette part monte à environ 70 pour cent. Le courant du toit couvre alors aussi la soirée, la nuit et le début de la matinée.",
+            "Sans batterie, un ménage consomme en général lui-même environ 30 pour cent de son courant solaire, et le reste part dans le réseau. Avec une batterie bien dimensionnée, cette part monte à 55 à 70 pour cent. Le courant du toit couvre alors aussi la soirée, la nuit et le début de la matinée.",
             "Chaque kilowattheure tiré de la batterie remplace du courant du réseau. En même temps, vous renoncez à la rétribution que vous auriez reçue pour l'injection. L'avantage de la batterie correspond à la différence entre les deux."
           ]
         },
@@ -5264,7 +5264,7 @@
           },
           {
             "question": "La sonde géothermique, plus chère, est-elle rentable ?",
-            "answer": "Après déduction des subventions, elle coûte environ CHF 14'000 de plus dans notre exemple et fait économiser environ CHF 540 d'électricité par an. En vingt ans, environ trois quarts du surcoût sont ainsi récupérés. Mais la sonde géothermique dure plus longtemps que la pompe à chaleur elle-même, le prochain appareil se passe donc de forage. La question de savoir si un forage est autorisé sur votre site entre aussi dans la décision."
+            "answer": "Après déduction des subventions, elle coûte environ CHF 14'000 de plus dans notre exemple et fait économiser environ CHF 530 d'électricité par an. En vingt ans, environ trois quarts du surcoût sont ainsi récupérés. Mais la sonde géothermique dure plus longtemps que la pompe à chaleur elle-même, le prochain appareil se passe donc de forage. La question de savoir si un forage est autorisé sur votre site entre aussi dans la décision."
           },
           {
             "question": "Quel montant de subvention vais-je recevoir ?",
@@ -11202,7 +11202,7 @@
           },
           "permissionToOperate": {
             "question": "Qu'est-ce que la demande de raccordement ?",
-            "answer": "Avant la mise en service, nous déposons la demande de raccordement de votre installation auprès du gestionnaire de réseau et l'annonçons à Pronovo pour la rétribution unique. Une fois les travaux terminés, l'installateur électricien annonce l'installation au gestionnaire de réseau, qui autorise la mise en service. Le traitement prend généralement quelques semaines."
+            "answer": "Avant le montage, nous déposons la demande de raccordement de votre installation auprès du gestionnaire de réseau. Une fois les travaux terminés, l'installateur électricien y annonce l'installation et le gestionnaire de réseau autorise la mise en service. Nous demandons ensuite la rétribution unique à Pronovo. Le traitement prend généralement quelques semaines."
           }
         }
       },
@@ -11264,7 +11264,7 @@
           },
           "taxCredits": {
             "question": "Existe-t-il des avantages fiscaux pour passer au solaire ?",
-            "answer": "Oui. Dans la plupart des cantons, l'investissement dans une installation solaire est déductible du revenu imposable. Vous recevez en outre la rétribution unique de Pronovo. Contactez nos conseillers solaires pour les détails concernant votre canton."
+            "answer": "Oui. Dans la plupart des cantons, l'investissement dans une installation solaire est déductible du revenu imposable. Pour l'impôt fédéral direct, la déduction est encore possible jusqu'à fin 2028. Vous recevez en outre la rétribution unique de Pronovo. Contactez nos conseillers solaires pour les détails concernant votre canton."
           }
         }
       },
@@ -11322,7 +11322,7 @@
           },
           "placement": {
             "question": "Où ma batterie sera-t-elle installée ?",
-            "answer": "Les batteries sont généralement montées au mur dans les garages, les locaux techniques ou sur les murs extérieurs."
+            "answer": "Le plus souvent à la cave, dans le local technique ou au garage, près du tableau électrique. Le local doit être sec et à l'abri du gel."
           },
           "batteryMaintenance": {
             "question": "Dois-je configurer ou entretenir ma batterie ?",
@@ -11448,7 +11448,7 @@
         },
         "first": {
           "year": "2010",
-          "title": "Les premiers projets solaires",
+          "title": "Le solaire devient une priorité",
           "body": "Les modules deviennent moins chers, et depuis 2009 la Confédération rétribue le courant solaire injecté. Le bureau se consacre de plus en plus au photovoltaïque."
         },
         "storage": {
@@ -11751,7 +11751,8 @@
           "title": "Déduction fiscale",
           "paragraphs": [
             "Dans presque tous les cantons, l'investissement dans une installation solaire sur un bâtiment existant peut être déduit du revenu imposable au titre des frais d'entretien de l'immeuble. Pour les constructions neuves, la déduction ne s'applique en général pas.",
-            "Les cantons traitent la rétribution unique de manière différente. Dans la plupart, elle est considérée comme un revenu imposable, et l'investissement entier est déductible. Dans quelques-uns, elle est à la place soustraite des coûts déductibles. Au final, l'effet est similaire, et il dépend de votre taux marginal d'imposition."
+            "Les cantons traitent la rétribution unique de manière différente. Dans la plupart, elle est considérée comme un revenu imposable, et l'investissement entier est déductible. Dans quelques-uns, elle est à la place soustraite des coûts déductibles. Au final, l'effet est similaire, et il dépend de votre taux marginal d'imposition.",
+            "Si vous construisez l'installation d'ici fin 2028, vous déduisez encore les coûts au niveau fédéral et cantonal. Dès le 01.01.2029, la déduction n'est plus admise pour l'impôt fédéral direct. Les cantons peuvent la maintenir pour une durée limitée."
           ],
           "links": [
             {
@@ -11810,7 +11811,7 @@
           },
           {
             "question": "À combien s'élève la rétribution unique ?",
-            "answer": "Elle dépend de la puissance de l'installation et est adaptée régulièrement. Vous trouvez les taux actuels et des exemples pour des tailles d'installation courantes sur notre page des coûts."
+            "answer": "Pour les installations ajoutées avec consommation propre, elle est de CHF 360 par kW jusqu'à 30 kW et de CHF 300 pour chaque kW supplémentaire jusqu'à 100 kW (état 2026). Une installation de 10 kWp reçoit donc CHF 3'600. Vous trouvez d'autres exemples sur notre page des coûts."
           },
           {
             "question": "Quand dois-je déposer la demande de subvention ?",
@@ -11822,7 +11823,7 @@
           },
           {
             "question": "Dois-je payer des impôts sur les subventions ?",
-            "answer": "Dans la plupart des cantons, oui. La rétribution unique y est considérée comme un revenu. Certains cantons la soustraient à la place des coûts déductibles. Dans les deux cas, vous pouvez faire valoir l'investissement comme frais d'entretien de l'immeuble dans presque tous les cantons, pour les bâtiments existants."
+            "answer": "Dans la plupart des cantons, oui. La rétribution unique y est considérée comme un revenu. Certains cantons la soustraient à la place des coûts déductibles. Dans les deux cas, vous pouvez faire valoir l'investissement comme frais d'entretien de l'immeuble dans presque tous les cantons, pour les bâtiments existants. Pour l'impôt fédéral direct, la déduction est encore possible jusqu'à fin 2028."
           },
           {
             "question": "Qui s'occupe des demandes ?",
@@ -13919,7 +13920,7 @@
         },
         "tax": {
           "title": "Déduire des impôts",
-          "body": "Pour les bâtiments existants, presque tous les cantons traitent l'investissement comme entretien d'immeuble."
+          "body": "Pour les bâtiments existants, presque tous les cantons traitent l'investissement comme entretien d'immeuble. Pour l'impôt fédéral direct, la déduction est encore possible jusqu'à fin 2028."
         }
       }
     },
@@ -14074,7 +14075,7 @@
         },
         "tax": {
           "question": "Puis-je déduire les coûts des impôts ?",
-          "answer": "Dans la plupart des cantons oui, comme entretien d'immeuble pour les bâtiments existants."
+          "answer": "Dans la plupart des cantons oui, comme entretien d'immeuble pour les bâtiments existants. Pour l'impôt fédéral direct, la déduction est encore possible jusqu'à fin 2028."
         }
       }
     },

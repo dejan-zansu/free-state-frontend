@@ -83,15 +83,15 @@ const FaqExplorer = ({ topics }: { topics: FaqTopic[] }) => {
           </nav>
         </div>
 
-        <div className="space-y-20">
+        <div className="min-w-0 space-y-20">
           {count === 0 && (
             <p className="text-lg tracking-[-0.02em]">{t('empty')}</p>
           )}
           {visible.map(({ key, icon, title, link, items }) => (
             <section key={key} id={key} className="scroll-mt-28">
-              <div data-icon-host className="flex items-center gap-5">
+              <div data-icon-host className="flex items-center gap-4 sm:gap-5">
                 <EnergyIcon name={icon} size={64} />
-                <h2 className="text-3xl lg:text-[40px] font-medium text-balance">
+                <h2 className="min-w-0 text-[26px] wrap-break-word max-[359px]:hyphens-auto sm:text-3xl lg:text-[40px] font-medium text-balance">
                   {title}
                 </h2>
               </div>

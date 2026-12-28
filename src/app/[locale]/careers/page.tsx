@@ -41,7 +41,7 @@ const CareersPage = async () => {
       <IconSection
         namespace="careersPage.areas"
         icons={{
-          roof: 'roof',
+          roof: 'helmet',
           electric: 'inverter',
           planning: 'plan',
           advice: 'phone',

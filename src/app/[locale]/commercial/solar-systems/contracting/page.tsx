@@ -36,7 +36,7 @@ const ContractingPage = async () => {
       <LightHero
         title={t('hero.title')}
         description={t('hero.description')}
-        image="/images/photography/pv-modules-roof-edge-wide-blue-sky-1142.webp"
+        image="/images/photography/commercial-flat-roof-pv-array-halls-landscape-crop-0771.webp"
       >
         <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
           {tKit('offer')}

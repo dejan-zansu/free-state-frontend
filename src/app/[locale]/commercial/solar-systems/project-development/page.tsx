@@ -38,7 +38,7 @@ const ProjectDevelopmentPage = async () => {
       </LightHero>
       <IconSection
         namespace="projectDevelopment.epc"
-        icons={{ e: 'plan', p: 'module', c: 'hall' }}
+        icons={{ e: 'plan', p: 'module', c: 'helmet' }}
       />
       <PageSection title={t('entry.title')} tone="sage">
         <DataTable
@@ -51,7 +51,7 @@ const ProjectDevelopmentPage = async () => {
         icons={{
           site: 'roof',
           ready: 'contract',
-          build: 'inverter',
+          build: 'scaffold',
           handover: 'grid',
         }}
         numbered

@@ -17,7 +17,7 @@ function SpecGroupCard({ group }: { group: ProductSpec['groups'][number] }) {
 
   return (
     <section className="mb-4 break-inside-avoid rounded-[20px] border border-pine/10 bg-white p-5 sm:p-6">
-      <h3 className="text-base font-semibold uppercase tracking-[0.08em] text-pine/60">{group.label}</h3>
+      <h3 className="text-base font-semibold uppercase tracking-[0.08em] text-pine/75">{group.label}</h3>
       <dl className="mt-3 divide-y divide-pine/8">
         {rows.map((row) => {
           // Short values sit on the label's line, long free text drops under it
@@ -82,7 +82,7 @@ export default function ProductSpecTable({ spec }: { spec: ProductSpec }) {
           {spec.certifications.join(', ')}
         </p>
       )}
-      <p className="mt-3 text-sm text-pine/55 sm:text-base">{t('source')}</p>
+      <p className="mt-3 text-sm text-pine/75 sm:text-base">{t('source')}</p>
     </div>
   )
 }

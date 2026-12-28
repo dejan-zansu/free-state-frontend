@@ -56,7 +56,7 @@ const SolarCarportPage = async () => {
         icons={{
           study: 'plan',
           design: 'contract',
-          build: 'car',
+          build: 'helmet',
           run: 'service',
         }}
         numbered

@@ -1455,7 +1455,7 @@
           }
         },
         "included": [
-          "Impianto solare da 100 a 1000 kWp su tetto o facciata",
+          "Impianto solare fino a 1'000 kWp su tetto o facciata",
           "Inverter e gestione energetica con dati in tempo reale",
           "Progettazione e montaggio chiavi in mano",
           "Gestione, manutenzione e assicurazione",
@@ -1518,7 +1518,7 @@
             },
             "size": {
               "question": "Quanto deve essere grande il tetto?",
-              "answer": "Qui progettiamo impianti da 100 a 1'000 kWp. Servono circa 500 m² liberi o più. Se il tetto è più piccolo, chiedici comunque."
+              "answer": "Di regola vanno bene i tetti da 200 m² in su. Su 500 m² ci stanno circa 100 kWp e gli impianti più grandi che progettiamo arrivano a 1'000 kWp. Se il tetto è più piccolo, chiedici comunque."
             },
             "tenant": {
               "question": "Siamo in affitto nel capannone. Si può fare?",
@@ -1565,7 +1565,7 @@
           "hai una grande superficie di tetto su capannone, fienile o stalla",
           "vuoi ridurre i tuoi costi dell'elettricità senza investire"
         ],
-        "factsImageAlt": "Vista aerea di un impianto solare in un'azienda agricola",
+        "factsImageAlt": "Tetto di un fienile con moduli solari davanti ai campi",
         "focus": {
           "title": "Quando l'azienda agricola ha bisogno di energia",
           "description": "Molti lavori si possono spostare nelle ore di sole.",
@@ -1721,7 +1721,7 @@
             },
             "show": {
               "question": "La popolazione può vedere quanto rende l'impianto?",
-              "answer": "Sì. Il monitoraggio mostra la produzione in tempo reale. Potete mostrare i valori all'ingresso o usarli in classe."
+              "answer": "Sì. Il monitoraggio mostra la produzione in tempo reale. Puoi mostrare i valori all'ingresso o usarli in classe."
             }
           }
         }
@@ -1736,7 +1736,7 @@
     },
     "communitiesLink": {
       "title": "RCP, vRCP o CLE?",
-      "text": "Quale modello si adatta al vostro condominio, chi misura e chi fattura, spiegato nella nostra guida (in tedesco).",
+      "text": "Quale modello si adatta al tuo condominio, chi misura e chi fattura, spiegato nella nostra guida (in tedesco).",
       "cta": "Leggi la guida"
     }
   },
@@ -2376,7 +2376,7 @@
         {
           "title": "Incentivi, rimunerazione e imposte",
           "paragraphs": [
-            "La Confederazione sostiene gli impianti solari con la rimunerazione unica, versata tramite Pronovo. A seconda del luogo si aggiungono contributi del cantone e del comune. Per gli edifici esistenti l'investimento si può dedurre dalle imposte in quasi tutti i cantoni come spese di manutenzione dell'immobile.",
+            "La Confederazione sostiene gli impianti solari con la rimunerazione unica, versata tramite Pronovo. A seconda del luogo si aggiungono contributi del cantone e del comune. Per gli edifici esistenti l'investimento si può dedurre dalle imposte in quasi tutti i cantoni come spese di manutenzione dell'immobile. Per l'imposta federale diretta la deduzione vale ancora fino alla fine del 2028.",
             "Per l'elettricità che immetti in rete il gestore di rete paga una rimunerazione per l'immissione in rete. Dal 2026 per gli impianti fino a 30 kW vale una rimunerazione minima di 6 centesimi per chilowattora. Poiché l'elettricità di rete costa diverse volte tanto, l'autoconsumo è la leva più importante per la redditività."
           ],
           "links": [
@@ -2483,7 +2483,7 @@
           },
           {
             "question": "Posso avere un impianto solare anche senza capitale proprio?",
-            "answer": "Sì. Con SolarFree ricevi l'impianto senza investimento proprio, con SolarAbo lo paghi in rate mensili fisse. Entrambi i modelli consentono un acquisto successivo."
+            "answer": "Sì. Con SolarFree ricevi l'impianto senza investimento proprio e puoi acquistarlo più avanti. Con SolarAbo è tuo dal primo giorno e lo paghi in rate mensili fisse, senza acconto."
           },
           {
             "question": "Quanto dura un impianto solare?",
@@ -4629,7 +4629,7 @@
             "Ci sono calcolatori che servono soprattutto a raccogliere indirizzi. Li riconosci da alcuni schemi ricorrenti."
           ],
           "bullets": [
-            "Il risultato compare solo dopo aver inserito nome, numero di telefono e indirizzo e-mail.",
+            "Perfino la potenza e la produzione compaiono solo dopo aver inserito nome, numero di telefono e indirizzo e-mail.",
             "Viene mostrata una cifra sola, senza le ipotesi che stanno dietro.",
             "Tempi di ammortamento di pochi anni, senza che siano stati chiesti consumo e tariffa.",
             "Nessuna indicazione sul fatto che incentivi, deduzione fiscale e IVA siano compresi.",
@@ -4771,7 +4771,7 @@
         {
           "title": "Che cosa fa un accumulo a batteria",
           "paragraphs": [
-            "Senza accumulo un'economia domestica consuma direttamente in genere dal 30 al 35 per cento della propria elettricità solare, il resto va in rete. Con un accumulo dimensionato in modo adeguato questa quota sale a circa il 70 per cento. L'elettricità del tetto copre allora anche la sera, la notte e le prime ore del mattino.",
+            "Senza accumulo un'economia domestica consuma direttamente in genere circa il 30 per cento della propria elettricità solare, il resto va in rete. Con un accumulo dimensionato in modo adeguato questa quota sale al 55-70 per cento. L'elettricità del tetto copre allora anche la sera, la notte e le prime ore del mattino.",
             "Ogni chilowattora prelevato dall'accumulo sostituisce elettricità della rete. Allo stesso tempo viene meno la rimunerazione che avresti ricevuto per l'immissione in rete. Il vantaggio dell'accumulo è la differenza tra i due valori."
           ]
         },
@@ -5264,7 +5264,7 @@
           },
           {
             "question": "Conviene la sonda geotermica, che costa di più?",
-            "answer": "Al netto dei contributi nel nostro esempio costa circa CHF 14'000 in più e fa risparmiare circa CHF 540 di elettricità all'anno. In vent'anni rientrano così circa tre quarti del maggior costo. La sonda geotermica però dura più a lungo della pompa di calore stessa, quindi per l'apparecchio successivo non serve una nuova perforazione. Alla fine conta anche se una perforazione è consentita al tuo indirizzo."
+            "answer": "Al netto dei contributi nel nostro esempio costa circa CHF 14'000 in più e fa risparmiare circa CHF 530 di elettricità all'anno. In vent'anni rientrano così circa tre quarti del maggior costo. La sonda geotermica però dura più a lungo della pompa di calore stessa, quindi per l'apparecchio successivo non serve una nuova perforazione. Alla fine conta anche se una perforazione è consentita al tuo indirizzo."
           },
           {
             "question": "Quanti incentivi ricevo?",
@@ -11198,11 +11198,11 @@
           },
           "afterActivation": {
             "question": "Cosa succede dopo che ho acceso il mio impianto?",
-            "answer": "La vostra casa è alimentata dall'energia solare del tetto. Potete monitorare la produzione tramite il nostro portale online."
+            "answer": "La tua casa è alimentata dall'energia solare del tetto. Puoi seguire la produzione nel nostro portale online."
           },
           "permissionToOperate": {
             "question": "Che cos'è la domanda di allacciamento?",
-            "answer": "Prima della messa in servizio presentiamo al gestore di rete la domanda di allacciamento del vostro impianto e lo registriamo presso Pronovo per la rimunerazione unica. Al termine dei lavori l'installatore elettricista notifica l'impianto al gestore di rete, che autorizza la messa in servizio. L'elaborazione richiede di norma alcune settimane."
+            "answer": "Prima del montaggio presentiamo al gestore di rete la domanda di allacciamento del tuo impianto. Al termine dei lavori l'installatore elettricista lo notifica al gestore di rete, che autorizza la messa in servizio. Poi chiediamo a Pronovo la rimunerazione unica. L'elaborazione richiede di norma alcune settimane."
           }
         }
       },
@@ -11248,7 +11248,7 @@
           },
           "leasePPA": {
             "question": "Qual è la differenza tra SolarFree, SolarAbo e SolarDirect?",
-            "answer": "Con SolarFree utilizzate l'impianto senza investire e pagate l'energia solare prodotta a un prezzo fisso per chilowattora. Con SolarAbo finanziate l'impianto con una rata mensile fissa. Con SolarDirect acquistate l'impianto, che è vostro fin dal primo giorno."
+            "answer": "Con SolarFree usi l'impianto senza investire e paghi l'energia solare prodotta a un prezzo fisso per chilowattora. Con SolarAbo finanzi l'impianto con una rata mensile fissa. Con SolarDirect acquisti l'impianto, che è tuo fin dal primo giorno."
           },
           "averageCost": {
             "question": "Qual è il costo medio dei pannelli solari?",
@@ -11264,7 +11264,7 @@
           },
           "taxCredits": {
             "question": "Ci sono vantaggi fiscali per passare al solare?",
-            "answer": "Sì. Nella maggior parte dei cantoni l'investimento in un impianto solare è deducibile dal reddito imponibile. Inoltre ricevete la rimunerazione unica di Pronovo. Contattate i nostri consulenti solari per i dettagli sul vostro cantone."
+            "answer": "Sì. Nella maggior parte dei cantoni l'investimento in un impianto solare è deducibile dal reddito imponibile. Per l'imposta federale diretta la deduzione vale ancora fino alla fine del 2028. Inoltre ricevi la rimunerazione unica di Pronovo. Contatta i nostri consulenti solari per i dettagli sul tuo cantone."
           }
         }
       },
@@ -11279,7 +11279,7 @@
           },
           "monitoring": {
             "question": "Il mio impianto è monitorato?",
-            "answer": "Sì. Il vostro impianto invia continuamente i dati di produzione al portale di monitoraggio del produttore dell'inverter. Con un contratto di manutenzione monitoriamo l'impianto e verifichiamo eventuali anomalie."
+            "answer": "Sì. Il tuo impianto invia continuamente i dati di produzione al portale di monitoraggio del produttore dell'inverter. Con un contratto di manutenzione monitoriamo l'impianto e verifichiamo eventuali anomalie."
           },
           "breaks": {
             "question": "Cosa succede se il mio impianto si rompe o non funziona come previsto?",
@@ -11291,7 +11291,7 @@
           },
           "roofReplacement": {
             "question": "Cosa succede se devo sostituire il tetto?",
-            "answer": "Contattate il nostro servizio clienti per un'offerta di smontaggio e reinstallazione. Il nostro team rimuove temporaneamente i moduli durante il rifacimento del tetto. Vi preghiamo di contattarci per tempo, così da poter pianificare i lavori."
+            "answer": "Contatta il nostro servizio clienti per un'offerta di smontaggio e reinstallazione. Il nostro team rimuove temporaneamente i moduli durante il rifacimento del tetto. Avvisaci per tempo, così possiamo pianificare i lavori."
           },
           "shade": {
             "question": "Alberi o ombra influiranno sulle prestazioni del mio impianto solare?",
@@ -11306,7 +11306,7 @@
         "items": {
           "whatBackup": {
             "question": "Cosa può alimentare la mia batteria come backup?",
-            "answer": "Le batterie possono alimentare circuiti selezionati, come frigorifero, illuminazione e internet. La durata dipende dalla capacità dell'accumulatore e dal vostro consumo. I moduli solari ricaricano la batteria con la luce del giorno."
+            "answer": "Le batterie possono alimentare circuiti selezionati, come frigorifero, illuminazione e internet. La durata dipende dalla capacità dell'accumulatore e dal tuo consumo. I moduli solari ricaricano la batteria con la luce del giorno."
           },
           "outage": {
             "question": "Come funziona l'accumulo a batteria durante un'interruzione di corrente?",
@@ -11322,7 +11322,7 @@
           },
           "placement": {
             "question": "Dove sarà collocata la mia batteria?",
-            "answer": "Le batterie vengono generalmente montate a parete in garage, locali tecnici o su pareti esterne."
+            "answer": "Di solito in cantina, nel locale tecnico o in garage, vicino al quadro elettrico. Il locale deve essere asciutto e protetto dal gelo."
           },
           "batteryMaintenance": {
             "question": "Devo effettuare configurazioni o manutenzioni sulla mia batteria?",
@@ -11345,7 +11345,7 @@
           },
           "netMetering": {
             "question": "Che cos'è la rimunerazione dell'immissione?",
-            "answer": "L'energia solare in eccesso che non consumate voi stessi viene immessa in rete. Il gestore di rete vi rimunera ogni chilowattora immesso. Ogni gestore di rete stabilisce le proprie tariffe, pubblicate dalla ElCom."
+            "answer": "L'energia solare in eccesso che non consumi viene immessa in rete. Il gestore di rete ti rimunera ogni chilowattora immesso. Ogni gestore di rete stabilisce le proprie tariffe, pubblicate dalla ElCom."
           }
         }
       }
@@ -11448,7 +11448,7 @@
         },
         "first": {
           "year": "2010",
-          "title": "I primi progetti solari",
+          "title": "Il solare diventa centrale",
           "body": "I moduli costano sempre meno e dal 2009 la Confederazione rimunera l'elettricità solare immessa in rete. Lo studio si dedica sempre di più al fotovoltaico."
         },
         "storage": {
@@ -11751,7 +11751,8 @@
           "title": "Deduzione fiscale",
           "paragraphs": [
             "L'investimento in un impianto solare su un edificio esistente si può dedurre dal reddito imponibile in quasi tutti i cantoni come spese di manutenzione dell'immobile. Per le nuove costruzioni la deduzione di regola non vale.",
-            "I cantoni trattano la rimunerazione unica in modo diverso. Nella maggior parte è considerata reddito imponibile, e l'intero investimento è deducibile. In alcuni viene invece sottratta dai costi deducibili. In definitiva l'effetto è simile, e dipende dalla tua aliquota marginale."
+            "I cantoni trattano la rimunerazione unica in modo diverso. Nella maggior parte è considerata reddito imponibile, e l'intero investimento è deducibile. In alcuni viene invece sottratta dai costi deducibili. In definitiva l'effetto è simile, e dipende dalla tua aliquota marginale.",
+            "Se costruisci l'impianto entro la fine del 2028, deduci ancora i costi a livello federale e cantonale. Dal 01.01.2029 la deduzione non vale più per l'imposta federale diretta. I cantoni possono mantenerla per un periodo limitato."
           ],
           "links": [
             {
@@ -11810,7 +11811,7 @@
           },
           {
             "question": "A quanto ammonta la rimunerazione unica?",
-            "answer": "Dipende dalla potenza dell'impianto e viene adeguata regolarmente. I tassi attuali ed esempi per taglie di impianto tipiche li trovi nella nostra pagina dei costi."
+            "answer": "Per gli impianti annessi con consumo proprio sono CHF 360 per kW fino a 30 kW e CHF 300 per ogni kW successivo fino a 100 kW (stato 2026). Un impianto da 10 kWp riceve quindi CHF 3'600. Altri esempi li trovi nella nostra pagina dei costi."
           },
           {
             "question": "Quando devo presentare la domanda di incentivo?",
@@ -11822,7 +11823,7 @@
           },
           {
             "question": "Devo pagare le imposte sugli incentivi?",
-            "answer": "Nella maggior parte dei cantoni sì, lì la rimunerazione unica è considerata reddito. Alcuni cantoni la sottraggono invece dai costi deducibili. In entrambi i casi, per gli edifici esistenti puoi far valere l'investimento come spese di manutenzione dell'immobile in quasi tutti i cantoni."
+            "answer": "Nella maggior parte dei cantoni sì, lì la rimunerazione unica è considerata reddito. Alcuni cantoni la sottraggono invece dai costi deducibili. In entrambi i casi, per gli edifici esistenti puoi far valere l'investimento come spese di manutenzione dell'immobile in quasi tutti i cantoni. Per l'imposta federale diretta la deduzione vale ancora fino alla fine del 2028."
           },
           {
             "question": "Chi si occupa delle domande?",
@@ -11926,9 +11927,9 @@
       "title": "Esperienze",
       "subtitle": "Cosa dicono i clienti del {name}",
       "loading": "Caricamento dei commenti",
-      "empty": "Ancora nessuna recensione. Condividete per primi la vostra esperienza con questo prodotto.",
-      "formTitle": "Condividere la vostra esperienza",
-      "formSubtitle": "Usate questo dispositivo? La vostra recensione aiuta altri a decidere.",
+      "empty": "Ancora nessuna recensione. Condividi per primo la tua esperienza con questo prodotto.",
+      "formTitle": "Condividi la tua esperienza",
+      "formSubtitle": "Usi questo dispositivo? La tua recensione aiuta altri a decidere.",
       "name": "Nome",
       "nameError": "Inserite almeno due caratteri.",
       "email": "E-mail",
@@ -11937,12 +11938,12 @@
       "optional": "facoltativo",
       "rating": "Valutazione",
       "ratingOf": "{value} stelle su 5",
-      "body": "La vostra esperienza",
-      "bodyPlaceholder": "Com'è la vostra esperienza con questo prodotto?",
+      "body": "La tua esperienza",
+      "bodyPlaceholder": "Com'è la tua esperienza con questo prodotto?",
       "bodyError": "Scrivete almeno dieci caratteri.",
       "submit": "Commenta",
       "submitting": "Invio in corso",
-      "success": "Grazie. La vostra recensione sarà pubblicata dopo una breve verifica.",
+      "success": "Grazie. La tua recensione sarà pubblicata dopo una breve verifica.",
       "error": "La recensione non è stata inviata. Riprovate più tardi.",
       "moderationNote": "Le recensioni vengono verificate prima della pubblicazione."
     },
@@ -13919,7 +13920,7 @@
         },
         "tax": {
           "title": "Dedurre dalle imposte",
-          "body": "Per gli edifici esistenti quasi tutti i cantoni considerano l'investimento manutenzione dell'immobile."
+          "body": "Per gli edifici esistenti quasi tutti i cantoni considerano l'investimento manutenzione dell'immobile. Per l'imposta federale diretta la deduzione vale ancora fino alla fine del 2028."
         }
       }
     },
@@ -14074,7 +14075,7 @@
         },
         "tax": {
           "question": "Posso dedurre i costi dalle imposte?",
-          "answer": "Nella maggior parte dei cantoni sì, come manutenzione dell'immobile per gli edifici esistenti."
+          "answer": "Nella maggior parte dei cantoni sì, come manutenzione dell'immobile per gli edifici esistenti. Per l'imposta federale diretta la deduzione vale ancora fino alla fine del 2028."
         }
       }
     },
