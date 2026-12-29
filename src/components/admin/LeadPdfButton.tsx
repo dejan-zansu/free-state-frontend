@@ -9,21 +9,17 @@ import { Button } from '@/components/ui/button'
 import { ADMIN_COUNTRY } from '@/lib/admin-country'
 import { cn } from '@/lib/utils'
 import { allLeadsService, type AllLeadType } from '@/services/all-leads.service'
-import { salesLeadService } from '@/services/sales-lead.service'
 
 interface LeadPdfButtonProps {
   type: AllLeadType | 'outbound'
   id: string
-  offer?: boolean
   className?: string
 }
 
-export function LeadPdfButton({
-  type,
-  id,
-  offer = false,
-  className,
-}: LeadPdfButtonProps) {
+export const LEAD_FILE_BUTTON_CLASS =
+  'h-10 gap-2 border-[#062E25]/20 bg-white px-3 text-base text-[#062E25] hover:bg-[#F5F7EE] focus-visible:ring-0 focus-visible:border-[#062E25] focus-visible:underline underline-offset-4'
+
+export function LeadPdfButton({ type, id, className }: LeadPdfButtonProps) {
   const t = useTranslations('admin.allLeads')
   const [busy, setBusy] = useState(false)
 
@@ -34,11 +30,9 @@ export function LeadPdfButton({
     if (busy) return
     setBusy(true)
     try {
-      await (offer
-        ? salesLeadService.downloadReport(id)
-        : type === 'outbound'
-          ? allLeadsService.downloadOutboundPdf(id)
-          : allLeadsService.downloadPdf(type, id))
+      await (type === 'outbound'
+        ? allLeadsService.downloadOutboundPdf(id)
+        : allLeadsService.downloadPdf(type, id))
     } catch {
       toast.error(t('pdfFailed'))
     } finally {
@@ -52,18 +46,15 @@ export function LeadPdfButton({
       variant="outline"
       onClick={download}
       disabled={busy}
-      aria-label={t(offer ? 'offerLabel' : 'pdfLabel')}
-      className={cn(
-        'h-10 gap-2 border-[#062E25]/20 bg-white px-3 text-base text-[#062E25] hover:bg-[#F5F7EE] focus-visible:ring-0 focus-visible:border-[#062E25] focus-visible:underline underline-offset-4',
-        className
-      )}
+      aria-label={t('pdfLabel')}
+      className={cn(LEAD_FILE_BUTTON_CLASS, className)}
     >
       {busy ? (
         <Loader2 aria-hidden className="size-4 animate-spin" />
       ) : (
         <FileDown aria-hidden className="size-4" />
       )}
-      {t(offer ? 'offer' : 'pdf')}
+      {t('pdf')}
     </Button>
   )
 }

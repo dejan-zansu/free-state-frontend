@@ -59,13 +59,13 @@ const BASE = '/admin/all-leads'
 
 export async function downloadFile(
   path: string,
-  params?: object
+  params?: object,
+  body?: object
 ): Promise<void> {
-  const response = await api.get(path, {
-    params,
-    responseType: 'blob',
-    timeout: 60000,
-  })
+  const config = { params, responseType: 'blob' as const, timeout: 60000 }
+  const response = body
+    ? await api.post(path, body, config)
+    : await api.get(path, config)
   const match = /filename="(.+)"/.exec(
     response.headers['content-disposition'] ?? ''
   )
@@ -78,6 +78,31 @@ export async function downloadFile(
   document.body.removeChild(link)
   window.URL.revokeObjectURL(url)
 }
+
+export interface OfferTarget {
+  type: 'commercial' | 'outbound'
+  id: string
+}
+
+export interface OfferSummary {
+  ref: string
+  company: string
+  kwp: number
+  kwhYear: number
+  tariff: { rpKwh: number; municipality: string; year: number } | null
+  defaultSolarFreeRpKwh: number | null
+}
+
+export interface OfferPrices {
+  solarFreeRpKwh: number | null
+  purchaseChf: number | null
+  rentChfYear: number | null
+}
+
+const offerPath = (target: OfferTarget) =>
+  target.type === 'outbound'
+    ? `/admin/outreach/leads/${target.id}/offer`
+    : `${BASE}/commercial/${target.id}/offer`
 
 export const allLeadsService = {
   async list(query: AllLeadsQuery): Promise<AllLeadsResponse> {
@@ -99,6 +124,15 @@ export const allLeadsService = {
   },
   downloadOutboundPdf(outboundLeadId: string) {
     return downloadFile(`/admin/outreach/leads/${outboundLeadId}/pdf`)
+  },
+  async offerSummary(target: OfferTarget): Promise<OfferSummary> {
+    const response = await api.get<{ success: boolean; data: OfferSummary }>(
+      offerPath(target)
+    )
+    return response.data.data
+  },
+  downloadOffer(target: OfferTarget, prices: OfferPrices) {
+    return downloadFile(offerPath(target), undefined, prices)
   },
 }
 

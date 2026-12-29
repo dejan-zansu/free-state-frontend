@@ -10356,7 +10356,26 @@
       "excelFailed": "Die Excel-Datei konnte nicht erstellt werden. Bitte erneut versuchen.",
       "pdf": "PDF",
       "pdfLabel": "Lead-Datenblatt als PDF herunterladen",
-      "offer": "Offerte",
+      "offer": {
+        "button": "Offerte",
+        "buttonLabel": "Offerte als PDF erstellen",
+        "title": "Offerte erstellen",
+        "description": "Die Offerte zeigt die drei Modelle. Leere Felder erscheinen in der Offerte als «nach Besichtigung».",
+        "plant": "Anlage: {kwp} kWp, {kwh} kWh pro Jahr",
+        "tariff": "Netztarif: {rp} Rp./kWh ({municipality}, ElCom {year})",
+        "noTariff": "Für diese Adresse ist kein Netztarif bekannt.",
+        "solarFree": "SolarFree, Rp. pro kWh",
+        "solarFreeHint": "Vorschlag: ca. 30 % unter dem Netztarif",
+        "purchase": "Kaufpreis in CHF, exkl. MWST",
+        "rent": "Pacht in CHF pro Jahr",
+        "invalid": "Bitte eine Zahl grösser als 0 eingeben.",
+        "create": "PDF erstellen",
+        "cancel": "Abbrechen",
+        "loading": "Daten werden geladen …",
+        "noRoofData": "Für diesen Lead fehlen Dachdaten, darum kann keine Offerte erstellt werden.",
+        "loadFailed": "Die Daten konnten nicht geladen werden.",
+        "failed": "Die Offerte konnte nicht erstellt werden. Bitte erneut versuchen."
+      },
       "pdfFailed": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
       "searchPlaceholder": "Name, Firma, E-Mail, Telefon, PLZ oder Ort",
       "searchLabel": "Leads durchsuchen",
@@ -10403,8 +10422,7 @@
         "filteredText": "Ändern Sie die Filter oder setzen Sie sie zurück.",
         "noneTitle": "Noch keine Leads",
         "noneText": "Sobald jemand ein Formular ausfüllt, erscheint der Lead hier."
-      },
-      "offerLabel": "Offerte als PDF herunterladen"
+      }
     }
   },
   "register": {
@@ -15502,7 +15520,6 @@
     "credit": "Luftbild: swisstopo",
     "moduleFit": "Auf diesem Dach haben Platz",
     "modules": "ca. {count} Module",
-    "kwh": "ca. {value} kWh",
     "facts": {
       "area": "Geeignete Fläche",
       "yield": "Strom pro Jahr"
@@ -15516,7 +15533,8 @@
       "noAddress": "Diese Adresse finden wir nicht. Bitte prüfen Sie Strasse, Hausnummer und Ort.",
       "noRoof": "Zu dieser Adresse gibt es im Solarkataster kein Dach. Auf der Karte können Sie das Gebäude selbst wählen.",
       "error": "Die Dachdaten sind gerade nicht erreichbar. Bitte versuchen Sie es noch einmal oder öffnen Sie die Karte."
-    }
+    },
+    "kwh": "ca. {value} kWh"
   },
   "businessPage": {
     "hero": {

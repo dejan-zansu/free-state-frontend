@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
+import { LeadOfferButton } from '@/components/admin/LeadOfferButton'
 import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { AllLeadRow } from '@/services/all-leads.service'
@@ -111,7 +112,7 @@ export function AllLeadsTable({
                     <td className={`${CELL_CLASS} text-right`}>
                       <div className="flex justify-end gap-2">
                         {row.hasOffer && (
-                          <LeadPdfButton type={row.type} id={row.id} offer />
+                          <LeadOfferButton type={row.type} id={row.id} />
                         )}
                         <LeadPdfButton type={row.type} id={row.id} />
                       </div>

@@ -10547,7 +10547,26 @@
       "excelFailed": "The Excel file could not be created. Please try again.",
       "pdf": "PDF",
       "pdfLabel": "Download the lead data sheet as PDF",
-      "offer": "Offer",
+      "offer": {
+        "button": "Offer",
+        "buttonLabel": "Create the offer as PDF",
+        "title": "Create offer",
+        "description": "The offer shows the three models. Empty fields appear in the offer as «nach Besichtigung».",
+        "plant": "Plant: {kwp} kWp, {kwh} kWh per year",
+        "tariff": "Grid tariff: {rp} Rp./kWh ({municipality}, ElCom {year})",
+        "noTariff": "No grid tariff is known for this address.",
+        "solarFree": "SolarFree, Rp. per kWh",
+        "solarFreeHint": "Suggestion: about 30 % below the grid tariff",
+        "purchase": "Purchase price in CHF, excl. VAT",
+        "rent": "Roof lease in CHF per year",
+        "invalid": "Please enter a number greater than 0.",
+        "create": "Create PDF",
+        "cancel": "Cancel",
+        "loading": "Loading data …",
+        "noRoofData": "This lead has no roof data, so no offer can be created.",
+        "loadFailed": "The data could not be loaded.",
+        "failed": "The offer could not be created. Please try again."
+      },
       "pdfFailed": "The PDF could not be created. Please try again.",
       "searchPlaceholder": "Name, company, e-mail, phone, postcode or town",
       "searchLabel": "Search leads",
@@ -10594,8 +10613,7 @@
         "filteredText": "Change the filters or reset them.",
         "noneTitle": "No leads yet",
         "noneText": "As soon as someone fills in a form, the lead appears here."
-      },
-      "offerLabel": "Download the offer as PDF"
+      }
     }
   },
   "register": {
@@ -15502,7 +15520,6 @@
     "credit": "Aerial photo: swisstopo",
     "moduleFit": "This roof has room for",
     "modules": "about {count} modules",
-    "kwh": "about {value} kWh",
     "facts": {
       "area": "Suitable area",
       "yield": "Power per year"
@@ -15516,7 +15533,8 @@
       "noAddress": "We cannot find this address. Please check street, house number and town.",
       "noRoof": "The solar register has no roof for this address. You can choose the building yourself on the map.",
       "error": "The roof data is not available right now. Please try again or open the map."
-    }
+    },
+    "kwh": "about {value} kWh"
   },
   "businessPage": {
     "hero": {

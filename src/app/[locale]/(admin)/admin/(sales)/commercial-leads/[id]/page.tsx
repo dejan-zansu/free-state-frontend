@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { ChevronLeft } from 'lucide-react'
 
+import { LeadOfferButton } from '@/components/admin/LeadOfferButton'
 import { LeadPdfButton } from '@/components/admin/LeadPdfButton'
 import { AdminPageLoader } from '@/components/admin/AdminPageLoader'
 import { WorkspaceLinkButton } from '@/components/admin/workspaces/WorkspaceLinkButton'
@@ -68,6 +69,7 @@ export default function CommercialLeadDetailPage() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <LeadOfferButton type="commercial" id={lead.id} />
           <LeadPdfButton type="commercial" id={lead.id} />
           <WorkspaceLinkButton
             workspace={lead.workspace}

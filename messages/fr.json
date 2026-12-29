@@ -10547,7 +10547,26 @@
       "excelFailed": "Die Excel-Datei konnte nicht erstellt werden. Bitte erneut versuchen.",
       "pdf": "PDF",
       "pdfLabel": "Lead-Datenblatt als PDF herunterladen",
-      "offer": "Offerte",
+      "offer": {
+        "button": "Offerte",
+        "buttonLabel": "Offerte als PDF erstellen",
+        "title": "Offerte erstellen",
+        "description": "Die Offerte zeigt die drei Modelle. Leere Felder erscheinen in der Offerte als «nach Besichtigung».",
+        "plant": "Anlage: {kwp} kWp, {kwh} kWh pro Jahr",
+        "tariff": "Netztarif: {rp} Rp./kWh ({municipality}, ElCom {year})",
+        "noTariff": "Für diese Adresse ist kein Netztarif bekannt.",
+        "solarFree": "SolarFree, Rp. pro kWh",
+        "solarFreeHint": "Vorschlag: ca. 30 % unter dem Netztarif",
+        "purchase": "Kaufpreis in CHF, exkl. MWST",
+        "rent": "Pacht in CHF pro Jahr",
+        "invalid": "Bitte eine Zahl grösser als 0 eingeben.",
+        "create": "PDF erstellen",
+        "cancel": "Abbrechen",
+        "loading": "Daten werden geladen …",
+        "noRoofData": "Für diesen Lead fehlen Dachdaten, darum kann keine Offerte erstellt werden.",
+        "loadFailed": "Die Daten konnten nicht geladen werden.",
+        "failed": "Die Offerte konnte nicht erstellt werden. Bitte erneut versuchen."
+      },
       "pdfFailed": "Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.",
       "searchPlaceholder": "Name, Firma, E-Mail, Telefon, PLZ oder Ort",
       "searchLabel": "Leads durchsuchen",
@@ -10594,8 +10613,7 @@
         "filteredText": "Ändern Sie die Filter oder setzen Sie sie zurück.",
         "noneTitle": "Noch keine Leads",
         "noneText": "Sobald jemand ein Formular ausfüllt, erscheint der Lead hier."
-      },
-      "offerLabel": "Offerte als PDF herunterladen"
+      }
     }
   },
   "register": {
@@ -15502,7 +15520,6 @@
     "credit": "Photo aérienne : swisstopo",
     "moduleFit": "Ce toit peut accueillir",
     "modules": "env. {count} modules",
-    "kwh": "env. {value} kWh",
     "facts": {
       "area": "Surface adaptée",
       "yield": "Courant par an"
@@ -15516,7 +15533,8 @@
       "noAddress": "Nous ne trouvons pas cette adresse. Vérifiez la rue, le numéro et la localité.",
       "noRoof": "Le cadastre solaire n'a pas de toit à cette adresse. Vous pouvez choisir le bâtiment vous-même sur la carte.",
       "error": "Les données du toit ne sont pas disponibles pour l'instant. Réessayez ou ouvrez la carte."
-    }
+    },
+    "kwh": "env. {value} kWh"
   },
   "businessPage": {
     "hero": {
