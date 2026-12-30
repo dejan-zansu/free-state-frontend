@@ -596,7 +596,7 @@
           {
             "icon": "/images/promo/feature-installation.svg",
             "title": "Installation en",
-            "subtitle": "~3 mois"
+            "subtitle": "~4 semaines"
           }
         ],
         "partnersLabel": "Marques installées"
@@ -11416,7 +11416,7 @@
         },
         "build": {
           "title": "Montage et mise en service",
-          "body": "Nous montons l'installation et la mettons en service. Comptez environ trois mois entre le contrat et la première électricité solaire."
+          "body": "Nous montons l'installation et la mettons en service. Du premier échange à l'installation finie, il faut souvent seulement 4 semaines."
         }
       }
     },
@@ -12065,7 +12065,7 @@
         },
         "7": {
           "question": "Combien de temps jusqu'à la mise en service ?",
-          "answer": "En général environ trois mois après la commande. Cela comprend le contrôle du toit, l'annonce auprès du gestionnaire de réseau, le montage et la mise en service."
+          "answer": "Du premier échange à l'installation finie, il faut souvent seulement 4 semaines. Nous nous chargeons du contrôle du toit, de l'annonce auprès du gestionnaire de réseau, du montage et de la mise en service."
         }
       }
     }

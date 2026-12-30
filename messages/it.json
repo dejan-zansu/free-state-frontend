@@ -596,7 +596,7 @@
           {
             "icon": "/images/promo/feature-installation.svg",
             "title": "Installazione in",
-            "subtitle": "~3 mesi"
+            "subtitle": "~4 settimane"
           }
         ],
         "partnersLabel": "Marchi installati"
@@ -11416,7 +11416,7 @@
         },
         "build": {
           "title": "Montaggio e messa in funzione",
-          "body": "Montiamo l'impianto e lo mettiamo in funzione. Calcola circa tre mesi dal contratto alla prima elettricità solare."
+          "body": "Montiamo l'impianto e lo mettiamo in funzione. Dal primo colloquio all'impianto finito passano spesso solo 4 settimane."
         }
       }
     },
@@ -12065,7 +12065,7 @@
         },
         "7": {
           "question": "Quanto tempo serve fino alla messa in servizio?",
-          "answer": "Di norma circa tre mesi dall'ordine. Sono compresi il controllo del tetto, la notifica al gestore di rete, il montaggio e la messa in servizio."
+          "answer": "Dal primo colloquio all'impianto finito passano spesso solo 4 settimane. Ci occupiamo noi del controllo del tetto, della notifica al gestore di rete, del montaggio e della messa in servizio."
         }
       }
     }
