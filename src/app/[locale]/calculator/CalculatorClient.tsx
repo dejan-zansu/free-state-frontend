@@ -223,7 +223,7 @@ export default function CalculatorClient({
     prevStepRef.current = currentStep
     const raf = requestAnimationFrame(() => {
       const el = wrapperRef.current
-      if (!el) return
+      if (!el || el.getBoundingClientRect().top > window.innerHeight) return
       const top = Math.max(
         0,
         el.getBoundingClientRect().top + window.scrollY - 112

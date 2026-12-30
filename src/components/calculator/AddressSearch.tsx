@@ -167,7 +167,7 @@ const AddressSearch = ({
       </label>
       <div
         className={cn(
-          'mt-2 flex items-center rounded-2xl border bg-white p-1.5 transition-colors focus-within:border-pine',
+          'mt-2 flex items-center rounded-2xl border bg-white p-1.5 text-pine transition-colors focus-within:border-pine',
           errorId ? 'border-destructive' : 'border-pine/30'
         )}
       >
@@ -235,7 +235,7 @@ const AddressSearch = ({
         role="listbox"
         aria-label={label}
         hidden={!listVisible}
-        className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-pine/15 bg-white py-2"
+        className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-pine/15 bg-white py-2 text-left text-pine"
       >
         {options.map((option, index) => (
           <li
