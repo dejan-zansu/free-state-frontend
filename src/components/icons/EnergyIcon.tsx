@@ -493,17 +493,33 @@ const play = (element: Element) => {
   element.setAttribute('data-play', '')
 }
 
-const watch = (element: Element) => {
-  observer ??= new IntersectionObserver(
+const createObserver = () => {
+  const touch = window.matchMedia('(pointer: coarse)').matches
+  return new IntersectionObserver(
     entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        observer?.unobserve(entry.target)
-        play(entry.target)
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!touch) {
+          if (!isIntersecting) continue
+          observer?.unobserve(target)
+          play(target)
+        } else if (!isIntersecting) {
+          target.removeAttribute('data-play')
+        } else if (
+          intersectionRatio >= 0.9 &&
+          !target.hasAttribute('data-play')
+        ) {
+          play(target)
+        }
       }
     },
-    { threshold: 1 }
+    touch
+      ? { rootMargin: '0px 0px -25% 0px', threshold: [0, 0.9] }
+      : { threshold: 1 }
   )
+}
+
+const watch = (element: Element) => {
+  observer ??= createObserver()
   observer.observe(element)
 }
 
@@ -539,7 +555,11 @@ const EnergyIcon = ({
     if (repeatDelay === undefined) return
     let timer = setTimeout(function repeat() {
       const element = ref.current
-      if (element) watch(element)
+      if (element) {
+        observer?.unobserve(element)
+        element.removeAttribute('data-play')
+        watch(element)
+      }
       timer = setTimeout(repeat, REPEAT_MS)
     }, REPEAT_MS + repeatDelay)
     return () => clearTimeout(timer)
