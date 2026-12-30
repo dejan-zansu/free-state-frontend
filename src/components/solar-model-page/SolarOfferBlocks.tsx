@@ -1,4 +1,7 @@
-import PageHero from '@/components/PageHero'
+import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
+import IconColumns, { type IconColumn } from '@/components/IconColumns'
+import LightHero from '@/components/page/LightHero'
+import PageSection from '@/components/page/PageSection'
 import {
   RoofDarkPanel,
   RoofSection,
@@ -19,13 +22,10 @@ export interface OfferLink {
 
 const TONE_CLASS = {
   light: 'bg-[#FDFFF5]',
-  sand: 'bg-[#EAEDDF]',
+  sand: 'bg-[#F2F4E8]',
 } as const
 
 type Tone = keyof typeof TONE_CLASS
-
-const isAnchor = (href: Href | `#${string}`): href is `#${string}` =>
-  typeof href === 'string' && href.startsWith('#')
 
 const TextLink = ({ href, label }: OfferLink) => (
   <Link
@@ -39,6 +39,7 @@ const TextLink = ({ href, label }: OfferLink) => (
 
 export const OfferHero = ({
   image,
+  imageClassName,
   title,
   subtitle,
   primary,
@@ -46,51 +47,35 @@ export const OfferHero = ({
   points,
 }: {
   image: string
+  imageClassName?: string
   title: string
   subtitle: string
   primary: { href: string; label: string }
-  secondary: { href: Href | `#${string}`; label: string }
+  secondary: OfferLink
   points: string[]
-}) => {
-  const secondaryClassName =
-    'text-base font-medium text-white underline underline-offset-4 hover:opacity-80 md:text-lg'
-  return (
-    <div className="bg-[#EAEDDF]">
-      <PageHero
-        backgroundImage={image}
-        overlayClassName="bg-[linear-gradient(180deg,rgba(6,46,37,0.82)_0%,rgba(6,46,37,0.62)_60%,rgba(6,46,37,0.5)_100%)]"
-        title={title}
-        titleClassName="normal-case max-w-[1040px]"
-        description={subtitle}
-        descriptionClassName="max-w-[860px] text-lg text-white/90 md:text-[22px]"
-        className="min-h-[560px] pb-16 md:min-h-[640px] md:pb-24"
-      >
-        <div className="mt-8 flex flex-col items-center gap-5 sm:flex-row">
-          <LinkButton variant="primary" href={primary.href}>
-            {primary.label}
-          </LinkButton>
-          {isAnchor(secondary.href) ? (
-            <a href={secondary.href} className={secondaryClassName}>
-              {secondary.label}
-            </a>
-          ) : (
-            <Link href={secondary.href} className={secondaryClassName}>
-              {secondary.label}
-            </Link>
-          )}
-        </div>
-      </PageHero>
-      <ul className="mx-auto flex max-w-[1214px] flex-col gap-x-10 gap-y-3 px-4 py-8 text-[#062E25] sm:flex-row sm:flex-wrap sm:justify-center sm:px-6 md:py-10">
-        {points.map(point => (
-          <li key={point} className="flex items-center gap-2 text-base md:text-lg">
-            <CircleCheck aria-hidden className="size-5 shrink-0 text-[#036B53]" />
-            {point}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
+}) => (
+  <LightHero
+    title={title}
+    description={subtitle}
+    image={image}
+    imageClassName={imageClassName}
+  >
+    <LinkButton variant="primary" href={primary.href}>
+      {primary.label}
+    </LinkButton>
+    <LinkButton variant="outline-primary" href={secondary.href}>
+      {secondary.label}
+    </LinkButton>
+    <ul className="mt-5 flex w-full flex-col items-center gap-x-8 gap-y-2 sm:flex-row sm:flex-wrap sm:justify-center">
+      {points.map(point => (
+        <li key={point} className="flex items-center gap-2 text-base">
+          <CircleCheck aria-hidden className="size-5 shrink-0 text-[#036B53]" />
+          {point}
+        </li>
+      ))}
+    </ul>
+  </LightHero>
+)
 
 export const OfferFacts = ({
   title,
@@ -157,67 +142,30 @@ export const OfferFacts = ({
 export const OfferSteps = ({
   title,
   intro,
-  image,
-  imageAlt,
   steps,
   cta,
-  tone = 'sand',
+  tone,
 }: {
   title: string
   intro: string
-  image: string
-  imageAlt: string
-  steps: { title: string; body: string }[]
+  steps: IconColumn[]
   cta: { href: string; label: string }
-  tone?: Tone
+  tone?: 'cream' | 'sage'
 }) => (
-  <section className={cn('pb-10 text-[#062E25]', TONE_CLASS[tone])}>
-    <div className="mx-auto grid max-w-[1214px] items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-      <div>
-        <h2 className="text-3xl font-medium sm:text-4xl md:text-[45px]">
-          {title}
-        </h2>
-        <p className="mt-5 text-lg tracking-[-0.02em] text-[#062E25]/80">
-          {intro}
-        </p>
-        <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-[24px]">
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            sizes="(min-width: 1024px) 520px, 100vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-      <div>
-        <ol>
-          {steps.map((step, index) => (
-            <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
-              {index < steps.length - 1 && (
-                <span
-                  aria-hidden
-                  className="absolute bottom-0 left-[21px] top-11 w-0.5 bg-[#062E25]/20"
-                />
-              )}
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#062E25] text-lg font-medium text-solar tabular-nums">
-                {index + 1}
-              </span>
-              <div className="pt-1.5">
-                <h3 className="text-xl font-medium tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="mt-1 text-base text-[#062E25]/80">{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <LinkButton variant="tertiary" href={cta.href} className="mt-10">
-          {cta.label}
-        </LinkButton>
-      </div>
+  <PageSection title={title} description={intro} tone={tone}>
+    <IconColumns
+      as="ol"
+      items={steps.map((step, index) => ({
+        ...step,
+        title: `${index + 1}. ${step.title}`,
+      }))}
+    />
+    <div className="mt-12 flex justify-center lg:mt-16">
+      <LinkButton variant="tertiary" href={cta.href}>
+        {cta.label}
+      </LinkButton>
     </div>
-  </section>
+  </PageSection>
 )
 
 export const OfferCosts = ({
@@ -229,7 +177,12 @@ export const OfferCosts = ({
 }: {
   title: string
   intro: string
-  items: { value: string; label: string; body: string }[]
+  items: {
+    icon: EnergyIconName
+    value: string
+    label: string
+    body: string
+  }[]
   note: string
   below?: Tone
 }) => (
@@ -246,8 +199,10 @@ export const OfferCosts = ({
       {items.map(item => (
         <article
           key={item.label}
+          data-icon-host
           className="flex flex-col rounded-[24px] border border-white/15 bg-white/[0.06] p-6 md:p-8"
         >
+          <EnergyIcon name={item.icon} size={64} className="mb-6 -ml-2" />
           <p className="text-[32px] font-medium tracking-[-0.03em] text-solar tabular-nums xl:text-[38px]">
             {item.value}
           </p>

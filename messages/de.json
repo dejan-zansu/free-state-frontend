@@ -653,7 +653,8 @@
         "productCatalog": "Produkte in 3D",
         "communities": "ZEV, vZEV und LEG erklärt",
         "solarAboPlan": "SolarAbo"
-      }
+      },
+      "addressLabel": "Adresse eingeben und Ihr Dach mit Solarmodulen sehen"
     },
     "stats": {
       "downPayment": "Anzahlung mit SolarFree",
@@ -683,50 +684,30 @@
         }
       ]
     },
-    "customerStories": {
-      "eyebrow": "Kundenstimmen",
-      "title": "Das sagen unsere Kunden",
-      "subtitle": "Echte Erfahrungen mit FreeState, transparent, persönlich und nachvollziehbar dargestellt.",
-      "stats": {
-        "savings": "Jährliche Kostenersparnis",
-        "installTime": "von Anfrage bis Installation",
-        "capacity": "Installiert"
-      },
-      "commercialStats": {
-        "savings": "",
-        "installTime": "",
-        "capacity": ""
-      },
-      "commercialStories": [
-        {
-          "quote": "Solaranlage auf dem Firmengebäude der Diggelmann Bau AG. Module, Huawei Wechselrichter und bedarfsgerechter Huawei Speicher mit Energiemanagement.",
-          "savings": "75.25 kWp",
-          "installTime": "164 Module (je 460 Wp)",
-          "capacity": "Huawei mit Speicher",
-          "authorName": "Diggelmann Bau AG",
-          "authorRole": "Laupen ZH",
-          "image": "/images/1.jpeg"
+    "projects": {
+      "eyebrow": "Referenzen",
+      "title": "Unsere Solarprojekte",
+      "subtitle": "Drei Anlagen in der Deutschschweiz, alle mit Batteriespeicher.",
+      "cta": "Alle Projekte ansehen",
+      "battery": "Speicher mit {value} kWh",
+      "modulesAndBattery": "{count} Module mit Speicher",
+      "items": {
+        "bowlingFive": {
+          "name": "Bowling Five",
+          "place": "Thayngen",
+          "body": "Der Speicher bringt den Solarstrom in den Abend, wenn die Bahnen voll sind."
         },
-        {
-          "quote": "Aufdachanlage an der Breitenstrasse in Frauenfeld. Module, Huawei Wechselrichter sowie Huawei Speicher und Energiemanagement, abgestimmt auf den Bedarf der Stiftung.",
-          "savings": "134.06 kWp",
-          "installTime": "292 Module (je 460 Wp)",
-          "capacity": "Huawei mit Speicher",
-          "authorName": "Stiftung Wetterbaum",
-          "authorRole": "Frauenfeld",
-          "image": "/images/2.jpeg"
+        "stiftungWetterbaum": {
+          "name": "Stiftung Wetterbaum",
+          "place": "Frauenfeld",
+          "body": "Speicher und Energiemanagement sind auf den Bedarf der Stiftung abgestimmt."
         },
-        {
-          "quote": "C&I Anlage mit Sofar Stringwechselrichtern und 256 kWh ESS Speicher. Ausgelegt auf hohe Abend- und Nachtlasten zur Optimierung von Eigenverbrauch und Lastmanagement.",
-          "savings": "230 kWp",
-          "installTime": "500 Module (je 460 Wp)",
-          "capacity": "Sofar + 256 kWh Speicher",
-          "authorName": "Bowling Five",
-          "authorRole": "Thayngen",
-          "image": "/images/3.jpeg"
+        "diggelmannBau": {
+          "name": "Diggelmann Bau AG",
+          "place": "Laupen ZH",
+          "body": "Die Anlage steht auf dem Firmengebäude, der Speicher ist auf den Bedarf des Betriebs ausgelegt."
         }
-      ],
-      "stories": []
+      }
     },
     "reviews": {
       "eyebrow": "Kundenbewertungen",
@@ -761,11 +742,6 @@
         {
           "quote": "Sehr zufrieden. Äusserst kompetent, zuverlässig und immer freundlich. Die Kommunikation war hervorragend, alles lief reibungslos und professionell ab. Ich kann sie nur empfehlen.",
           "authorName": "Jason Ackles",
-          "source": "google"
-        },
-        {
-          "quote": "Super hilfreich und hilfsbereiter als viele Solarunternehmen.",
-          "authorName": "K harw",
           "source": "google"
         }
       ]
@@ -1216,7 +1192,6 @@
       "steps": {
         "title": "So läuft ein SolarFree-Projekt ab",
         "intro": "Von der ersten Prüfung bis zum Solarstrom vom eigenen Dach in vier Schritten.",
-        "imageAlt": "Monteure setzen ein Solarmodul auf ein Dach",
         "items": {
           "1": {
             "title": "Dach und Verbrauch prüfen",
@@ -11516,7 +11491,7 @@
     }
   },
   "checkSolarPotentialCta": {
-    "eyebrow": "SolarDirect",
+    "eyebrow": "Solarrechner",
     "title": "Prüfen Sie das\nSolarpotenzial Ihres Dachs",
     "cta": "Solarrechner starten"
   },
@@ -12017,11 +11992,11 @@
   },
   "packagePage": {
     "hero": {
-      "breadcrumb": "Pakete",
+      "allPackages": "Alle Pakete",
       "eyebrow": "Solarpaket",
       "freeLabel": "Mit SolarFree",
       "freeSuffix": "Eigeninvestition",
-      "orBuy": "oder Kauf ab {price} CHF zzgl. MwSt.",
+      "orBuy": "oder Kauf ab CHF {price} zzgl. MwSt.",
       "installerWarranty": "{years} Jahre Installateurgarantie",
       "order": {
         "solar-free": "Mit SolarFree bestellen",
@@ -12036,7 +12011,7 @@
       "optional": "optional",
       "evCharger": "Ladestation",
       "allSpecs": "Produktseite mit Fotos und Erfahrungen",
-      "chargerNote": "Die Ladestation ist optional und kostet {price} CHF zusätzlich.",
+      "chargerNote": "Die Ladestation ist optional und kostet CHF {price} zusätzlich.",
       "datasheet": "Datenblatt (PDF)",
       "noSpecs": "Für diese Komponente liegen noch keine technischen Daten vor."
     },
@@ -13350,7 +13325,6 @@
     "shared": {
       "secondaryCta": "Offerte anfordern",
       "factsTitle": "{model} in Kürze",
-      "stepsImageAlt": "Monteure setzen ein Solarmodul auf ein Dach",
       "includedTitle": "Was inbegriffen ist",
       "notIncludedTitle": "Was nicht inbegriffen ist",
       "fitYesTitle": "{model} passt, wenn",

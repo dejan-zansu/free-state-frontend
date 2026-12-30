@@ -29,14 +29,14 @@ export default function PackageDetails({ components, chargerPrice }: { component
   }, [components])
 
   return (
-    <section className="bg-white">
+    <section className="bg-[#FDFFF5]">
       <div className="container mx-auto max-w-[1290px] px-4 py-14 sm:py-20">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-medium tracking-tight text-pine sm:text-[40px]">{t('title')}</h2>
           <p className="mt-3 text-base text-pine/70 sm:text-xl">{t('subtitle', { count: components.length })}</p>
         </div>
 
-        <ul className="mt-10 divide-y divide-pine/10 rounded-[24px] border border-pine/10">
+        <ul className="mt-10 divide-y divide-pine/10 rounded-[24px] border border-pine/10 bg-white">
           {components.map((c) => {
             const isOpen = open === c.key
             const Icon = TYPE_ICONS[c.equipmentType] ?? Cpu

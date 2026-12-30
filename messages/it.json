@@ -653,7 +653,8 @@
         "productCatalog": "Prodotti in 3D",
         "communities": "RCP, vRCP e CLE spiegati",
         "solarAboPlan": "SolarAbo"
-      }
+      },
+      "addressLabel": "Inserisci il tuo indirizzo e guarda il tuo tetto con i moduli solari"
     },
     "stats": {
       "downPayment": "Acconto con SolarFree",
@@ -683,50 +684,30 @@
         }
       ]
     },
-    "customerStories": {
-      "eyebrow": "Testimonianze clienti",
-      "title": "Cosa dicono i nostri clienti",
-      "subtitle": "Esperienze reali, trasparenti, personali e autentiche con FreeState.",
-      "stats": {
-        "savings": "Risparmi annui",
-        "installTime": "dalla richiesta all'installazione",
-        "capacity": "Installata"
-      },
-      "commercialStats": {
-        "savings": "",
-        "installTime": "",
-        "capacity": ""
-      },
-      "commercialStories": [
-        {
-          "quote": "Impianto fotovoltaico sul fabbricato aziendale di Diggelmann Bau AG. Moduli, inverter Huawei e accumulo Huawei con gestione dell'energia, dimensionati sul fabbisogno.",
-          "savings": "75.25 kWp",
-          "installTime": "164 moduli (460 Wp ciascuno)",
-          "capacity": "Huawei con accumulo",
-          "authorName": "Diggelmann Bau AG",
-          "authorRole": "Laupen ZH",
-          "image": "/images/1.jpeg"
+    "projects": {
+      "eyebrow": "Referenze",
+      "title": "I nostri progetti solari",
+      "subtitle": "Tre impianti nella Svizzera tedesca, tutti con batteria.",
+      "cta": "Vedi tutti i progetti",
+      "battery": "batteria da {value} kWh",
+      "modulesAndBattery": "{count} moduli con batteria",
+      "items": {
+        "bowlingFive": {
+          "name": "Bowling Five",
+          "place": "Thayngen",
+          "body": "La batteria porta la corrente solare fino a sera, quando le piste sono piene."
         },
-        {
-          "quote": "Impianto in copertura in Breitenstrasse a Frauenfeld. Moduli, inverter Huawei nonché accumulo e gestione dell'energia Huawei, calibrati sulle esigenze della fondazione.",
-          "savings": "134.06 kWp",
-          "installTime": "292 moduli (460 Wp ciascuno)",
-          "capacity": "Huawei con accumulo",
-          "authorName": "Stiftung Wetterbaum",
-          "authorRole": "Frauenfeld",
-          "image": "/images/2.jpeg"
+        "stiftungWetterbaum": {
+          "name": "Stiftung Wetterbaum",
+          "place": "Frauenfeld",
+          "body": "Batteria e gestione dell'energia sono adatte al fabbisogno della fondazione."
         },
-        {
-          "quote": "Installazione C&I con inverter string Sofar e accumulo ESS da 256 kWh. Progettata per elevati carichi serali e notturni per ottimizzare autoconsumo e gestione dei carichi.",
-          "savings": "230 kWp",
-          "installTime": "500 moduli (460 Wp ciascuno)",
-          "capacity": "Sofar + accumulo 256 kWh",
-          "authorName": "Bowling Five",
-          "authorRole": "Thayngen",
-          "image": "/images/3.jpeg"
+        "diggelmannBau": {
+          "name": "Diggelmann Bau AG",
+          "place": "Laupen ZH",
+          "body": "L'impianto è sull'edificio dell'azienda, la batteria è dimensionata sul suo fabbisogno."
         }
-      ],
-      "stories": []
+      }
     },
     "reviews": {
       "eyebrow": "Recensioni dei clienti",
@@ -761,11 +742,6 @@
         {
           "quote": "Estremamente soddisfatto. Molto competente, affidabile e sempre cordiale. La comunicazione è stata eccellente, tutto è andato liscio e in modo professionale. Posso solo raccomandarli.",
           "authorName": "Jason Ackles",
-          "source": "google"
-        },
-        {
-          "quote": "Super disponibili e più accomodanti di molte aziende solari.",
-          "authorName": "K harw",
           "source": "google"
         }
       ]
@@ -1216,7 +1192,6 @@
       "steps": {
         "title": "Come si svolge un progetto SolarFree",
         "intro": "Dalla prima verifica all'elettricità solare del tuo tetto in quattro passi.",
-        "imageAlt": "Montatori posano un modulo solare su un tetto",
         "items": {
           "1": {
             "title": "Verificare tetto e consumo",
@@ -11707,7 +11682,7 @@
     }
   },
   "checkSolarPotentialCta": {
-    "eyebrow": "SolarDirect",
+    "eyebrow": "Calcolatore solare",
     "title": "Verifica il potenziale solare\ndel tuo tetto",
     "cta": "Avvia calcolatore solare"
   },
@@ -12017,11 +11992,11 @@
   },
   "packagePage": {
     "hero": {
-      "breadcrumb": "Pacchetti",
+      "allPackages": "Tutti i pacchetti",
       "eyebrow": "Pacchetto solare",
       "freeLabel": "Con SolarFree",
       "freeSuffix": "di investimento",
-      "orBuy": "oppure acquisto da {price} CHF IVA esclusa",
+      "orBuy": "oppure acquisto da CHF {price} IVA esclusa",
       "installerWarranty": "{years} anni di garanzia dell'installatore",
       "order": {
         "solar-free": "Ordina con SolarFree",
@@ -12036,7 +12011,7 @@
       "optional": "opzionale",
       "evCharger": "Stazione di ricarica",
       "allSpecs": "Pagina prodotto con foto e recensioni",
-      "chargerNote": "La stazione di ricarica è opzionale e costa {price} CHF in più.",
+      "chargerNote": "La stazione di ricarica è opzionale e costa CHF {price} in più.",
       "datasheet": "Scheda tecnica (PDF)",
       "noSpecs": "Per questo componente non sono ancora disponibili dati tecnici."
     },
@@ -13350,7 +13325,6 @@
     "shared": {
       "secondaryCta": "Richiedere un'offerta",
       "factsTitle": "{model} in breve",
-      "stepsImageAlt": "Montatori posano un modulo solare su un tetto",
       "includedTitle": "Cosa è incluso",
       "notIncludedTitle": "Cosa non è incluso",
       "fitYesTitle": "{model} è adatto se",

@@ -62,6 +62,11 @@ const Header = () => {
     '/offer-request',
     '/solar-calculator',
     '/dach-vermieten',
+    '/solar-free',
+    '/solar-abo',
+    '/solar-direct',
+    '/commercial/solar-free',
+    '/packages',
   ]
 
   const isBlogPost = /^\/blog\/[^/]+/.test(pathname ?? '')
@@ -270,10 +275,10 @@ const Header = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-4 sm:py-6 transition-all duration-300',
-          showDarkHeader
-            ? 'bg-white/20 backdrop-blur-[32.5px]'
-            : 'bg-transparent'
+          'fixed top-0 left-0 right-0 z-50 border-b px-4 sm:px-6 transition-[padding,background-color,border-color] duration-300',
+          isScrolled
+            ? 'border-foreground/10 bg-[#FDFFF5]/95 py-3 backdrop-blur-[12px] sm:py-3.5'
+            : 'border-transparent py-4 sm:py-6'
         )}
       >
         <div className="max-w-360 mx-auto">

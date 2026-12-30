@@ -45,7 +45,7 @@ const CostFurtherTopicsSection = async () => {
                 <div className="relative z-10 h-[177px] bg-[#E5E6DE] border-t border-[#809792]">
                   <div className="px-[30px] py-5 flex flex-col gap-5">
                     <div className="flex flex-col gap-5">
-                      <h3 className="text-[#062E25] text-lg md:text-[22px] font-bold capitalize">
+                      <h3 className="text-[#062E25] text-lg md:text-[22px] font-bold">
                         {t(`furtherTopics.cards.${key}.title`)}
                       </h3>
                       <p className="text-[#062E25]/80 text-sm md:text-base">

@@ -3,10 +3,12 @@ import { getTranslations } from 'next-intl/server'
 import { notFound, permanentRedirect } from 'next/navigation'
 
 import CheckSolarPotentialCTA from '@/components/CheckSolarPotentialCTA'
+import IconColumns from '@/components/IconColumns'
 import PackageDetails from '@/components/packages/PackageDetails'
 import PackageFaq from '@/components/packages/PackageFaq'
 import PackageOverview from '@/components/packages/PackageOverview'
 import { PACKAGE_FAQ_KEYS, type PackageComponentView } from '@/components/packages/types'
+import PageSection from '@/components/page/PageSection'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { cameraFor, loadSpecs, slugForProduct, type SpecLocale } from '@/lib/products/catalog'
 import { getFromPriceChf, getSystemSpecs } from '@/lib/products/package-math'
@@ -18,6 +20,12 @@ import { buildFAQPageJsonLd } from '@/lib/seo/structured-data'
 import type { CalculatorPackage } from '@/services/residential-calculator.service'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'
+
+const INCLUDED = [
+  ['quality', 'warranty'],
+  ['app', 'meter'],
+  ['service', 'service'],
+] as const
 
 type Params = Promise<{ locale: string; code: string }>
 
@@ -158,19 +166,15 @@ export default async function PackagePage({ params }: { params: Params }) {
       />
       <PackageOverview pkg={pkg} brand={brandLabel(pkg.code)} specs={system} fromPrice={fromPrice} models={models} locale={locale} components={components} />
       <PackageDetails components={components} chargerPrice={chargerPrice} />
-      <section className="bg-[#F5F6F0]">
-        <div className="container mx-auto max-w-[1290px] px-4 py-14 sm:py-20">
-          <h2 className="text-3xl font-medium tracking-tight text-pine sm:text-[40px]">{t('included.title')}</h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {(['quality', 'app', 'service'] as const).map((k) => (
-              <li key={k} className="rounded-[20px] border border-pine/10 bg-white p-6">
-                <p className="text-xl font-medium text-pine">{t(`included.${k}.title`)}</p>
-                <p className="mt-2 text-base text-pine/75">{t(`included.${k}.desc`)}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PageSection title={t('included.title')} tone="sage">
+        <IconColumns
+          items={INCLUDED.map(([key, icon]) => ({
+            icon,
+            title: t(`included.${key}.title`),
+            body: t(`included.${key}.desc`),
+          }))}
+        />
+      </PageSection>
       <PackageFaq />
       <CheckSolarPotentialCTA />
     </>

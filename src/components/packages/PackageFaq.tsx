@@ -13,7 +13,7 @@ export default function PackageFaq() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section className="bg-[#EBEDDF]">
+    <section className="bg-[#FDFFF5]">
       <div className="container mx-auto max-w-[1290px] px-4 py-14 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
           <div>

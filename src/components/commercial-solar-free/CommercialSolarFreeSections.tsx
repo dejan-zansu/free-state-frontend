@@ -29,7 +29,8 @@ import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-const STEPS_IMAGE = '/images/pv-service/technicians-module-on-roof.webp'
+const STEP_ICONS: EnergyIconName[] = ['roof', 'contract', 'helmet', 'sun']
+const COST_ICONS: EnergyIconName[] = ['coins', 'meter', 'service']
 const CONTACT_IMAGE = '/images/team-peter-700a37.png'
 
 const POINT_KEYS = ['1', '2', '3'] as const
@@ -185,12 +186,10 @@ export const CommercialSteps = async () => {
   const t = await getTranslations('commercialSolarFree.shared')
   return (
     <OfferSteps
-      tone="light"
       title={t('steps.title')}
       intro={t('steps.intro')}
-      image={STEPS_IMAGE}
-      imageAlt={t('steps.imageAlt')}
-      steps={STEP_KEYS.map(step => ({
+      steps={STEP_KEYS.map((step, index) => ({
+        icon: STEP_ICONS[index],
         title: t(`steps.items.${step}.title`),
         body: t(`steps.items.${step}.body`),
       }))}
@@ -205,7 +204,8 @@ export const CommercialCosts = async () => {
     <OfferCosts
       title={t('title')}
       intro={t('intro')}
-      items={COST_KEYS.map(item => ({
+      items={COST_KEYS.map((item, index) => ({
+        icon: COST_ICONS[index],
         value: t(`items.${item}.value`),
         label: t(`items.${item}.label`),
         body: t(`items.${item}.body`),

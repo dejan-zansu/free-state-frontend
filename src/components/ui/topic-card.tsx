@@ -53,7 +53,7 @@ const TopicCard = ({
       >
         <div className="flex flex-col gap-5 px-8 py-5">
           <div className="flex flex-col gap-2.5">
-            <h3 className="text-[#062E25] text-lg md:text-[22px] font-bold capitalize">
+            <h3 className="text-[#062E25] text-lg md:text-[22px] font-bold">
               {title}
             </h3>
             <p className="text-[#062E25]/80 text-sm md:text-base font-light tracking-[-0.02em]">

@@ -1,3 +1,4 @@
+import type { EnergyIconName } from '@/components/icons/EnergyIcon'
 import { formatChf } from '@/components/roof-renovation/roof-renovation-api'
 import { getSolarDirectFromPriceChf } from '@/lib/pricing/solar-direct-from-price'
 import { pvServiceVisible } from '@/lib/pv-service-gate'
@@ -26,7 +27,7 @@ const MODEL_MEDIA: Record<
   { hero: string; facts: string; video: string | null }
 > = {
   'solar-free': {
-    hero: '/images/photography/pv-house-gable-green-hills-countryside-1151.webp',
+    hero: '/images/photography/swiss-house-pv-two-roof-faces-fir-trees-0717.webp',
     facts: '/images/pv-service/building-tiled-roof-pv.webp',
     video: `${VIDEO_BASE}/FreeState%20-%20Solar%20Free.mp4`,
   },
@@ -42,15 +43,29 @@ const MODEL_MEDIA: Record<
   },
 }
 
-const STEPS_IMAGE = '/images/pv-service/technicians-module-on-roof.webp'
+const MODEL_ICONS: Record<
+  SolarModelKey,
+  { steps: EnergyIconName[]; costs: EnergyIconName[] }
+> = {
+  'solar-free': {
+    steps: ['roof', 'contract', 'helmet', 'sun'],
+    costs: ['coins', 'meter', 'service'],
+  },
+  'solar-abo': {
+    steps: ['roof', 'contract', 'helmet', 'calendar'],
+    costs: ['coins', 'calendar', 'publicBuilding'],
+  },
+  'solar-direct': {
+    steps: ['roof', 'contract', 'helmet', 'key'],
+    costs: ['coins', 'calendar', 'publicBuilding'],
+  },
+}
 
 const HERO_POINTS = ['1', '2', '3'] as const
 const STEP_KEYS = ['1', '2', '3', '4'] as const
 const COST_KEYS = ['1', '2', '3'] as const
 
-type FitTarget =
-  | { kind: 'model'; model: SolarModelKey }
-  | { kind: 'roof' }
+type FitTarget = { kind: 'model'; model: SolarModelKey } | { kind: 'roof' }
 
 const FIT_TARGETS: Record<SolarModelKey, readonly [FitTarget, FitTarget]> = {
   'solar-free': [{ kind: 'model', model: 'solar-direct' }, { kind: 'roof' }],
@@ -79,7 +94,10 @@ export const SolarModelHero = async ({ model }: SectionProps) => {
       title={t('title')}
       subtitle={t('subtitle')}
       primary={{ href: calculatorHref(model), label: tModels(`${key}.cta`) }}
-      secondary={{ href: '#anfrage', label: tShared('secondaryCta') }}
+      secondary={{
+        href: { pathname: SOLAR_MODELS[model].href, hash: 'anfrage' },
+        label: tShared('secondaryCta'),
+      }}
       points={HERO_POINTS.map(point => t(`points.${point}`))}
     />
   )
@@ -112,7 +130,10 @@ export const SolarModelFactsSection = async ({ model }: SectionProps) => {
       }))}
       media={
         media.video
-          ? { video: media.video, label: tShared('videoTitle', { model: name }) }
+          ? {
+              video: media.video,
+              label: tShared('videoTitle', { model: name }),
+            }
           : { image: media.facts, alt: tHero('imageAlt') }
       }
     />
@@ -122,15 +143,14 @@ export const SolarModelFactsSection = async ({ model }: SectionProps) => {
 export const SolarModelStepsSection = async ({ model }: SectionProps) => {
   const key = SOLAR_MODELS[model].messageKey
   const t = await getTranslations(`solarModelPage.${key}.steps`)
-  const tShared = await getTranslations('solarModelPage.shared')
   const tModels = await getTranslations('solarModels')
   return (
     <OfferSteps
       title={t('title')}
       intro={t('intro')}
-      image={STEPS_IMAGE}
-      imageAlt={tShared('stepsImageAlt')}
-      steps={STEP_KEYS.map(step => ({
+      tone="sage"
+      steps={STEP_KEYS.map((step, index) => ({
+        icon: MODEL_ICONS[model].steps[index],
         title: t(`items.${step}.title`),
         body: t(`items.${step}.body`),
       }))}
@@ -158,7 +178,8 @@ export const SolarModelCostsSection = async ({ model }: SectionProps) => {
     <OfferCosts
       title={t('title')}
       intro={t('intro')}
-      items={COST_KEYS.map(item => ({
+      items={COST_KEYS.map((item, index) => ({
+        icon: MODEL_ICONS[model].costs[index],
         value: valueFor(item),
         label: t(`items.${item}.label`),
         body: t(`items.${item}.body`),
@@ -172,7 +193,8 @@ export const SolarModelIncludedSection = async ({ model }: SectionProps) => {
   const key = SOLAR_MODELS[model].messageKey
   const t = await getTranslations(`solarModelPage.${key}`)
   const tShared = await getTranslations('solarModelPage.shared')
-  const showServiceLink = !SOLAR_MODELS[model].serviceIncluded && pvServiceVisible
+  const showServiceLink =
+    !SOLAR_MODELS[model].serviceIncluded && pvServiceVisible
 
   return (
     <OfferIncluded

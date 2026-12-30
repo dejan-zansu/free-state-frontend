@@ -653,7 +653,8 @@
         "productCatalog": "Products in 3D",
         "communities": "ZEV, vZEV and LEG explained",
         "solarAboPlan": "SolarAbo"
-      }
+      },
+      "addressLabel": "Enter your address and see your roof with solar panels"
     },
     "stats": {
       "downPayment": "Down payment with SolarFree",
@@ -683,50 +684,30 @@
         }
       ]
     },
-    "customerStories": {
-      "eyebrow": "Customer stories",
-      "title": "What our customers say",
-      "subtitle": "Real experiences with FreeState – transparent, personal and relatable.",
-      "stats": {
-        "savings": "Yearly savings",
-        "installTime": "from enquiry to installation",
-        "capacity": "Installed"
-      },
-      "commercialStats": {
-        "savings": "",
-        "installTime": "",
-        "capacity": ""
-      },
-      "commercialStories": [
-        {
-          "quote": "Rooftop PV system on the Diggelmann Bau AG premises. Modules, Huawei inverter and a Huawei battery with energy management, sized to demand.",
-          "savings": "75.25 kWp",
-          "installTime": "164 modules (460 Wp each)",
-          "capacity": "Huawei with battery",
-          "authorName": "Diggelmann Bau AG",
-          "authorRole": "Laupen ZH",
-          "image": "/images/1.jpeg"
+    "projects": {
+      "eyebrow": "References",
+      "title": "Our solar projects",
+      "subtitle": "Three systems in German-speaking Switzerland, all with battery storage.",
+      "cta": "See all projects",
+      "battery": "{value} kWh battery",
+      "modulesAndBattery": "{count} modules with battery",
+      "items": {
+        "bowlingFive": {
+          "name": "Bowling Five",
+          "place": "Thayngen",
+          "body": "The battery carries the solar power into the evening, when the lanes are full."
         },
-        {
-          "quote": "Rooftop array at Breitenstrasse in Frauenfeld. Modules, Huawei inverter plus Huawei storage and energy management, tailored to the foundation's needs.",
-          "savings": "134.06 kWp",
-          "installTime": "292 modules (460 Wp each)",
-          "capacity": "Huawei with battery",
-          "authorName": "Stiftung Wetterbaum",
-          "authorRole": "Frauenfeld",
-          "image": "/images/2.jpeg"
+        "stiftungWetterbaum": {
+          "name": "Stiftung Wetterbaum",
+          "place": "Frauenfeld",
+          "body": "Battery and energy management are matched to the foundation's needs."
         },
-        {
-          "quote": "C&I installation with Sofar string inverters and a 256 kWh ESS battery. Designed for high evening and night loads to optimise self-consumption and load management.",
-          "savings": "230 kWp",
-          "installTime": "500 modules (460 Wp each)",
-          "capacity": "Sofar + 256 kWh battery",
-          "authorName": "Bowling Five",
-          "authorRole": "Thayngen",
-          "image": "/images/3.jpeg"
+        "diggelmannBau": {
+          "name": "Diggelmann Bau AG",
+          "place": "Laupen ZH",
+          "body": "The system is on the company building, the battery is sized to what the business needs."
         }
-      ],
-      "stories": []
+      }
     },
     "reviews": {
       "eyebrow": "Customer reviews",
@@ -761,11 +742,6 @@
         {
           "quote": "Extremely satisfied. Highly competent, reliable and always friendly. Communication was excellent, everything went smoothly and professionally. I can only recommend them.",
           "authorName": "Jason Ackles",
-          "source": "google"
-        },
-        {
-          "quote": "Super helpful and more accommodating than many solar companies.",
-          "authorName": "K harw",
           "source": "google"
         }
       ]
@@ -1216,7 +1192,6 @@
       "steps": {
         "title": "How a SolarFree project works",
         "intro": "From the first check to solar power from your own roof in four steps.",
-        "imageAlt": "Installers placing a solar module on a roof",
         "items": {
           "1": {
             "title": "Check the roof and consumption",
@@ -11707,7 +11682,7 @@
     }
   },
   "checkSolarPotentialCta": {
-    "eyebrow": "SolarDirect",
+    "eyebrow": "Solar calculator",
     "title": "Check the solar potential\nof your roof",
     "cta": "Start solar calculator"
   },
@@ -12017,7 +11992,7 @@
   },
   "packagePage": {
     "hero": {
-      "breadcrumb": "Packages",
+      "allPackages": "All packages",
       "eyebrow": "Solar package",
       "freeLabel": "With SolarFree",
       "freeSuffix": "own investment",
@@ -13350,7 +13325,6 @@
     "shared": {
       "secondaryCta": "Request a quote",
       "factsTitle": "{model} in brief",
-      "stepsImageAlt": "Installers placing a solar module on a roof",
       "includedTitle": "What is included",
       "notIncludedTitle": "What is not included",
       "fitYesTitle": "{model} fits if",

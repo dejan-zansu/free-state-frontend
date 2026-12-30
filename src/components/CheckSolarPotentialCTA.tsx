@@ -61,7 +61,7 @@ const CheckSolarPotentialCTA = async ({
               </span>
             </div>
 
-            <h2 className="text-white text-4xl sm:text-5xl lg:text-[65px] font-medium text-center capitalize whitespace-pre-line">
+            <h2 className="text-white text-4xl sm:text-5xl lg:text-[65px] font-medium text-center whitespace-pre-line">
               {t('title')}
             </h2>
           </div>
