@@ -38,7 +38,7 @@
         "free": {
           "value": "CHF 0",
           "label": "Investimento",
-          "note": "Elettricità solare fino al {percent} % sotto la tariffa di rete"
+          "note": "Elettricità solare circa il {percent} % sotto la tariffa di rete"
         },
         "direct": {
           "label": "Prezzo d'acquisto da",

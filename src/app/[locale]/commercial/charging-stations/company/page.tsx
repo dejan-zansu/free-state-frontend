@@ -52,6 +52,7 @@ const CompanyPage = async () => {
         title={t('solar.title')}
         paragraphs={t.raw('solar.paragraphs') as string[]}
         image="/images/photography/sigenergy-wallbox-closeup-concrete-wall-1174.webp"
+        portrait
       >
         <LinkButton
           href="/commercial/solar-systems/solar-carport"

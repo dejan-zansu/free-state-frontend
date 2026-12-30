@@ -36,7 +36,7 @@ const PromoBadge = ({
         className="w-7 lg:w-10"
       />
     )}
-    <span className="whitespace-pre-line text-[13px] font-medium capitalize text-white lg:text-[22px]">
+    <span className="whitespace-pre-line text-[13px] font-medium text-white lg:text-[22px]">
       {text}
     </span>
   </div>
@@ -55,7 +55,7 @@ const ReferralSlide = async () => {
             height={94}
             className="w-20 lg:w-[104px]"
           />
-          <h2 className="mt-6 whitespace-pre-line text-3xl font-medium capitalize text-foreground sm:text-4xl xl:text-[50px]">
+          <h2 className="mt-6 whitespace-pre-line text-3xl font-medium text-foreground sm:text-4xl xl:text-[50px]">
             {t.rich('referral.title', { accent })}
           </h2>
           <p className="mt-5 whitespace-pre-line text-lg text-foreground xl:text-[22px]">
@@ -107,7 +107,7 @@ const FamilySlide = async () => {
             height={109}
             className="w-[88px] lg:w-[116px]"
           />
-          <h2 className="mt-6 whitespace-pre-line text-3xl font-medium capitalize text-foreground sm:text-4xl xl:text-[50px]">
+          <h2 className="mt-6 whitespace-pre-line text-3xl font-medium text-foreground sm:text-4xl xl:text-[50px]">
             {t.rich('family.title', { accent })}
           </h2>
           <p className="mt-5 whitespace-pre-line text-lg text-foreground xl:text-[22px]">
@@ -148,22 +148,25 @@ const CompleteSlide = async () => {
           <span className="rounded-[20px] bg-[#036B53] px-4 py-2.5 text-base font-light text-white">
             {t('complete.eyebrow')}
           </span>
-          <h2 className="mt-5 whitespace-pre-line text-3xl font-medium capitalize text-foreground sm:text-4xl xl:text-[50px]">
+          <h2 className="mt-5 whitespace-pre-line text-3xl font-medium text-foreground sm:text-4xl xl:text-[50px]">
             {t.rich('complete.title', { accent })}
           </h2>
           <p className="mt-5 whitespace-pre-line text-lg text-foreground xl:text-[22px]">
             {t('complete.subtitle')}
           </p>
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-x-8">
             {features.map(feature => (
-              <div key={feature.title} className="flex max-w-[100px] flex-col">
+              <div
+                key={feature.title}
+                className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3"
+              >
                 <Image src={feature.icon} alt="" width={39} height={39} />
-                <span className="mt-2 text-[10px] font-bold text-foreground">
-                  {feature.title}
-                </span>
-                <span className="text-[10px] font-normal text-foreground/75">
+                <p className="text-base text-foreground/75">
+                  <span className="block font-bold text-foreground">
+                    {feature.title}
+                  </span>
                   {feature.subtitle}
-                </span>
+                </p>
               </div>
             ))}
           </div>

@@ -53,6 +53,7 @@ const SingleFamilyHomePage = async () => {
         paragraphs={t.raw('solar.paragraphs') as string[]}
         bullets={t.raw('solar.bullets') as string[]}
         image="/images/photography/sigenergy-wallbox-closeup-concrete-wall-1174.webp"
+        portrait
         tone="sage"
       />
       <IconSection

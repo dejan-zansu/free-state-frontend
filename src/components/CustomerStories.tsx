@@ -104,20 +104,20 @@ const CustomerStories = ({
                 {stories.map((story, index) => (
                   <CarouselItem key={index} className="pl-4 basis-full">
                     <div
-                      className="relative grid grid-cols-1 md:grid-cols-2 rounded-[20px] overflow-hidden border border-foreground/15 h-full min-h-[473px]"
+                      className="relative grid grid-cols-1 max-lg:grid-rows-[auto_1fr] lg:grid-cols-2 rounded-[20px] overflow-hidden border border-foreground/15 h-full min-h-[473px]"
                       style={{
                         backgroundImage:
                           'linear-gradient(180deg, #F2F4E8 39%, #DCE9E6 100%)',
                       }}
                     >
-                      <div className="flex flex-col justify-center gap-[30px] p-8 md:p-[60px] md:pl-[88px]">
+                      <div className="flex flex-col justify-center gap-[30px] p-8 md:p-[60px] lg:pl-[88px]">
                         <div className="flex flex-col gap-5">
                           <div className="flex items-center gap-1">
                             {[0, 1, 2, 3, 4].map(i => (
                               <StarIcon key={i} />
                             ))}
                           </div>
-                          <p className="text-foreground/80 text-lg md:text-[22px] tracking-tight max-w-[322px]">
+                          <p className="text-foreground/80 text-lg md:text-[22px] tracking-tight lg:max-w-[322px]">
                             {`„${story.quote}“`}
                           </p>
                         </div>
@@ -128,7 +128,7 @@ const CustomerStories = ({
                               src="/images/customer-stat-savings.svg"
                               alt=""
                             />
-                            <span className="text-foreground/80 text-sm font-medium tracking-tight">
+                            <span className="text-foreground/80 text-base font-medium tracking-tight">
                               {story.savings} {t(`${statsKey}.savings`)}
                             </span>
                           </div>
@@ -137,7 +137,7 @@ const CustomerStories = ({
                               src="/images/customer-stat-time.svg"
                               alt=""
                             />
-                            <span className="text-foreground/80 text-sm font-medium tracking-tight">
+                            <span className="text-foreground/80 text-base font-medium tracking-tight">
                               {story.installTime} {t(`${statsKey}.installTime`)}
                             </span>
                           </div>
@@ -146,25 +146,25 @@ const CustomerStories = ({
                               src="/images/customer-stat-capacity.svg"
                               alt=""
                             />
-                            <span className="text-foreground/80 text-sm font-medium tracking-tight">
+                            <span className="text-foreground/80 text-base font-medium tracking-tight">
                               {story.capacity} {t(`${statsKey}.capacity`)}
                             </span>
                           </div>
                         </div>
 
                         <div className="flex flex-col gap-1">
-                          <span className="text-foreground text-sm font-medium">
+                          <span className="text-foreground text-base font-medium">
                             {story.authorName}
                           </span>
                           {story.authorRole && (
-                            <span className="text-foreground/80 text-sm font-light tracking-tight">
+                            <span className="text-foreground/80 text-base font-light tracking-tight">
                               {story.authorRole}
                             </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="relative min-h-[300px] md:min-h-full">
+                      <div className="relative min-h-[300px] md:min-h-[360px] lg:min-h-full">
                         <Image
                           src={story.image}
                           alt={story.authorName}

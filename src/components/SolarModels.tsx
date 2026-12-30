@@ -123,10 +123,10 @@ const SolarModels = async ({
               <article
                 key={model}
                 className={cn(
-                  'relative flex flex-col rounded-[24px] border px-6 pb-6 pt-9 md:px-8 md:pb-8 lg:row-span-7 lg:grid lg:grid-rows-subgrid',
+                  'relative flex flex-col rounded-[24px] border px-6 pb-6 pt-9 transition-[translate,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1.5! md:px-8 md:pb-8 lg:row-span-7 lg:grid lg:grid-rows-subgrid',
                   featured
                     ? 'border-transparent bg-[linear-gradient(200deg,#0C5443_0%,#062E25_55%)] text-white shadow-[0_24px_60px_-24px_rgba(6,46,37,0.55)]'
-                    : 'border-[#546963]/40 bg-[#FDFEFA] text-[#062E25]',
+                    : 'border-[#546963]/40 bg-[#FDFEFA] text-[#062E25] hover:shadow-[0_24px_48px_-16px_rgba(6,46,37,0.22)]',
                   isCurrent && !featured && 'ring-2 ring-[#062E25]',
                   isCurrent && featured && 'ring-2 ring-solar'
                 )}

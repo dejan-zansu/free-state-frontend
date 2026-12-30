@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server'
+import EnergyIcon, { type EnergyIconName } from '@/components/icons/EnergyIcon'
 import { Reveal, RevealStagger } from '@/components/motion/Reveal'
 import RevealText from '@/components/motion/RevealText'
 import { LinkButton } from './ui/link-button'
-import Image from 'next/image'
 
 const YourBenefits = async ({
   isCommercial = false,
@@ -11,24 +11,28 @@ const YourBenefits = async ({
 }) => {
   const t = await getTranslations('home.yourBenefits')
 
-  const benefits = [
+  const benefits: {
+    icon: EnergyIconName
+    title: string
+    description: string
+  }[] = [
     {
-      image: '/images/benefit-solar-panels-11fa10.png',
+      icon: 'coins',
       title: t('items.0.title'),
       description: t('items.0.description'),
     },
     {
-      image: '/images/benefit-warranty-29ff36.png',
+      icon: 'warranty',
       title: t('items.1.title'),
       description: t('items.1.description'),
     },
     {
-      image: '/images/benefit-maintenance-14f2d9.png',
+      icon: 'calendar',
       title: t('items.2.title'),
       description: t('items.2.description'),
     },
     {
-      image: '/images/benefit-experience-df3bf4.png',
+      icon: 'sun',
       title: t('items.3.title'),
       description: t('items.3.description'),
     },
@@ -63,23 +67,24 @@ const YourBenefits = async ({
           </Reveal>
         </div>
 
-        <RevealStagger as="div" className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0">
-          {benefits.map(benefit => (
+        <RevealStagger
+          as="div"
+          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0"
+        >
+          {benefits.map((benefit, index) => (
             <div
               key={benefit.title}
-              className="flex flex-col items-center text-center gap-[50px] sm:items-start sm:text-left lg:border-r lg:last:border-r-0 border-foreground/30 lg:px-8 first:lg:pl-0 last:lg:pr-0"
+              data-icon-host
+              className="flex flex-col items-center text-center gap-8 sm:items-start sm:text-left lg:border-r lg:last:border-r-0 border-foreground/30 lg:px-8 first:lg:pl-0 last:lg:pr-0"
             >
-              <div className="w-[112px] h-[94px] sm:w-[135px] sm:h-[113px] relative">
-                <Image
-                  src={benefit.image}
-                  alt={benefit.title}
-                  fill
-                  className="object-cover rounded-lg"
-                  unoptimized
-                />
-              </div>
+              <EnergyIcon
+                name={benefit.icon}
+                size={96}
+                repeatDelay={index * 900}
+                className="sm:-ml-3"
+              />
               <div className="flex flex-col items-center gap-5 sm:items-start">
-                <h3 className="text-[22px] font-bold text-foreground capitalize">
+                <h3 className="text-[22px] font-bold text-foreground">
                   {benefit.title}
                 </h3>
                 <p className="text-base text-foreground/80 tracking-tight">

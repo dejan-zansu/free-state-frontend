@@ -461,7 +461,7 @@ export const RoofSolarTeaserSection = async () => {
           alt={t('imageAlt')}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-[35%_50%]"
+          className="object-cover object-left lg:object-[35%_50%]"
         />
       </div>
     </section>

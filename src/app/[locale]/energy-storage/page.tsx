@@ -103,6 +103,7 @@ const EnergyStoragePage = async () => {
         paragraphs={t.raw('place.paragraphs') as string[]}
         bullets={t.raw('place.bullets') as string[]}
         image="/images/photography/sigenergy-battery-storage-basement-portrait-1159.webp"
+        portrait
         photoRight
       />
       <AdvisorSection namespace="energyStorage" />

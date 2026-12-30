@@ -54,6 +54,7 @@ const ApartmentBuildingPage = async () => {
         title={t('solar.title')}
         paragraphs={t.raw('solar.paragraphs') as string[]}
         image="/images/photography/meter-cabinet-electricity-meters-open-door-0809.webp"
+        portrait
         photoRight
       >
         <LinkButton

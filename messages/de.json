@@ -38,7 +38,7 @@
         "free": {
           "value": "CHF 0",
           "label": "Investition",
-          "note": "Solarstrom bis zu {percent} % unter dem Netztarif"
+          "note": "Solarstrom ca. {percent} % unter dem Netztarif"
         },
         "direct": {
           "label": "Kaufpreis ab",
@@ -562,14 +562,14 @@
         "badge": "Bis zu\nCHF 1'000.–\nBonus",
         "cta": {
           "primary": "Ihr System planen",
-          "secondary": "Mehr Erfahren"
+          "secondary": "Mehr erfahren"
         }
       },
       "family": {
         "title": "Familienangebot\n<accent>5% Rabatt beim Kauf</accent>",
         "subtitle": "Nachhaltige Energie für Ihre Familie:\njetzt profitieren und sparen.",
         "badge": "Bis zu\nCHF 1'000.–\nBonus",
-        "cta": "Mehr Erfahren"
+        "cta": "Mehr erfahren"
       },
       "complete": {
         "eyebrow": "Komplettpaket",

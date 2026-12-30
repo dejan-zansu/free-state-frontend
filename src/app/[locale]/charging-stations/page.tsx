@@ -47,7 +47,8 @@ const ChargingStationsPage = async () => {
         title={t('hero.title')}
         description={t('hero.description')}
         image="/images/photography/wallbox-charging-cable-concrete-wall-1171.webp"
-        imageClassName="object-[50%_30%]"
+        imageClassName="object-[50%_17%]"
+        imageTall
       >
         <LinkButton href={{ pathname: '/contact', hash: 'formular' }}>
           {tKit('offer')}

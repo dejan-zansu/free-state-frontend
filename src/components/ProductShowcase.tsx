@@ -74,7 +74,7 @@ const ProductShowcase = ({
         mobileTextFirst ? 'order-1 lg:order-0' : ''
       }`}
     >
-      <div className="flex flex-col gap-5 max-w-[340px]">
+      <div className="flex flex-col gap-5 max-w-[400px]">
         <RevealText as="h2" className="text-foreground text-3xl md:text-[45px] font-medium">
           {title}
         </RevealText>
@@ -88,13 +88,13 @@ const ProductShowcase = ({
               {steps.map(step => (
                 <div key={step.number} className="flex items-center gap-2">
                   <div
-                    className={`w-[18px] h-[18px] rounded-[9px] border-[1.5px] flex items-center justify-center shrink-0 ${isCommercial ? 'border-[#3D3858]' : 'border-[#036B53]'}`}
+                    className={`size-6 rounded-full border-[1.5px] flex items-center justify-center shrink-0 ${isCommercial ? 'border-[#3D3858]' : 'border-[#036B53]'}`}
                   >
-                    <span className="text-[9px] font-bold text-foreground">
+                    <span className="text-[13px] font-bold text-foreground">
                       {step.number}
                     </span>
                   </div>
-                  <span className="text-sm font-medium text-foreground/80 tracking-tight">
+                  <span className="text-base font-medium text-foreground/80 tracking-tight">
                     {step.text}
                   </span>
                 </div>

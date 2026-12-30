@@ -6,7 +6,7 @@ import { Badge } from './ui/badge'
 import Image from 'next/image'
 
 const CheckIconCircle = ({ color }: { color: string }) => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg width="22" height="22" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="6" cy="6" r="5.55" stroke={color} strokeWidth="0.9" />
     <path d="M3.6 6.2L5.2 7.8L8.4 4.2" stroke={color} strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
@@ -44,15 +44,15 @@ const FusionSolarApp = async ({
                 </Badge>
                 <RevealText
                   as="h2"
-                  className="text-[#FDFFF5] text-3xl sm:text-4xl md:text-5xl lg:text-[70px] font-medium capitalize"
+                  className="text-[#FDFFF5] text-3xl sm:text-4xl md:text-5xl lg:text-[70px] font-medium"
                 >
                   {t('title')}
                 </RevealText>
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-3">
                 {features.map((feature) => (
-                  <div key={feature} className="flex items-center gap-1">
+                  <div key={feature} className="flex items-center gap-3">
                     <CheckIconCircle color={isCommercial ? '#FFFFFF' : '#B7FE1A'} />
                     <span className="text-[#FDFFF5]/80 text-lg md:text-[22px] tracking-tight">
                       {feature}
@@ -93,7 +93,7 @@ const FusionSolarApp = async ({
           </Reveal>
         </div>
 
-        <RevealImage className="relative flex-1 min-h-[400px] lg:min-h-[818px]">
+        <RevealImage className="relative flex-1 min-h-[400px] sm:min-h-[560px] lg:min-h-[818px]">
           <Image
             src="/images/fusion-solar-phone-4cbe62.webp"
             alt={t('title')}

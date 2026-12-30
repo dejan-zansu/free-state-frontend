@@ -507,13 +507,17 @@ const watch = (element: Element) => {
   observer.observe(element)
 }
 
+const REPEAT_MS = 6000
+
 const EnergyIcon = ({
   name,
   size = 40,
+  repeatDelay,
   className,
 }: {
   name: EnergyIconName
   size?: number
+  repeatDelay?: number
   className?: string
 }) => {
   const ref = useRef<SVGSVGElement>(null)
@@ -530,6 +534,16 @@ const EnergyIcon = ({
       host?.removeEventListener('pointerenter', replay)
     }
   }, [])
+
+  useEffect(() => {
+    if (repeatDelay === undefined) return
+    let timer = setTimeout(function repeat() {
+      const element = ref.current
+      if (element) watch(element)
+      timer = setTimeout(repeat, REPEAT_MS)
+    }, REPEAT_MS + repeatDelay)
+    return () => clearTimeout(timer)
+  }, [repeatDelay])
 
   return (
     <svg

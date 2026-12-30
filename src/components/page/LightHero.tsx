@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 interface LightHeroProps {
   title: string
@@ -7,6 +8,7 @@ interface LightHeroProps {
   image?: string
   imageAlt?: string
   imageClassName?: string
+  imageTall?: boolean
   children?: ReactNode
 }
 
@@ -16,6 +18,7 @@ const LightHero = ({
   image,
   imageAlt = '',
   imageClassName = 'object-center',
+  imageTall = false,
   children,
 }: LightHeroProps) => (
   <section className="relative z-20 overflow-hidden rounded-b-[40px] bg-[#F2F4E8] pt-32 lg:pt-[140px] text-foreground">
@@ -37,7 +40,12 @@ const LightHero = ({
       </div>
 
       {image ? (
-        <div className="relative mt-12 mb-10 aspect-[4/3] overflow-hidden rounded-[20px] sm:aspect-[2/1] lg:mt-14 lg:mb-14 lg:aspect-[2.4/1]">
+        <div
+          className={cn(
+            'relative mt-12 mb-10 aspect-[4/3] overflow-hidden rounded-[20px] sm:aspect-[2/1] lg:mt-14 lg:mb-14',
+            !imageTall && 'lg:aspect-[2.4/1]'
+          )}
+        >
           <Image
             src={image}
             alt={imageAlt}

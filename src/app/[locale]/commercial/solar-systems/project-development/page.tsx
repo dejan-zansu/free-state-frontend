@@ -60,6 +60,7 @@ const ProjectDevelopmentPage = async () => {
         title={t('owner.title')}
         paragraphs={t.raw('owner.paragraphs') as string[]}
         image="/images/photography/commercial-flat-roof-pv-array-portrait-0774.webp"
+        portrait
         photoRight
         tone="sage"
       >

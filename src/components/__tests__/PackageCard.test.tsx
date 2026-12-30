@@ -122,7 +122,7 @@ describe('PackageCard', () => {
     renderCard('solar-free')
     expect(screen.getByText('CHF 0')).toBeInTheDocument()
     expect(
-      screen.getByText('Solarstrom bis zu 30 % unter dem Netztarif')
+      screen.getByText('Solarstrom ca. 30 % unter dem Netztarif')
     ).toBeInTheDocument()
     expect(screen.queryByText(/0\.18/)).not.toBeInTheDocument()
     expect(screen.queryByText('Huawei SUN2000 12K-MAP0')).not.toBeInTheDocument()

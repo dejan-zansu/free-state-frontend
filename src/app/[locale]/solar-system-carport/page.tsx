@@ -57,6 +57,7 @@ const SolarSystemCarportPage = async () => {
         paragraphs={t.raw('charging.paragraphs') as string[]}
         bullets={t.raw('charging.bullets') as string[]}
         image="/images/photography/wallbox-charging-cable-concrete-wall-1171.webp"
+        portrait
         photoRight
       >
         <LinkButton

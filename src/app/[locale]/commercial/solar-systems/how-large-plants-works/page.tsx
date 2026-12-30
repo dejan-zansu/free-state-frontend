@@ -69,6 +69,7 @@ const HowLargePlantsWorkPage = async () => {
         paragraphs={t.raw('control.paragraphs') as string[]}
         bullets={t.raw('control.bullets') as string[]}
         image="/images/photography/rooftop-distribution-cabinet-open-canopy-0764.webp"
+        portrait
       >
         <LinkButton href="/battery-storage" variant="outline-primary">
           {t('control.cta')}
@@ -77,7 +78,7 @@ const HowLargePlantsWorkPage = async () => {
       <PhotoText
         title={t('care.title')}
         paragraphs={t.raw('care.paragraphs') as string[]}
-        image="/images/photography/sofar-inverter-housing-blue-sky-detail-0797.webp"
+        image="/images/pv-service/inverter-industrial-roof.webp"
         photoRight
         tone="sage"
       >

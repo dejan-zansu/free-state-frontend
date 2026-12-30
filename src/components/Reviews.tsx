@@ -118,7 +118,7 @@ const Reviews = ({ isCommercial = false }: { isCommercial?: boolean }) => {
           </Badge>
           <RevealText
             as="h2"
-            className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-[65px] font-medium capitalize"
+            className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-[65px] font-medium"
           >
             {title}
           </RevealText>

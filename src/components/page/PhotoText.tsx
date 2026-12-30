@@ -13,6 +13,7 @@ interface PhotoTextProps {
   imageClassName?: string
   icon?: EnergyIconName
   photoRight?: boolean
+  portrait?: boolean
   tone?: 'cream' | 'sage'
   children?: ReactNode
 }
@@ -26,6 +27,7 @@ const PhotoText = ({
   imageClassName,
   icon,
   photoRight = false,
+  portrait = false,
   tone = 'cream',
   children,
 }: PhotoTextProps) => (
@@ -39,7 +41,10 @@ const PhotoText = ({
       <div
         data-icon-host
         className={cn(
-          'relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,#DCE6E1_0%,#C3D5CD_100%)] lg:aspect-[1/1]',
+          'relative w-full overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,#DCE6E1_0%,#C3D5CD_100%)]',
+          portrait
+            ? 'mx-auto aspect-[2/3] max-w-[440px]'
+            : 'aspect-[4/3] lg:aspect-[1/1]',
           photoRight && 'lg:order-last'
         )}
       >
@@ -48,7 +53,7 @@ const PhotoText = ({
             src={image}
             alt={imageAlt}
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes={portrait ? '440px' : '(min-width: 1024px) 50vw, 100vw'}
             className={cn('object-cover', imageClassName)}
           />
         ) : (

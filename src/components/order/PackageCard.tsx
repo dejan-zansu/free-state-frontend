@@ -110,7 +110,7 @@ export default function PackageCard({
           }
 
   return (
-    <article className="relative flex h-full flex-col rounded-[24px] border border-[#062E25]/15 bg-white p-6 text-[#062E25] shadow-[0_8px_24px_rgba(6,46,37,0.06)]">
+    <article className="relative flex h-full flex-col transition-[translate,box-shadow] duration-300 ease-out hover:shadow-[0_24px_48px_-16px_rgba(6,46,37,0.22)] motion-safe:hover:-translate-y-1.5 rounded-[24px] border border-[#062E25]/15 bg-white p-6 text-[#062E25] shadow-[0_8px_24px_rgba(6,46,37,0.06)]">
       {pkg.highlightedFeature && (
         <span className="absolute right-6 top-0 -translate-y-1/2 rounded-full bg-solar px-3 py-1 text-sm font-medium text-[#062E25]">
           {pkg.highlightedFeature}

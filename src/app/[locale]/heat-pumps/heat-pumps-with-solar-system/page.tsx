@@ -59,6 +59,7 @@ const HeatPumpsWithSolarSystemPage = async () => {
         paragraphs={t.raw('year.paragraphs') as string[]}
         bullets={t.raw('year.bullets') as string[]}
         image="/images/photography/pv-modules-snow-guard-skylight-detail-1149.webp"
+        portrait
       />
       <AdvisorSection namespace="heatPumpsWithSolarSystem" />
       <PageFaq namespace="heatPumpsWithSolarSystem" />

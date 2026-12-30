@@ -48,6 +48,7 @@ const Hero = async ({
           preload="metadata"
         />
         <div className="absolute inset-0 md:hidden bg-[linear-gradient(180deg,rgba(6,46,37,0.5)_0%,rgba(6,46,37,0.3)_30%,rgba(6,46,37,0.45)_65%,rgba(6,46,37,0.75)_100%)]" />
+        <div className="absolute inset-0 max-md:hidden bg-[radial-gradient(60%_60%_at_50%_52%,rgba(6,46,37,0.55)_0%,rgba(6,46,37,0.25)_100%)]" />
       </div>
 
       <div className="relative z-10 max-w-360 mx-auto px-5 sm:px-6 pt-28 pb-12 md:pt-[120px] md:pb-10 w-full max-md:flex-1 max-md:flex max-md:flex-col max-md:justify-center">

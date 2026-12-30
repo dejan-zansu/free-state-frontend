@@ -65,6 +65,7 @@ const BatteryStoragePage = async () => {
         paragraphs={t.raw('example.paragraphs') as string[]}
         bullets={t.raw('example.bullets') as string[]}
         image="/images/photography/commercial-flat-roof-pv-array-portrait-0774.webp"
+        portrait
         tone="sage"
       >
         <LinkButton

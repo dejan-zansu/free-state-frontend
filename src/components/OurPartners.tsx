@@ -77,23 +77,16 @@ const OurPartners = async () => {
           </Reveal>
         </div>
 
-        <RevealStagger className="w-full flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:gap-x-14">
-          {PARTNER_LOGOS.map((logo, i) => (
-            <div key={logo.src} className="flex items-center">
-              <Image
-                src={logo.src}
-                alt={logo.alt}
-                width={logo.width}
-                height={logo.height}
-                className="h-auto max-h-[56px] w-auto object-contain"
-              />
-              {i < 5 && (
-                <span
-                  aria-hidden
-                  className="hidden md:block ml-10 md:ml-14 w-px h-[89px] bg-[#062E25]/30"
-                />
-              )}
-            </div>
+        <RevealStagger className="grid w-full grid-cols-2 items-center justify-items-center gap-x-8 gap-y-12 md:grid-cols-3">
+          {PARTNER_LOGOS.map(logo => (
+            <Image
+              key={logo.src}
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              className="h-auto max-h-[56px] w-auto object-contain"
+            />
           ))}
         </RevealStagger>
       </div>

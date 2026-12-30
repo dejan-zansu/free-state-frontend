@@ -38,7 +38,7 @@
         "free": {
           "value": "CHF 0",
           "label": "Investment",
-          "note": "Solar power up to {percent} % below the grid tariff"
+          "note": "Solar power around {percent} % below the grid tariff"
         },
         "direct": {
           "label": "Purchase price from",

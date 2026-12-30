@@ -483,7 +483,7 @@ export const PvServiceCareSection = async () => {
           alt={t('imageAlt')}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover object-[44%_50%]"
         />
       </div>
     </section>
